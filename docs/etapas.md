@@ -90,12 +90,15 @@ Verificar otra vez el rendimiento con lógica real, no solo entidades de prueba.
 
 ## Etapa 3 — Segundo bando y forma final de los modos
 
-**Estado:** implementada para defensa contra oleadas prefijadas en PC, pendiente
-revisión jugable del usuario y flujo interactivo completo. D-21 a D-24 aprobadas.
+**Estado:** cerrada por aceptación del usuario el 2026-11-26 (D-25), tras jugar
+una partida completa de defensa y aprobar el corte. D-21 a D-24 aprobadas.
 Type-check/build y 20 tests correctos, incluidas partidas ganadas/perdidas de
 defensa y regresión de ataque. Despliegue revisado visualmente en escritorio.
 La automatización del flujo completo se interrumpió por demoras del navegador
-y pausas automáticas; no se afirma completada.
+y pausas automáticas; no se afirma completada. La revisión manual del usuario
+permite cerrar el corte sin repetirla. Rendimiento con lógica real en PC
+identificado queda como pendiente técnico explícito aceptado, no como medición
+realizada. Móvil sigue diferido.
 
 **Depende de:** etapa 2.
 
@@ -112,6 +115,9 @@ objetivos. Para online, no avanzar sin validar sincronización y desconexiones.
 No tratar el multijugador como un agregado menor dentro de esta etapa.
 
 ## Etapa 4 — Variedad, balance y progresión
+
+**Estado:** habilitada para planificación; todavía no iniciada. Eventos,
+referencias concretas, nuevas unidades y progresión requieren acordar su alcance.
 
 **Depende de:** etapa 3.
 

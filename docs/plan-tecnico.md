@@ -305,3 +305,16 @@ Continúa la advertencia de bundle mayor a 500 kB (aproximadamente 1.205 MB JS
 minificado / 328.2 kB gzip). No acredita ni invalida la meta de carga por sí sola.
 Pendientes: revisión del usuario, flujo de defensa completo en PC y rendimiento
 con lógica real en equipo identificado. No se considera cerrada etapa 3.
+
+### Cierre de etapa 3 — 2026-11-26
+
+Posteriormente, el usuario confirmó que jugó una partida completa y que el
+corte se ve bien. D-25 registra su aceptación y el cierre explícito de etapa 3
+con rendimiento en PC identificado pendiente, como en etapa 2.
+La validación manual sustituye la necesidad de completar aquella automatización
+para aceptar el corte; no se afirma que Playwright haya pasado ni que se hayan
+probado individualmente todos los casos de interfaz.
+
+No hubo cambios de código ni nuevas ejecuciones por este cierre documental.
+Se mantienen el último build y los 20 tests correctos. Rendimiento, perfil de
+red/carga inicial y soporte móvil no se consideran certificados.

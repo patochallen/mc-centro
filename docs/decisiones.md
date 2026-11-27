@@ -34,6 +34,7 @@ Registro inicial: 2026-11-26.
 | D-22 | Conservar defensas y créditos; refuerzo fijo antes de nuevas oleadas | Economía persistente en defensa, independiente del modo ataque |
 | D-23 | Retirar devuelve 100% durante preparación; mostrar composición y rutas de la próxima oleada | Permitir experimentar con información anticipada |
 | D-24 | Implementar corte de defensa con tres oleadas, un tipo de seguridad y vallados | Sin mejoras, reparación ni red; pausa solo para observar |
+| D-25 | Aceptar el corte de defensa tras una partida completa del usuario y cerrar etapa 3 | Rendimiento en PC identificado permanece pendiente explícito |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -65,6 +66,12 @@ D-21 a D-24 aprobadas el 2026-11-26 antes de implementar etapa 3. Las defensas
 no se compran ni retiran durante oleadas. Ataque conserva sus reglas y balance.
 Los costes, refuerzos y composición concreta de oleadas son parámetros
 provisionales para revisión jugable, no balance definitivo.
+
+D-25 aprobada el 2026-11-26: el usuario jugó una partida completa de defensa,
+indicó que se ve bien y confirmó el cierre con rendimiento pendiente, como en
+etapa 2. Esta revisión manual acepta el corte jugable; no acredita por separado
+cada gesto, reinicio o caso de error de interfaz ni una medición de FPS.
+No se repiten Playwright, build ni tests por este cierre documental.
 
 ## Propuestas, no compromisos
 

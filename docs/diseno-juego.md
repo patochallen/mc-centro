@@ -148,8 +148,8 @@ segundo produce pausa automática explícita, evitando resolver combate de golpe
 
 ## Corte jugable de defensa — etapa 3
 
-Reglas aprobadas por D-21 a D-24. Implementado, pendiente revisión del usuario
-y validación interactiva completa en PC.
+Reglas aprobadas por D-21 a D-24. Corte aceptado por el usuario tras una partida
+completa; etapa 3 cerrada por D-25. Rendimiento en PC identificado pendiente.
 
 - Mismo escenario, cámara ortográfica, rutas, unidades y reglas de interacción.
 - Puestos S1–S4 para seguridad; zonas V1–V3 para vallados sobre rutas A/B/C.

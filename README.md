@@ -20,9 +20,9 @@ superan las metas numéricas de PC en ambas cámaras. Pendientes: identificar el
 equipo y verificar rendimiento de la partida con lógica real;
 ver el registro del plan técnico.
 
-Etapa 3 implementada: defensa con zonas fijas, despliegue persistente y oleadas
-prefijadas. Build y 20 tests correctos; pendiente revisión jugable y validación
-interactiva completa del nuevo modo.
+Etapa 3 cerrada tras aceptación del usuario de una partida completa de defensa:
+zonas fijas, despliegue persistente y oleadas prefijadas. Build y 20 tests correctos.
+Rendimiento en PC identificado continúa como pendiente técnico explícito.
 
 Está confirmado:
 
@@ -54,9 +54,10 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Probar el modo defensa y revisar su balance antes de cerrar etapa 3. La comprobación de
+Planificar etapa 4: variedad de eventos, balance y progresión, sin asumir
+contenido ni referencias todavía no aprobados. La comprobación de
 rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
-al cerrar etapa 2. Identificar hardware y perfil de red para acreditar rendimiento
+al cerrar etapas 2 y 3. Identificar hardware y perfil de red para acreditar rendimiento
 y carga. No comenzar ambos bandos en paralelo.
 
 ## Ejecutar
