@@ -186,8 +186,10 @@ identificadas; no equivale a acreditar íntegramente este criterio técnico.
 
 **Estado:** en curso. Piloto aprobado por D-42/D-43 e implementado solo en Fútbol:
 Apoyo y Control de grupos, compras durante preparación y sustituciones contra IA.
-Type-check/build y 41 tests correctos. Revisión jugable/visual en PC pendiente;
-la prueba automatizada del selector agotó el tiempo y no se repitió en bucle.
+Type-check/build y 41 tests correctos. Primer bloque aceptado por revisión manual
+del usuario: Apoyo, Control de grupos y eventos correctos (D-44).
+La prueba automatizada del selector agotó el tiempo; no se afirma que pasó
+ni se repite por la aceptación manual.
 No se publicó una actualización de etapa 6.
 
 **Depende de:** etapa 5.
@@ -205,6 +207,8 @@ jugable del balance provisional. No cerrar ni extender el piloto por pasar tests
 
 Clásico, Manifestación y Recital conservan sus reglas. Ampliar a otros eventos
 y, después, campaña corta requieren nueva aprobación.
+La aceptación del piloto no autoriza esa ampliación ni cierra automáticamente
+la etapa completa. Siguiente bloque o publicación por decidir.
 No asumir desbloqueos, mejoras permanentes ni cambios de persistencia.
 PC sigue como foco; móvil y multijugador no se habilitan automáticamente.
 

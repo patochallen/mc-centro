@@ -49,7 +49,8 @@ por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
 Etapa 6 en curso: piloto solo en **Fútbol**, con Apoyo (+20% de velocidad
 a básicos/resistentes cercanos, sin acumulación) y Control de grupos (hasta
 tres objetivos). IA ajustada mediante sustituciones, sin cambiar cantidad/rutas.
-Build/type-check y 41 tests correctos; revisión jugable/visual del piloto pendiente.
+Build/type-check y 41 tests correctos. El usuario aceptó Apoyo, Control de grupos
+y eventos el 2026-11-27; primer bloque validado por revisión manual.
 Implementación local: la web publicada sigue en etapa 5 hasta un nuevo despliegue.
 
 Está confirmado:
@@ -84,7 +85,7 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Probar el piloto de Fútbol en ataque y defensa y revisar sus valores provisionales.
+Elegir el siguiente bloque o publicar el piloto de Fútbol ya aceptado.
 Clásico, Manifestación y Recital conservan el corte anterior.
 No ampliar a otros eventos, campaña o progresión sin nueva aprobación.
 Carga utilizable, rendimiento de defensa, estrés 80/12 y móvil quedan diferidos,

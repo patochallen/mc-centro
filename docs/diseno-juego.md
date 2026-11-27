@@ -258,5 +258,6 @@ sus composiciones, defensas, costes y ritmos anteriores.
   conservados. No migrar ni borrar contadores existentes de Fútbol; no se guardan
   partidas ni se crean mejoras permanentes.
 
-Revisión jugable/visual del usuario pendiente en ambos modos. Ampliar el piloto
-a otros eventos o campaña requiere aprobación posterior.
+El usuario aceptó Apoyo, Control de grupos y eventos por revisión manual (D-44).
+No implica balance definitivo ni búsqueda exhaustiva de composiciones.
+Ampliar el piloto a otros eventos o campaña requiere aprobación posterior.

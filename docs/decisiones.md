@@ -53,6 +53,7 @@ Registro inicial: 2026-11-26.
 | D-41 | Saltar la medición de carga utilizable y continuar tras la publicación | Cerrar etapa 5 con ese pendiente explícito; no certificar la meta ≤10 s |
 | D-42 | Aprobar Apoyo y Control de grupos con los valores propuestos para probar | Bonificación radial no acumulable y control de hasta tres objetivos; balance provisional |
 | D-43 | Piloto solo en Fútbol, con sustituciones contra IA | Clásico, Manifestación y Recital conservan el corte anterior |
+| D-44 | Revisión manual: Apoyo, Control de grupos y eventos aceptados | Primer bloque del piloto aceptado; no autoriza extenderlo ni publicar automáticamente |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -155,6 +156,12 @@ Sin campaña, mejoras permanentes, cambios de guardado, móvil ni multijugador.
 Valores aprobados para prueba, no balance definitivo ni aceptación del piloto
 jugable. La versión pública de etapa 5 no se actualiza automáticamente.
 
+D-44 registrada el 2026-11-27: el usuario confirmó «apoyo, control de grupos
+y eventos ok». Se acepta el primer bloque por revisión manual; no se infieren
+una matriz exhaustiva de casos, nuevos benchmarks, balance definitivo ni cierre
+de toda la etapa. No se repiten tests, build ni Playwright por este registro.
+Ampliación de eventos, campaña y actualización publicada requieren decisión posterior.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -173,7 +180,7 @@ P-01 aprobada mediante D-31.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-15 | Revisión jugable y visual del piloto de Fútbol en ataque y defensa | Cerrar el bloque de etapa 6 |
+| A-16 | Publicar el piloto aceptado o definir el siguiente bloque | Continuar etapa 6 |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
@@ -183,6 +190,7 @@ A-12: ataque medido en producción; defensa diferida por D-39. Autorización de
 publicación de A-13 resuelta por D-40; despliegue correcto y escena comprobada.
 Falta acreditar la meta de carga utilizable.
 A-14 resuelta por D-42/D-43. A-13 diferida por D-41, no aprobada como medición.
+A-15 resuelta por aceptación manual D-44.
 
 ## Pendientes posteriores
 

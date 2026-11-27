@@ -663,3 +663,15 @@ solo en Fútbol y con sustituciones contra IA; no amplían campaña ni plataform
 
 Etapa 6 sigue abierta. La implementación está local; la publicación de etapa 5
 permanece sin actualizar hasta revisión y despliegue posterior.
+
+### Aceptación manual del piloto — 2026-11-27
+
+D-44: el usuario confirmó «apoyo, control de grupos y eventos ok».
+Primer bloque aceptado por revisión manual, sin inferir pruebas individuales
+de todos los flujos, benchmarks nuevos ni balance definitivo.
+
+Sin cambios de código ni nuevas ejecuciones por este registro; se mantienen
+el build y las 41 pruebas correctas. El timeout de automatización sigue como
+antecedente, no se convierte en un resultado aprobado de Playwright.
+La versión publicada permanece en etapa 5. Publicar el piloto o ampliar
+contenido requiere decisión posterior; etapa 6 no se cierra automáticamente.
