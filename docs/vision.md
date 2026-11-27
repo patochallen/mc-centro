@@ -3,8 +3,9 @@
 ## Premisa confirmada
 
 Una celebración o manifestación transforma el entorno del Obelisco en un
-escenario de estrategia. El local de McDonald's en una esquina es el objetivo
-central. La ironía está en el caos recurrente y en la exageración de la situación,
+escenario de estrategia. El local ficticio McCentro en una esquina es el objetivo
+central (D-36 sustituye la referencia inicial a McDonald's). La ironía está en el
+caos recurrente y en la exageración de la situación,
 no en representar violencia realista.
 
 El proyecto contempla organizar el ataque y proteger el local. Todavía no se
@@ -48,15 +49,17 @@ política o deportiva no será, por sí sola, una estadística de agresividad.
 
 ## Marcas y publicación
 
-Está elegida la referencia a McDonald's y a acontecimientos reales. Esto no
+Está elegido un local ficticio, McCentro, con nombre parecido y paleta roja/amarilla
+conservada, sin logos ni tipografía oficial. Esto no
 supone disponer de autorización para utilizar logos, uniformes, canciones,
 fotografías o nombres de personas.
 
 Antes de publicar se revisarán derechos de los recursos, uso de marca y
 presentación de la sátira. No afirmar afiliación o patrocinio. La evaluación
 legal sigue pendiente; un aviso de ficción no reemplaza esa revisión.
-La etapa 5 continúa local: hosting y distribución se decidirán después de
-revisar el arte (D-33). No hay autorización de publicación todavía.
+La similitud del nombre y presentación puede requerir revisión aunque sea ficticio;
+no se garantiza ausencia de conflictos. GitHub Pages elegido y flujo manual
+preparado (D-35); no hay autorización de publicación todavía.
 
 ## Fuera del primer alcance propuesto
 

@@ -129,7 +129,9 @@ manualmente. No añade tutorial obligatorio ni cambia reglas de preparación.
 
 Implementado, pendiente validación del conjunto y revisión de balance.
 Evento piloto: festejo futbolero genérico y ficticio; sin club, canción o logo
-de terceros. El local se identifica por texto como McDonald's, sin logo.
+de terceros. La referencia textual inicial a McDonald's, sin logo, fue sustituida
+por el local ficticio McCentro en etapa 5 (D-36); conservar paleta no implica
+autorización de marca.
 
 Parámetros provisionales:
 

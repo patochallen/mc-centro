@@ -174,7 +174,7 @@ export default function Laboratory() {
             <p className="hint">Medición local, no certifica celulares reales ni velocidad de carga inicial.</p>
           </section>
           <p className="feedback" role="status">{message}</p>
-          <footer className="panel-footer">Primero probamos el espacio.<br />Después empieza el caos.</footer>
+          <footer className="panel-footer">McCentro es un local ficticio, sin afiliación ni patrocinio de marcas reales. Arte propio, sin logos ni recursos externos.<br />{import.meta.env.PROD && <><a href={`${import.meta.env.BASE_URL}licenses.md`}>Licencias de software</a> · <a href={`${import.meta.env.BASE_URL}fiber-license.txt`}>Aviso de React Three Fiber</a></>}</footer>
         </aside>
       </div>
       <div className="rotate-notice" role={mobilePortrait ? 'alert' : undefined}>

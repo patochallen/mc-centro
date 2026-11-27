@@ -199,7 +199,7 @@ export function City() {
         <Box key={`shop-post-${x}`} position={[x, 1.2, -5.35]} size={[0.12, 2.1, 0.12]} color="#f2dfb9" />
       ))}
       <Box position={[11, 0.25, -5.1]} size={[1.2, 0.5, 0.8]} color="#f0d7ae" />
-      <MapLabel text="McDonald's · local objetivo" position={[11, 4.8, -8]} width={7} />
+      <MapLabel text="McCentro · local ficticio" position={[11, 4.8, -8]} width={7} />
       {[[-12, -11], [-12, 11], [12, 13]].map(([x, z], index) => (
         <group key={index}>
           <Box position={[x!, 2.5 + index, z!]} size={[7, 5 + index * 2, 7]} color={['#879f9e', '#a5a2ac', '#a9927e'][index]!} />

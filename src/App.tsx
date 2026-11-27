@@ -45,8 +45,8 @@ export default function App() {
       {record.error && <div className="storage-error" role="alert">{record.error}
         <button onClick={() => setRecord(loadRecord())}>Releer registro</button>
       </div>}
-      <div hidden={screen !== 'game'}><PlayableGame mode="attack" active={screen === 'game'} counts={record.counts} onVictory={onVictory} onSound={audio.play} onSilence={audio.stop} /></div>
-      {defenseStarted && <div hidden={screen !== 'defense'}><PlayableGame mode="defense" active={screen === 'defense'} counts={record.counts} onVictory={onVictory} onSound={audio.play} onSilence={audio.stop} /></div>}
+      <div hidden={screen !== 'game'}><PlayableGame mode="attack" active={screen === 'game'} counts={record.counts} onVictory={onVictory} onSound={audio.play} onSilence={audio.stop} audioEnabled={!audio.muted && audio.volume > 0} audioVolume={audio.volume} /></div>
+      {defenseStarted && <div hidden={screen !== 'defense'}><PlayableGame mode="defense" active={screen === 'defense'} counts={record.counts} onVictory={onVictory} onSound={audio.play} onSilence={audio.stop} audioEnabled={!audio.muted && audio.volume > 0} audioVolume={audio.volume} /></div>}
       {screen === 'lab' && <Laboratory />}
     </>
   );

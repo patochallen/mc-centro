@@ -12,14 +12,18 @@ import type { EventId } from './events';
 import type { VictoryCounts } from './victories';
 import { gameSounds } from './audio';
 import type { GameSound } from './audio';
+import GameBenchmark from './GameBenchmark';
+import type { CombatBenchmarkResult } from './combatBenchmark';
 
-export default function PlayableGame({ active, mode, counts, onVictory, onSound, onSilence }: {
+export default function PlayableGame({ active, mode, counts, onVictory, onSound, onSilence, audioEnabled, audioVolume }: {
   active: boolean;
   mode: GameMode;
   counts: VictoryCounts | null;
   onVictory: (eventId: EventId, mode: GameMode) => void;
   onSound: (sound: GameSound) => void;
   onSilence: () => void;
+  audioEnabled: boolean;
+  audioVolume: number;
 }) {
   const defending = mode === 'defense';
   const [route, setRoute] = useState<RouteId>(0);
@@ -34,6 +38,9 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
   const [confirmNewGame, setConfirmNewGame] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const helpDialog = useRef<HTMLDialogElement>(null);
+  const [measuring, setMeasuring] = useState(false);
+  const [measuredSeconds, setMeasuredSeconds] = useState(0);
+  const [benchmarkResult, setBenchmarkResult] = useState<CombatBenchmarkResult | null>(null);
   const victoryRecorded = useRef(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [portrait, setPortrait] = useState(matchMedia('(max-width: 900px) and (orientation: portrait)').matches);
@@ -54,6 +61,21 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
   const upcomingWave = getDefenseWave(game);
   const event = getGameEvent(game.eventId);
   const previousAudioState = useRef(game);
+  const onBenchmarkInterrupted = useCallback(() => {
+    setMeasuring(false);
+    setTool('navigate');
+    setMessage('Medición interrumpida: mantené pantalla, tamaño, evento, audio y calidad fijos, sin pausar ni ocultar la pestaña. Volvé a iniciarla.');
+  }, []);
+  const onBenchmarkResult = useCallback((result: CombatBenchmarkResult) => {
+    setMeasuring(false);
+    setTool('navigate');
+    setBenchmarkResult(result);
+    setMessage('Medición de combate terminada. Descargá el JSON; no acredita la prueba de estrés de 80/12 ni la carga inicial.');
+  }, []);
+
+  useEffect(() => {
+    if (measuring && (!enabled || paused)) onBenchmarkInterrupted();
+  }, [measuring, enabled, paused, onBenchmarkInterrupted]);
 
   useEffect(() => {
     if (!enabled || paused) onSilence();
@@ -153,9 +175,11 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
                 setPaused(true);
                 setMessage('Se perdió el contexto gráfico. Volvé a cargar para continuar.');
               })}>
-              <GameScene snapshot={game} stateRef={stateRef} command={command} tool={tool} route={route}
+              <GameScene snapshot={game} stateRef={stateRef} command={command} tool={measuring ? 'place' : tool} route={route}
                 selectedSlot={selectedSlot} onSlot={setSelectedSlot}
                 selectable={preparing} quality={quality} onRoute={setRoute} onReady={onReady} />
+              {measuring && <GameBenchmark stateRef={stateRef} quality={quality} audioEnabled={audioEnabled} audioVolume={audioVolume}
+                onProgress={setMeasuredSeconds} onResult={onBenchmarkResult} onInterrupted={onBenchmarkInterrupted} />}
             </Canvas>
           </SceneBoundary>
           {contextLost && <div className="scene-error" role="alert"><h2>Se perdió el contexto gráfico</h2><button onClick={() => location.reload()}>Volver a cargar</button></div>}
@@ -166,11 +190,11 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
           </div>
           <div className="map-legend"><span><i className="route-a" /> Ruta A</span><span><i className="route-b" /> Ruta B</span><span><i className="route-c" /> Ruta C</span><span>Anillos celestes: alcance de seguridad</span></div>
           <div className="camera-toolbar" aria-label="Controles de cámara">
-            <button aria-label="Alejar cámara" onClick={() => cameraAction('zoom-out')}>−</button>
-            <button aria-label="Acercar cámara" onClick={() => cameraAction('zoom-in')}>+</button>
-            <button aria-label="Girar cámara a la izquierda" onClick={() => cameraAction('left')}>↶</button>
-            <button aria-label="Girar cámara a la derecha" onClick={() => cameraAction('right')}>↷</button>
-            <button onClick={() => cameraAction('home')}>Centrar</button>
+            <button disabled={measuring} aria-label="Alejar cámara" onClick={() => cameraAction('zoom-out')}>−</button>
+            <button disabled={measuring} aria-label="Acercar cámara" onClick={() => cameraAction('zoom-in')}>+</button>
+            <button disabled={measuring} aria-label="Girar cámara a la izquierda" onClick={() => cameraAction('left')}>↶</button>
+            <button disabled={measuring} aria-label="Girar cámara a la derecha" onClick={() => cameraAction('right')}>↷</button>
+            <button disabled={measuring} onClick={() => cameraAction('home')}>Centrar</button>
           </div>
           {paused && game.phase === 'running' && <div className="pause-label" role="status">PAUSA · sin compras ni cambios de composición</div>}
           {terminal && <div className="result-overlay"><section className="result-card" aria-label="Resultado de la partida">
@@ -301,12 +325,33 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
           </div>
           <fieldset>
             <legend>03 / CÁMARA Y CALIDAD</legend>
-            <div className="segmented"><button aria-pressed={tool === 'navigate'} onClick={() => { setTool('navigate'); setSelectedSlot(null); }}>Explorar</button><button disabled={!preparing} aria-pressed={tool === 'place'} onClick={() => setTool('place')}>{defending ? 'Colocar' : 'Elegir ruta'}</button></div>
-            <p className="hint">{tool === 'navigate' ? 'Arrastrá para desplazar; rueda o dos dedos para zoom. Los botones permiten girar.' : defending ? 'Elegí una zona marcada. Cámara fija; confirmá o cancelá la vista previa.' : 'Tocá una entrada del mapa. Cámara fija para evitar gestos ambiguos.'}</p>
-            <label className="quality-label">Calidad <select value={quality} onChange={(event) => setQuality(event.target.value === 'low' ? 'low' : 'standard')}><option value="standard">Normal</option><option value="low">Baja</option></select></label>
+            <div className="segmented"><button disabled={measuring} aria-pressed={tool === 'navigate'} onClick={() => { setTool('navigate'); setSelectedSlot(null); }}>Explorar</button><button disabled={!preparing || measuring} aria-pressed={tool === 'place'} onClick={() => setTool('place')}>{defending ? 'Colocar' : 'Elegir ruta'}</button></div>
+            <p className="hint">{measuring ? 'Cámara fija durante la medición; la preparación y las oleadas siguen disponibles.' : tool === 'navigate' ? 'Arrastrá para desplazar; rueda o dos dedos para zoom. Los botones permiten girar.' : defending ? 'Elegí una zona marcada. Cámara fija; confirmá o cancelá la vista previa.' : 'Tocá una entrada del mapa. Cámara fija para evitar gestos ambiguos.'}</p>
+            <label className="quality-label">Calidad <select disabled={measuring} value={quality} onChange={(event) => setQuality(event.target.value === 'low' ? 'low' : 'standard')}><option value="standard">Normal</option><option value="low">Baja</option></select></label>
           </fieldset>
+          <section className="benchmark" aria-label="Medición de combate real">
+            <span className="eyebrow">COMBATE REAL / 5 s + 60 s</span>
+            <button className="primary" disabled={measuring || !enabled || paused} onClick={() => {
+              setBenchmarkResult(null); setMeasuredSeconds(0); setMeasuring(true);
+              setTool('place'); cameraAction('home');
+              setMessage('Jugá normalmente: se acumula solo combate activo. Preparación y resultados no cuentan; podés continuar con otra partida del mismo evento y modo.');
+            }}>{measuring ? measuredSeconds < 5 ? `Calentando… ${measuredSeconds}/5 s` : `Combate medido… ${measuredSeconds - 5}/60 s` : 'Medir combate real'}</button>
+            {measuring && <button onClick={() => { setMeasuring(false); setTool('navigate'); setMessage('Medición cancelada; partida conservada.'); }}>Cancelar medición</button>}
+            {benchmarkResult && <div className="benchmark-result">
+              <strong>{benchmarkResult.medianFps.toFixed(1)} FPS <small>mediana</small></strong>
+              <span>Frame p95: {benchmarkResult.p95Ms.toFixed(1)} ms</span>
+              <span>{benchmarkResult.maxUnits} atacantes · {benchmarkResult.maxGuards} guardias · {benchmarkResult.maxBarriers} vallados (máximos)</span>
+              <button onClick={() => {
+                const url = URL.createObjectURL(new Blob([JSON.stringify(benchmarkResult, null, 2)], { type: 'application/json' }));
+                const link = document.createElement('a');
+                link.href = url; link.download = `obelisco-combate-${mode}-${benchmarkResult.eventId}.json`;
+                link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+              }}>Descargar JSON de combate</button>
+            </div>}
+            <p className="hint">Jugá oleadas completas, sin cambiar pantalla, cámara, tamaño, sonido ni calidad. Solo cuenta combate; no mide estrés 80/12 ni carga inicial.</p>
+          </section>
           <p className="feedback" role="status">{message}</p>
-          <footer className="panel-footer">Sin gore ni daño a civiles. Balance experimental.<br />Abrir el laboratorio, ocultar la pestaña o girar a vertical suspende la partida sin perder progreso.</footer>
+          <footer className="panel-footer">McCentro es un local ficticio. Sátira sin afiliación ni patrocinio de marcas, clubes o agrupaciones reales. Sin gore ni daño a civiles.<br />Arte y efectos generados en este proyecto; sin logos, música ni recursos externos.<br />{import.meta.env.PROD && <><a href={`${import.meta.env.BASE_URL}licenses.md`}>Licencias de software</a> · <a href={`${import.meta.env.BASE_URL}fiber-license.txt`}>Aviso de React Three Fiber</a><br /></>}Abrir el laboratorio, ocultar la pestaña o girar a vertical suspende la partida sin perder progreso.</footer>
         </aside>
       </div>
       <div className="rotate-notice" role={portrait ? 'alert' : undefined}><span aria-hidden="true">↻</span><h2>Giralo y mirá el cruce.</h2><p>Jugá con el celular en horizontal. La partida queda suspendida mientras lo girás.</p></div>

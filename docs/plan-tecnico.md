@@ -437,3 +437,67 @@ Actualización solo documental, sin nuevas ejecuciones. Se mantienen el build
 y las 31 pruebas del bloque, más el type-check final y las tres pruebas de audio
 repetidas tras los últimos ajustes. Etapa 5 sigue abierta: revisión de marcas,
 avisos, hosting y validación final pendientes; móvil continúa diferido.
+
+## Preparación del cierre de etapa 5 — 2026-11-27
+
+D-35 a D-38: GitHub Pages para `patochallen/mc-centro`, local ficticio McCentro
+con paleta roja/amarilla y medición representativa del corte antes de cerrar.
+No se autoriza publicar todavía ni se garantiza ausencia de conflicto de marca.
+Ver [procedencia, publicación y medición](publicacion.md).
+
+### Implementación
+
+- Rótulo del local sustituido, título/descripcion del sitio actualizados,
+  avisos de ficción, procedencia y falta de afiliación en ambos modos/laboratorio.
+- `.github/workflows/pages.yml`: ejecución exclusivamente manual, build/tests
+  con lockfile, base `/mc-centro/`, artefacto estático y despliegue en Pages.
+  No se creó remoto, repositorio ni se subió código.
+- Vite exporta licencias de dependencias a `dist/licenses.md`. React Three Fiber
+  declara MIT pero el paquete instalado omite el texto; se incorpora el aviso
+  de la etiqueta oficial v9.8.2 en `public/fiber-license.txt`, enlazado y copiado
+  al build. No se elige una licencia para el código propio.
+- `combatBenchmark.ts` y `GameBenchmark.tsx`: muestreo local de frames durante
+  combate real, separado de la simulación. Acumula 5 s de calentamiento y 60 s
+  medidos; no cuenta preparación, resultados ni primer intervalo al reiniciar
+  combate. Admite varias oleadas/partidas del mismo modo/evento.
+- Se informa entorno de build, viewport, DPR, navegador, audio y carga real
+  máxima/promedio. Cambios de pantalla, pausa, tamaño, evento o audio/calidad
+  interrumpen; cámara fija y calidad bloqueada durante la medición.
+
+### Criterio de cierre actualizado
+
+La meta inicial de 80 unidades y 12 defensas activas supera el corte actual.
+El usuario aprobó diferir ese estrés y medir la carga representativa, sin
+alterar reglas ni balance. Metas conservadas: mediana ≥60 FPS, p95 ≤25 ms.
+Los resultados no certifican la carga futura de 80/12.
+
+Referencia: MacBook Pro M1 Pro, 16 GB; Chrome 157.0.8103.79 oficial arm64;
+macOS Tahoe 26.6.2 (25G83). Perfil de carga: conexión actual, caché desactivada;
+meta utilizable ≤10 s desde Pages. Estos son datos del usuario, no resultados.
+
+### Validación y límites
+
+- Type-check/build con `/mc-centro/` y 34 tests correctos. Tres nuevas pruebas:
+  excluir tiempos fuera de combate, exigir 5+60 s con carga registrada y rechazar
+  reloj inválido. Simulación y sus pruebas conservadas.
+- La primera comprobación de preview omitió `--base=/mc-centro/`: el HTML
+  respondía pero los assets no cargaban correctamente. Corregido el comando
+  de preview, JS/CSS/licencias respondieron 200 con tipos correctos y el juego
+  cargó sin errores JavaScript.
+- Navegador de automatización: Chromium/Chrome 158 según user-agent, no el
+  Chrome 157 de referencia. Ayuda de ataque comprobó foco contenido, Tab, Escape
+  y restauración. El clic de ayuda de defensa y una prueba acotada de medición
+  agotaron el tiempo de la herramienta. No se forzaron clics ni se repitieron
+  flujos largos; defensa, audio e interacción de medición quedan para revisión
+  manual. No se afirma que esos flujos automatizados hayan pasado.
+- No se midieron FPS en el navegador automatizado ni carga desde localhost
+  como sustituto de Pages. Resultados en el equipo de referencia pendientes.
+- Continúa el aviso de bundle >500 kB, aproximadamente 1.224 MB JS minificado /
+  334 kB gzip. No demuestra por sí solo cumplimiento o incumplimiento de carga.
+- Tras completar el aviso omitido de React Three Fiber, se repitió solo el build
+  con type-check: correcto. Copia del aviso comprobada byte a byte y asset final/
+  aviso servidos con HTTP 200 y tipos correctos. No se repitió la suite por estos
+  enlaces/avisos; se mantienen las 34 pruebas del bloque.
+
+Etapa sigue abierta hasta resultados, revisión final y autorización/comprobación
+de publicación. Móvil diferido.

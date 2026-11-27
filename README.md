@@ -4,7 +4,8 @@ Nombre de trabajo, todavía no definitivo.
 
 Juego de estrategia en tiempo real ambientado en Av. 9 de Julio y
 Corrientes, alrededor del Obelisco de Buenos Aires. Una sátira caricaturesca
-de las celebraciones y manifestaciones que rodean al local de McDonald's.
+de las celebraciones y manifestaciones alrededor de un local de comida rápida.
+El objetivo actual es **McCentro**, ficticio, con paleta roja y amarilla.
 
 ## Estado
 
@@ -32,8 +33,10 @@ Rendimiento en PC identificado permanece como pendiente técnico explícito.
 
 Etapa 5 en curso: primer bloque de arte low-poly propio para escenario y unidades,
 ayuda breve para ambos modos y efectos originales sintetizados con volumen/silencio.
-Sin cambios de reglas ni balance; sin música, recursos externos ni publicación.
-Type-check/build y 31 tests correctos. Revisión visual y auditiva aceptada
+Sin cambios de reglas ni balance; sin música ni recursos artísticos externos.
+Candidata para GitHub Pages preparada, todavía no publicada. Medición de
+combate real disponible; pruebas finales y resultados de PC pendientes.
+Type-check/build con `/mc-centro/` y 34 tests correctos. Revisión visual y auditiva aceptada
 por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
 
 Está confirmado:
@@ -49,7 +52,7 @@ Está confirmado:
   ni certificar soporte móvil durante las etapas actuales.
 - Cámara ortográfica con ángulo isométrico para el corte jugable.
   El laboratorio conserva ortográfica y perspectiva.
-- Sátira sin gore, con McDonald's y referencias reales.
+- Sátira sin gore; local ficticio McCentro, sin logos de marcas reales.
 - Desarrollo incremental, con validación antes de ampliar el alcance.
 
 ## Documentación
@@ -60,18 +63,19 @@ Está confirmado:
 - [Etapas](docs/etapas.md): entregables y criterios de aceptación.
 - [Decisiones](docs/decisiones.md): acuerdos, propuestas y preguntas abiertas.
 - [Guía de trabajo](AGENTS.md): reglas transversales para implementar.
+- [Publicación y medición final](docs/publicacion.md): candidata de GitHub Pages,
+  procedencia, límites de marca, comandos y comprobaciones de cierre.
 
 Las propuestas no equivalen a decisiones aprobadas. Ante una contradicción,
 consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Preparar el cierre de etapa 5: revisión de marcas y avisos, elección de hosting
-y validación final de navegador, accesibilidad y rendimiento.
-No hay despliegue autorizado todavía. La comprobación de
-rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
-al cerrar etapas 2, 3 y 4. Identificar hardware y perfil de red para acreditar rendimiento
-y carga.
+Medir ataque y defensa en el MacBook Pro M1 Pro, 16 GB, Chrome y macOS indicados
+en la guía de publicación. Metas del corte: mediana ≥60 FPS, p95 ≤25 ms.
+Estrés 80/12 diferido explícitamente; no cambia reglas ni certifica carga futura.
+Después, autorizar el despliegue manual y comprobar carga desde GitHub Pages
+con conexión actual y caché desactivada (meta ≤10 s).
 
 ## Ejecutar
 
@@ -96,6 +100,7 @@ No hay backend, cuentas ni telemetría.
 
 ### Arte, ayuda y sonido — etapa 5
 
+- El local se identifica como McCentro; paleta conservada, sin logo oficial.
 - Revisar Obelisco, fachadas, veredas, carteles, seguridad y siluetas de atacantes,
   sin que tapen rutas ni puestos de defensa.
 - Abrir **Cómo jugar** en ataque y defensa; se puede cerrar con **Entendido**
@@ -172,6 +177,6 @@ El mapa es esquemático; la esquina exacta todavía debe validarse. Los vallados
 del laboratorio siguen siendo cosméticos; los de la partida sí ralentizan.
 Todos los recursos visuales
 son geometría, materiales y rótulos generados en el proyecto, sin logos ni recursos
-externos. Los efectos se generan con Web Audio; el uso de marca requiere revisión
-antes de publicar. El nuevo arte cambia la carga gráfica: los benchmarks anteriores
+externos. Los efectos se generan con Web Audio; el nombre ficticio y los avisos
+no garantizan ausencia de conflicto de marca. El nuevo arte cambia la carga gráfica: los benchmarks anteriores
 son históricos y no certifican este bloque.

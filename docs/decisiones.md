@@ -11,7 +11,7 @@ Registro inicial: 2026-11-26.
 | ID | Decisión | Consecuencia |
 | --- | --- | --- |
 | D-01 | Mundo 3D en Av. 9 de Julio y Corrientes, con el Obelisco | Escenario porteño reconocible |
-| D-02 | Local de McDonald's como objetivo central | Revisar marca y recursos antes de publicación |
+| D-02 | Local de McDonald's como objetivo central (referencia inicial, sustituida por D-36) | Conservado como antecedente |
 | D-03 | Contemplar ataque y defensa | Diseñar roles asimétricos sin decidir aún los modos |
 | D-04 | Web para PC y celular desde el inicio (alcance inicial, sustituido por D-17) | Conservado como antecedente |
 | D-05 | Probar ambas cámaras antes de decidir | Comparación ortográfica/isométrica y perspectiva |
@@ -44,6 +44,10 @@ Registro inicial: 2026-11-26.
 | D-32 | Efectos originales sintetizados con volumen/silencio, sin música; ayuda breve para ambos modos | Web Audio tras gesto explícito; sin recursos externos ni nuevas mecánicas |
 | D-33 | Continuar local y elegir hosting después de revisar el arte | No publicar ni incorporar servicios todavía |
 | D-34 | Revisión visual y auditiva del bloque de etapa 5 aceptada | Arte y sonido aceptados; no cierra etapa ni autoriza publicación |
+| D-35 | Preparar GitHub Pages para `patochallen/mc-centro` | Flujo manual; sin crear repositorio, subir código ni publicar todavía |
+| D-36 | Local ficticio McCentro, nombre parecido y paleta roja/amarilla conservada | Rótulo propio, sin logos oficiales; no acredita ausencia de conflicto de marca |
+| D-37 | Medir el corte actual con 60 s acumulados de combate real; diferir estrés 80/12 | No contar preparación/pausa ni cambiar balance; registrar carga y producción |
+| D-38 | PC de referencia y perfil de carga indicados por el usuario | MacBook Pro M1 Pro, 16 GB; Chrome arm64; conexión actual y caché desactivada |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -108,6 +112,14 @@ No se infieren pruebas individuales de ayuda, accesibilidad, navegadores o
 rendimiento. No se repiten tests, build ni Playwright por este registro documental.
 La revisión de derechos, elección de hosting y validación final siguen pendientes.
 
+D-35 a D-38 aprobadas el 2026-11-27 al preparar el cierre de etapa 5.
+D-35 sustituye la elección de hosting pendiente de D-33, no autoriza el despliegue.
+D-36 sustituye la referencia textual de D-02 en el juego; conservar el antecedente.
+El usuario eligió medir ahora, no cerrar con rendimiento pendiente.
+Referencia: Chrome 157.0.8103.79 (Official Build, arm64), macOS Tahoe 26.6.2 (25G83).
+La meta representativa conserva ≥60 FPS de mediana y p95 ≤25 ms; el estrés
+80/12 queda diferido, no aprobado por una muestra menor.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -126,12 +138,13 @@ P-01 aprobada mediante D-31.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-05 | ¿Qué PC y navegador serán referencia? Celulares diferidos por D-17 | Acreditar rendimiento de PC |
-| A-11 | ¿Qué perfil de red se usará para medir carga inicial? | Acreditar la meta de carga |
+| A-12 | Resultados de combate real en ataque y defensa del PC identificado | Cerrar etapa 5 |
+| A-13 | Autorización de publicación y comprobación de carga/utilización desde Pages | Cerrar etapa 5 |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
-aportada por el usuario el 2026-11-26; modelo de hardware todavía pendiente.
+aportada por el usuario el 2026-11-26; modelo de hardware pendiente en aquel registro.
+A-05 y A-11 resueltas por D-38; faltan resultados, no la selección del equipo/perfil.
 
 ## Pendientes posteriores
 

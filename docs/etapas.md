@@ -147,12 +147,18 @@ Registrar resultados y ajustes, sin afirmar balance definitivo.
 **Estado:** en curso. Primer bloque aprobado por D-31 a D-33 e implementado:
 arte low-poly propio en escenario/unidades, ayuda breve para ambos modos y efectos
 sintetizados con volumen/silencio, sin música. Reglas y mapa lógico sin cambios.
-Continuar local; hosting se elegirá después de revisar el arte.
+GitHub Pages elegido para `patochallen/mc-centro`; flujo manual preparado,
+todavía no publicado. Local ficticio McCentro, paleta conservada y avisos visibles.
 
-Type-check/build y 31 tests correctos. El usuario aceptó la revisión visual
+Type-check/build para `/mc-centro/` y 34 tests correctos. El usuario aceptó la revisión visual
 y auditiva el 2026-11-27 (D-34). No acredita pruebas individuales de ayuda,
 accesibilidad, navegadores ni rendimiento.
-Etapa no cerrada; derechos de marca, validación final y distribución pendientes.
+Medición de combate real incorporada; usuario optó por medir antes de cerrar.
+Estrés 80/12 diferido explícitamente (D-37), sin modificar reglas del corte.
+Etapa no cerrada: resultados de PC, revisión final de la candidata, autorización
+de despliegue y carga desde Pages pendientes. No se declara evaluación legal
+ni ausencia de conflicto de marca por usar un nombre ficticio parecido.
+Ver [guía de publicación](publicacion.md).
 
 **Depende de:** etapa 4; revisión de derechos antes de integrar recursos finales.
 
