@@ -9,8 +9,11 @@ de las celebraciones y manifestaciones que rodean al local de McDonald's.
 ## Estado
 
 Etapa 0 cerrada con dispositivos físicos de referencia todavía pendientes.
-Etapa 1 implementada: prototipo espacial para comparar cámaras y controles.
-No es todavía una partida de ataque o defensa.
+Etapa 1 implementada, con pruebas en hardware de referencia pendientes.
+Etapa 2 implementada: primera partida de ataque contra defensa prefijada.
+Type-check, build y 15 tests correctos. Flujos de partida y colocación verificados
+en navegador de escritorio. Quedan pendientes controles de cámara, pruebas
+táctiles, benchmark y hardware de referencia; ver el registro del plan técnico.
 
 Está confirmado:
 
@@ -22,7 +25,8 @@ Está confirmado:
 - Unidades automáticas, preparación por oleadas, pausa para observar y compras
   solo durante la preparación. Vallados que ralentizan sin cambiar rutas.
 - Celular horizontal, con aviso para girar en vertical.
-- Comparación de cámara ortográfica/isométrica y perspectiva antes de elegir.
+- Cámara ortográfica con ángulo isométrico para el corte jugable.
+  El laboratorio conserva ortográfica y perspectiva.
 - Sátira sin gore, con McDonald's y referencias reales.
 - Desarrollo incremental, con validación antes de ampliar el alcance.
 
@@ -40,8 +44,9 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Probar ambas cámaras y elegir una antes de la etapa 2. Identificar celulares y PC
-de referencia para medir rendimiento real. No comenzar ambos bandos en paralelo.
+Validar el corte de ataque en PC y celular, ajustar su balance y revisarlo con el
+usuario antes de comenzar defensa. Identificar hardware y perfil de red para
+acreditar rendimiento y carga. No comenzar ambos bandos en paralelo.
 
 ## Ejecutar
 
@@ -64,6 +69,24 @@ No hay backend, cuentas ni telemetría.
 
 ## Qué probar
 
+### Partida de ataque
+
+- Elegir ruta A, B o C y agregar básicos o resistentes.
+- Retirar unidades durante preparación devuelve su coste completo.
+- Iniciar la oleada: las unidades entran gradualmente y avanzan automáticamente.
+- Seguridad fija detiene unidades; los vallados ralentizan sin redirigir.
+- Quienes llegan reducen la integridad del local.
+- Pausar permite observar, no comprar ni cambiar la composición.
+- Preparar la siguiente oleada con nuevo presupuesto, sin reparar el local.
+- Ganar al agotar la integridad o perder al completar tres oleadas.
+- Reiniciar desde el resultado sin recargar la página.
+
+Abrir el laboratorio suspende la partida y conserva su progreso. Ocultar la
+pestaña o girar el celular a vertical también suspende la simulación.
+Las estadísticas y cantidades son parámetros provisionales de balance.
+
+### Laboratorio 3D
+
 - Alternar ortográfica y perspectiva; cada cambio recentra la vista.
 - Explorar con arrastre, rueda o dos dedos; girar y hacer zoom con botones.
 - Elegir **Colocar**, tocar una zona o seleccionarla por su ID, confirmar,
@@ -76,5 +99,6 @@ No hay backend, cuentas ni telemetría.
 - Cambiar tamaño, ocultar la pestaña o girar a vertical interrumpe la medición.
 
 El mapa es esquemático; la esquina exacta todavía debe validarse. Los vallados
-no tienen efecto sobre las unidades en esta etapa. Todos los recursos visuales
+del laboratorio siguen siendo cosméticos; los de la partida sí ralentizan.
+Todos los recursos visuales
 son geometría y materiales generados en el proyecto, sin logos ni audio externo.

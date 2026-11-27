@@ -48,6 +48,7 @@ Base aprobada:
 Faltan aprobar: cantidad de oleadas, duración, recursos por fase, devolución
 por retirar defensas, reparación, dificultad y condiciones de empate.
 No asignar valores definitivos antes de probar el bucle.
+El corte de etapa 2 utiliza parámetros provisionales para permitir esas pruebas.
 
 ## Unidades y dispositivos candidatos
 
@@ -80,8 +81,8 @@ complejas. El listado completo no es un compromiso de alcance del prototipo.
   cada obstáculo y explicar visualmente los rechazos.
 
 Confirmado para el primer corte: los vallados ralentizan, sin cambiar rutas.
-No introducir búsqueda de caminos dinámica. En la etapa espacial son solo
-objetos visuales: el efecto de ralentización llegará con las reglas del juego.
+No introducir búsqueda de caminos dinámica. En el laboratorio son solo
+objetos visuales; en la partida implementada sí ralentizan.
 
 ## Eventos y progresión
 
@@ -110,3 +111,37 @@ Campaña, selección libre de niveles y progreso guardado quedan pendientes.
 Propuesta: ambiente porteño, efectos cómicos y señales claras de oleada y peligro.
 Controles de volumen y silencio. No usar canciones, transmisiones deportivas
 o cánticos grabados de terceros sin revisar derechos.
+
+## Corte jugable de ataque — etapa 2
+
+Implementado, pendiente validación del conjunto y revisión de balance.
+Evento piloto: festejo futbolero genérico y ficticio; sin club, canción o logo
+de terceros. El local se identifica por texto como McDonald's, sin logo.
+
+Parámetros provisionales:
+
+| Regla | Valor del corte |
+| --- | --- |
+| Integridad | 100 |
+| Oleadas máximas | 3 |
+| Presupuesto por oleada | 80 / 90 / 100 |
+| Básico | Coste 10, resistencia 14, velocidad 3.1, impacto 8 |
+| Resistente | Coste 20, resistencia 40, velocidad 2.2, impacto 18 |
+| Entrada de unidades | Una cada 0.6 segundos, en orden de preparación |
+| Seguridad | 4 guardias, alcance 3, control 8 cada 0.8 segundos |
+| Vallados | 3 zonas, radio 1.3, velocidad al 45% |
+
+Las distancias y estadísticas son unidades abstractas de juego.
+Cada atacante causa su impacto una sola vez al llegar y sale de la simulación.
+Los detenidos desaparecen sin heridas ni gore. La seguridad prioriza al atacante
+más avanzado dentro de alcance; los empates se resuelven por orden de incorporación.
+El control defensivo se resuelve antes de las llegadas en cada paso temporal.
+
+Se devuelve el coste completo al retirar unidades antes de iniciar. El presupuesto
+no se acumula entre oleadas y el local no se repara. No hay habilidades activas,
+mejoras ni control directo. Estas reglas son propuestas de balance, no decisiones
+definitivas de campaña.
+
+La pausa manual y la suspensión por laboratorio, pestaña oculta o vertical
+no permiten editar una oleada en curso. Una interrupción visible de más de un
+segundo produce pausa automática explícita, evitando resolver combate de golpe.

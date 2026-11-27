@@ -13,7 +13,8 @@ Consultar el [diseño](docs/diseno-juego.md) y el
 - No elegir silenciosamente el primer bando, el motor ni el multijugador.
 - Mantener PC y celular como plataformas iniciales: ninguna acción esencial
   puede depender exclusivamente de hover, botón derecho o teclado.
-- Mantener el mundo en 3D; la proyección definitiva sigue pendiente.
+- Mantener el mundo en 3D. El primer corte jugable usa cámara ortográfica con
+  ángulo isométrico; el laboratorio conserva ambas proyecciones.
 - Separar reglas de simulación de renderizado e interfaz.
 - Evitar depender de fotogramas por segundo para movimiento, tiempos o daño.
 - Mantener sátira caricaturesca sin gore. No presentar como hechos las conductas

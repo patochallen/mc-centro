@@ -25,8 +25,13 @@ alcance del prototipo aprobado. La cámara puede seguir abierta hasta la etapa 1
 
 ## Etapa 1 — Prototipo espacial y comparación de cámaras
 
-**Estado:** implementada; pendiente comparación del usuario, elección de cámara
-y pruebas en hardware de referencia. No se considera aprobada todavía.
+**Estado:** implementada; cámara ortográfica elegida para el corte jugable.
+Selección 3D, rechazo de arrastres, colocación, cancelación y retiro comprobados
+en escritorio. Los clics automatizados de los botones de cámara fallaron por
+intercepción del canvas; no se consideran verificados. Pruebas táctiles y
+rendimiento en hardware de referencia pendientes.
+El usuario autorizó avanzar con esas limitaciones documentadas; no se consideran
+aprobadas las validaciones pendientes.
 
 **Depende de:** etapa 0.
 
@@ -45,6 +50,12 @@ de cámaras y rendimiento según el protocolo aprobado.
 Elegir cámara y confirmar o corregir el stack con esa evidencia.
 
 ## Etapa 2 — Corte vertical de un bando
+
+**Estado:** implementada para ataque, con balance provisional. Type-check, build
+y 15 tests correctos. Verificados en escritorio: preparación, presupuesto,
+pausa sin compras, conservación de la pausa entre modos, victoria, derrota,
+presupuesto entre oleadas y reinicio. Pruebas táctiles y hardware físico pendientes.
+La etapa sigue pendiente de revisión del usuario y validación móvil.
 
 **Depende de:** etapa 1 y decisión del primer bando.
 

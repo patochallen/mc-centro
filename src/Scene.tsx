@@ -26,7 +26,7 @@ type SceneProps = {
   onBenchmarkInterrupted: () => void;
 };
 
-function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool' | 'command'>) {
+export function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool' | 'command'>) {
   const { set, size, gl } = useThree();
   const cameras = useMemo(() => ({
     orthographic: new OrthographicCamera(),
@@ -108,7 +108,7 @@ function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool' | 'co
   return null;
 }
 
-function Box({ position, size, color }: {
+export function Box({ position, size, color }: {
   position: [number, number, number];
   size: [number, number, number];
   color: string;
@@ -121,7 +121,7 @@ function Box({ position, size, color }: {
   );
 }
 
-function City() {
+export function City() {
   return (
     <group>
       <Box position={[0, -0.25, 0]} size={[38, 0.5, 38]} color="#bdc7ba" />
@@ -178,7 +178,7 @@ function City() {
   );
 }
 
-function Routes() {
+export function Routes() {
   return (
     <group>
       {routes.flatMap((route, routeIndex) => Array.from({ length: 25 }, (_, index) => {
@@ -242,7 +242,7 @@ function People({ moving }: { moving: boolean }) {
   );
 }
 
-function Barrier({ x, z }: { x: number; z: number }) {
+export function Barrier({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0, z]}>
       <Box position={[0, 0.55, 0]} size={[1.6, 0.65, 0.16]} color="#f1bd60" />
