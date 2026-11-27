@@ -5,6 +5,10 @@ Las etapas indican dependencias y entregables, no fechas prometidas.
 
 ## Etapa 0 — Cerrar decisiones de arranque
 
+**Estado:** cerrada el 2026-11-26 con autorización del prototipo. Dispositivos
+físicos y perfil de red pendientes; no bloquean el prototipo, sí la acreditación
+de rendimiento y carga. Ver D-08 a D-14 en el registro.
+
 **Entregable:** actualización del registro de decisiones.
 
 Resolver:
@@ -20,6 +24,9 @@ Resolver:
 alcance del prototipo aprobado. La cámara puede seguir abierta hasta la etapa 1.
 
 ## Etapa 1 — Prototipo espacial y comparación de cámaras
+
+**Estado:** implementada; pendiente comparación del usuario, elección de cámara
+y pruebas en hardware de referencia. No se considera aprobada todavía.
 
 **Depende de:** etapa 0.
 

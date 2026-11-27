@@ -18,10 +18,11 @@ de este documento son propuestas para discutir y probar.
 - Administrar presupuesto, cobertura y mejoras.
 - Resistir oleadas y proteger la integridad del local.
 
-No se presupone control individual de personajes. Control directo, pausa táctica
-y habilidades activas quedan pendientes.
+Confirmado para el primer corte: unidades automáticas, sin control individual;
+pausa para observar y sin compras durante la oleada. Habilidades activas
+quedan pendientes.
 
-## Bucle de partida propuesto
+## Bucle base aprobado
 
 1. Presentar evento, mapa, objetivo y dificultad.
 2. Preparación: distribuir recursos y ver entradas conocidas.
@@ -29,13 +30,13 @@ y habilidades activas quedan pendientes.
 4. Balance de oleada: mostrar pérdidas abstractas, recursos y estado del local.
 5. Nueva preparación o resultado final.
 
-Para un prototipo de ataque, la defensa puede usar una disposición prefijada.
-Para uno de defensa, las oleadas pueden estar guionadas. Esto permite probar
+El primer corte será de ataque con defensa prefijada. Después se implementará
+un modo de defensa contra oleadas. Esto permite probar
 el bucle sin construir primero una IA estratégica completa.
 
 ## Victoria, derrota y economía
 
-Propuesta inicial:
+Base aprobada:
 
 - El local tiene una barra de integridad; llegar a cero representa una derrota
   caricaturesca de la defensa, sin afectar personas dentro del edificio.
@@ -78,8 +79,9 @@ complejas. El listado completo no es un compromiso de alcance del prototipo.
 - Si luego se permite colocación libre, validar conectividad antes de aceptar
   cada obstáculo y explicar visualmente los rechazos.
 
-Elegir entre obstáculos que ralentizan y obstáculos que redirigen es una
-decisión pendiente. No introducir búsqueda de caminos dinámica por anticipado.
+Confirmado para el primer corte: los vallados ralentizan, sin cambiar rutas.
+No introducir búsqueda de caminos dinámica. En la etapa espacial son solo
+objetos visuales: el efecto de ralentización llegará con las reglas del juego.
 
 ## Eventos y progresión
 
@@ -100,7 +102,8 @@ Campaña, selección libre de niveles y progreso guardado quedan pendientes.
 - Desplazamiento y zoom no deben disparar colocaciones accidentales.
 - No depender de hover ni distinguir unidades solamente por color.
 - Mostrar alcance, coste, estado del local, oleada y motivo de acción inválida.
-- Definir orientación móvil, pausa y velocidad tras probar en dispositivos.
+- Celular horizontal con aviso en vertical, pausa para observar.
+  Velocidad ajustable todavía pendiente.
 
 ## Sonido
 

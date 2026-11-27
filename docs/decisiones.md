@@ -17,33 +17,37 @@ Registro inicial: 2026-11-26.
 | D-05 | Probar ambas cámaras antes de decidir | Comparación ortográfica/isométrica y perspectiva |
 | D-06 | Sátira caricaturesca sin gore, con referencias reales | Dirección editorial y visual consistente |
 | D-07 | Implementación por etapas y documentación Markdown | Validar cada incremento antes del siguiente |
+| D-08 | Ataque primero contra defensa prefijada | Primer corte jugable enfocado en tower offense |
+| D-09 | Dos modos contra IA; multijugador futuro fuera del MVP | No incluir red ni backend en el prototipo |
+| D-10 | TypeScript + Vite + React + React Three Fiber autorizados | Stack del prototipo; validar en móviles |
+| D-11 | Unidades automáticas, presupuesto por preparación e integridad del local | Base del primer bucle jugable |
+| D-12 | Pausa para observar; sin compras durante la oleada; vallados ralentizan sin redirigir | Sin control directo ni búsqueda de caminos dinámica en el primer corte |
+| D-13 | Celular horizontal, aviso en vertical | Interfaz y pruebas táctiles en horizontal |
+| D-14 | Metas de rendimiento del plan técnico aprobadas, sujetas a dispositivos de referencia | No certificar rendimiento hasta medir en hardware identificado |
+
+D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
+El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
+iniciales son Chrome de escritorio y Safari/Chrome móviles.
 
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
 | --- | --- | --- |
 | P-01 | Estética low-poly | Prototipo y dirección de arte |
-| P-02 | TypeScript, Vite, React y React Three Fiber | Etapa 0; confirmar con prueba móvil |
-| P-03 | Primer corte contra oponente prefijado | Etapa 0 |
-| P-04 | Rutas predefinidas y colocación acotada | Etapas 0–2 |
-| P-05 | Economía por preparación e integridad del local | Etapa 0 y prueba de bucle |
+| P-04 | Rutas predefinidas y colocación acotada | Prototipo de etapa 1; reglas finales en etapa 2 |
 | P-06 | Civiles ambientales fuera de las interacciones de daño | Revisión editorial |
-| P-07 | Objetivos de rendimiento del plan técnico | Etapa 0 y medición en etapa 1 |
+
+P-02, P-03, P-05 y P-07 fueron aprobadas y quedan representadas en D-08 a D-14.
 
 ## Pendientes prioritarios
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-01 | ¿Ataque o defensa primero? | Corte vertical; preferiblemente etapa 0 |
-| A-02 | ¿Modos separados, roles alternados o PvP? | Arquitectura de producción |
-| A-03 | ¿Multijugador en MVP, futuro o ninguno? | Arquitectura de producción |
-| A-04 | ¿Qué stack autorizamos para el prototipo? | Etapa 1 |
 | A-05 | ¿Qué celulares, PC y navegadores serán referencia? | Medición de etapa 1 |
-| A-06 | ¿Horizontal obligatoria o soporte vertical? | Diseño de interfaz de etapa 1 |
 | A-07 | ¿Cuál cámara gana la comparación y con qué controles? | Etapa 2 |
-| A-08 | ¿Unidades automáticas, control directo o mezcla? | Etapa 2 |
-| A-09 | ¿Preparación por oleadas, pausa y cambios durante la acción? | Etapa 2 |
-| A-10 | ¿Vallados ralentizan o cambian rutas? | Lógica de colocación |
+| A-11 | ¿Qué perfil de red se usará para medir carga inicial? | Acreditar la meta de carga |
+
+A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 
 ## Pendientes posteriores
 
