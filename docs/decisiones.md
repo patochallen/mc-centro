@@ -51,6 +51,8 @@ Registro inicial: 2026-11-26.
 | D-39 | Diferir el JSON de defensa en producción y pasar a publicación | No aprobar ni inferir rendimiento de defensa; no exigir esa muestra para publicar |
 | D-40 | Publicar la candidata en GitHub Pages de `patochallen/mc-centro` | Despliegue autorizado; no cambiar visibilidad, crear cuentas ni añadir servicios pagos |
 | D-41 | Saltar la medición de carga utilizable y continuar tras la publicación | Cerrar etapa 5 con ese pendiente explícito; no certificar la meta ≤10 s |
+| D-42 | Aprobar Apoyo y Control de grupos con los valores propuestos para probar | Bonificación radial no acumulable y control de hasta tres objetivos; balance provisional |
+| D-43 | Piloto solo en Fútbol, con sustituciones contra IA | Clásico, Manifestación y Recital conservan el corte anterior |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -141,6 +143,18 @@ cumplimiento acreditado de todas las mediciones. Carga utilizable, defensa en
 producción, estrés 80/12 y móvil permanecen diferidos. No se afirma evaluación
 legal ni aprobación de nuevas mecánicas, campaña o multijugador.
 
+D-42 y D-43 aprobadas el 2026-11-27 antes de implementar etapa 6.
+Apoyo: coste 25, resistencia 18, velocidad 2.6, impacto 6; +20% de velocidad
+a básicos/resistentes en radio 2, sin afectar apoyos ni acumularse.
+Control de grupos: coste 40, alcance 3, control 4 cada 0.8 s, hasta tres objetivos,
+por avance e ID. Ocupa un puesto S; devolución completa durante preparación.
+
+Solo Fútbol incorpora el contenido: un básico sustituido por apoyo en oleadas
+defensivas 2 y 3, sin cambiar cantidad/rutas; en ataque S4 usa Control de grupos.
+Sin campaña, mejoras permanentes, cambios de guardado, móvil ni multijugador.
+Valores aprobados para prueba, no balance definitivo ni aceptación del piloto
+jugable. La versión pública de etapa 5 no se actualiza automáticamente.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -159,7 +173,7 @@ P-01 aprobada mediante D-31.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-14 | Alcance y reglas del siguiente bloque de jugabilidad en PC | Implementar etapa 6 |
+| A-15 | Revisión jugable y visual del piloto de Fútbol en ataque y defensa | Cerrar el bloque de etapa 6 |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
@@ -168,6 +182,7 @@ A-05 y A-11 resueltas por D-38; faltan resultados, no la selección del equipo/p
 A-12: ataque medido en producción; defensa diferida por D-39. Autorización de
 publicación de A-13 resuelta por D-40; despliegue correcto y escena comprobada.
 Falta acreditar la meta de carga utilizable.
+A-14 resuelta por D-42/D-43. A-13 diferida por D-41, no aprobada como medición.
 
 ## Pendientes posteriores
 

@@ -4,8 +4,8 @@ import { PCFShadowMap } from 'three';
 import GameScene from './GameScene';
 import SceneBoundary from './SceneBoundary';
 import useGame from './useGame';
-import { defenseRules, defenseSlots, defenseStats, gameRules, getDefenseWave, guards, routeOptions, unitKinds, unitStats } from './game';
-import type { GameAction, GameMode, RouteId } from './game';
+import { crowdRules, defenseRules, defenseSlots, defenseStats, gameRules, getDefenseKinds, getDefenseWave, getGuards, getUnitKinds, routeOptions, supportRules, unitStats } from './game';
+import type { DefenseKind, GameAction, GameMode, RouteId } from './game';
 import type { CameraAction, Tool } from './prototype';
 import { gameEvents, getGameEvent, isEventId } from './events';
 import type { EventId } from './events';
@@ -28,6 +28,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
   const defending = mode === 'defense';
   const [route, setRoute] = useState<RouteId>(0);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  const [selectedDefense, setSelectedDefense] = useState<DefenseKind>('guard');
   const [tool, setTool] = useState<Tool>('navigate');
   const [command, setCommand] = useState({ id: 0, action: 'home' as CameraAction });
   const [quality, setQuality] = useState<'low' | 'standard'>('standard');
@@ -57,7 +58,14 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
   const preparing = game.phase === 'preparation';
   const terminal = game.phase === 'won' || game.phase === 'lost';
   const slot = defenseSlots.find((entry) => entry.id === selectedSlot);
-  const slotOccupied = !!slot && game.deployed.includes(slot.id);
+  const deployedDefense = game.deployed.find((entry) => entry.id === selectedSlot);
+  const slotOccupied = !!deployedDefense;
+  const defenseChoices = slot ? getDefenseKinds(game.eventId, slot) : [];
+  const previewKind = deployedDefense?.kind
+    ?? (defenseChoices.includes(selectedDefense) ? selectedDefense : slot?.kind ?? 'guard');
+  const availableUnits = getUnitKinds(game.eventId);
+  const activeGuards = getGuards(game);
+  const supportBoost = Math.round((supportRules.speedMultiplier - 1) * 100);
   const upcomingWave = getDefenseWave(game);
   const event = getGameEvent(game.eventId);
   const previousAudioState = useRef(game);
@@ -148,6 +156,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
     if (action.type === 'restart') {
       setPaused(false); setRoute(0); setTool('navigate');
       setSelectedSlot(null);
+      setSelectedDefense('guard');
       setConfirmNewGame(false);
       setMessage(defending ? 'Partida reiniciada. Prepará la defensa.' : 'Partida reiniciada. Armá una nueva composición.');
     }
@@ -160,7 +169,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
     <main className={`app game ${mode}-game`}>
       <header className="topbar">
         <div className="brand"><span className="brand-mark" aria-hidden="true">▲</span><div><h1>OBELISCO</h1><p>9 DE JULIO × CORRIENTES</p></div></div>
-        <div className="stage-label"><span className="status-dot" /> ETAPA 05 <span className="stage-detail">/ {event.name.toUpperCase()} · {defending ? 'DEFENSA' : 'ATAQUE'}</span></div>
+        <div className="stage-label"><span className="status-dot" /> ETAPA 06 <span className="stage-detail">/ {event.name.toUpperCase()} · {defending ? 'DEFENSA' : 'ATAQUE'}</span></div>
         <span className="prototype-badge">CORTE JUGABLE · BALANCE PROVISIONAL</span>
       </header>
       <div className="workspace">
@@ -176,7 +185,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
                 setMessage('Se perdió el contexto gráfico. Volvé a cargar para continuar.');
               })}>
               <GameScene snapshot={game} stateRef={stateRef} command={command} tool={measuring ? 'place' : tool} route={route}
-                selectedSlot={selectedSlot} onSlot={setSelectedSlot}
+                selectedSlot={selectedSlot} onSlot={(id) => { setSelectedSlot(id); setSelectedDefense('guard'); }}
                 selectable={preparing} quality={quality} onRoute={setRoute} onReady={onReady} />
               {measuring && <GameBenchmark stateRef={stateRef} quality={quality} audioEnabled={audioEnabled} audioVolume={audioVolume}
                 onProgress={setMeasuredSeconds} onResult={onBenchmarkResult} onInterrupted={onBenchmarkInterrupted} />}
@@ -188,7 +197,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
             <span>INTEGRIDAD DEL LOCAL</span><strong>{game.integrity}<small> / {gameRules.integrity}</small></strong>
             <progress aria-label="Integridad del local" max={gameRules.integrity} value={game.integrity} />
           </div>
-          <div className="map-legend"><span><i className="route-a" /> Ruta A</span><span><i className="route-b" /> Ruta B</span><span><i className="route-c" /> Ruta C</span><span>Anillos celestes: alcance de seguridad</span></div>
+          <div className="map-legend"><span><i className="route-a" /> Ruta A</span><span><i className="route-b" /> Ruta B</span><span><i className="route-c" /> Ruta C</span><span>Anillos celestes: alcance de seguridad</span>{game.eventId === 'football' && <span>Aura verde: apoyo +{supportBoost}%</span>}</div>
           <div className="camera-toolbar" aria-label="Controles de cámara">
             <button disabled={measuring} aria-label="Alejar cámara" onClick={() => cameraAction('zoom-out')}>−</button>
             <button disabled={measuring} aria-label="Acercar cámara" onClick={() => cameraAction('zoom-in')}>+</button>
@@ -246,6 +255,12 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
             <p>{defending ? 'Protegé el local durante tres oleadas. Comprá seguridad y vallados antes de iniciar.' : `Agotá la integridad del local en hasta ${gameRules.budgets.length} oleadas. Seguridad y vallados ya están desplegados.`}</p>
           </div>
           <div className="event-rhythm"><strong>{event.name}</strong><p>{event.rhythm}</p></div>
+          {game.eventId === 'football' && <div className="tactical-note">
+            <strong>Piloto · Apoyo y control de grupos</strong>
+            <p>Apoyo acelera básicos/resistentes cercanos un {supportBoost}% en radio {supportRules.radius}, sin acumulación.
+              {defending ? ' La IA incorpora un apoyo en oleadas 2 y 3. Los puestos S permiten elegir seguridad o control de grupos.'
+                : ' La defensa fija de S4 controla hasta tres objetivos; el resto conserva seguridad normal.'}</p>
+          </div>}
           <div className="game-summary">
             <div><span>OLEADA</span><strong>{game.wave} / {gameRules.budgets.length}</strong></div>
             <div><span>PRESUPUESTO</span><strong>{game.budget}<small> créditos</small></strong></div>
@@ -255,22 +270,27 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
               <legend>01 / ZONAS DE DEFENSA</legend>
               <div className="pad-list" aria-label="Zonas de defensa">
                 {defenseSlots.map((entry) => <button key={entry.id} aria-pressed={entry.id === selectedSlot}
-                  onClick={() => { setSelectedSlot(entry.id); setTool('place'); }}>
-                  {entry.id}{game.deployed.includes(entry.id) ? ' ✓' : ''}
+                  onClick={() => { setSelectedSlot(entry.id); setSelectedDefense('guard'); setTool('place'); }}>
+                  {entry.id}{game.deployed.some((deployed) => deployed.id === entry.id) ? ' ✓' : ''}
                 </button>)}
               </div>
               <p className="hint">S: seguridad · V: vallado. Elegí por ID o desde el mapa con la herramienta Colocar.</p>
               {slot && <div className="defense-preview" aria-label="Vista previa de defensa">
-                <strong>{slot.id} · {defenseStats[slot.kind].name}</strong>
-                <p className="hint">{slot.kind === 'guard'
-                  ? 'Alcance 3 · control 8 cada 0.8 s. El anillo muestra cobertura.'
+                {!slotOccupied && defenseChoices.length > 1 && <div className="segmented" role="group" aria-label="Tipo de defensa">
+                  {defenseChoices.map((kind) => <button key={kind} aria-pressed={previewKind === kind}
+                    onClick={() => setSelectedDefense(kind)}>{defenseStats[kind].name}</button>)}
+                </div>}
+                <strong>{slot.id} · {defenseStats[previewKind].name}</strong>
+                <p className="hint">{previewKind === 'crowd'
+                  ? `Alcance ${crowdRules.range} · control ${crowdRules.damage} a hasta ${crowdRules.maxTargets} objetivos cada ${crowdRules.interval} s. Prioriza mayor avance.`
+                  : slot.kind === 'guard' ? 'Alcance 3 · control 8 cada 0.8 s. El anillo muestra cobertura.'
                   : `Ruta ${routeOptions[slot.route!]!.name} · velocidad al 45% en radio 1.3.`}</p>
-                <span>{slotOccupied ? 'Desplegado' : `Coste: ${defenseStats[slot.kind].cost} créditos`}</span>
+                <span>{slotOccupied ? 'Desplegado' : `Coste: ${defenseStats[previewKind].cost} créditos`}</span>
                 <div className="placement-actions">
                   {slotOccupied
                     ? <button onClick={() => act({ type: 'withdraw', slotId: slot.id })}>Retirar defensa</button>
-                    : <button className="primary" disabled={game.budget < defenseStats[slot.kind].cost}
-                      onClick={() => act({ type: 'deploy', slotId: slot.id })}>Confirmar defensa</button>}
+                    : <button className="primary" disabled={game.budget < defenseStats[previewKind].cost}
+                      onClick={() => act({ type: 'deploy', slotId: slot.id, kind: previewKind })}>Confirmar defensa</button>}
                   <button onClick={() => { setSelectedSlot(null); setMessage('Vista previa cancelada.'); }}>Cancelar</button>
                 </div>
               </div>}
@@ -278,7 +298,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
             <section className="tactical-note" aria-label="Próxima oleada">
               <strong>Oleada {game.wave} · {upcomingWave.length} atacantes</strong>
               <ul className="wave-preview">
-                {routeOptions.map((option) => <li key={option.id}>Ruta {option.name}: {unitKinds.map((kind) =>
+                {routeOptions.map((option) => <li key={option.id}>Ruta {option.name}: {availableUnits.map((kind) =>
                   `${upcomingWave.filter((unit) => unit.route === option.id && unit.kind === kind).length} ${unitStats[kind].name.toLowerCase()}`
                 ).join(' · ')}</li>)}
               </ul>
@@ -293,10 +313,12 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
             <p className="hint">{routeOptions[route]!.description}. Las unidades ya agregadas conservan su ruta.</p>
             <legend className="sublegend">02 / COMPOSICIÓN</legend>
             <div className="unit-cards">
-              {unitKinds.map((kind) => {
+              {availableUnits.map((kind) => {
                 const stats = unitStats[kind];
                 return <div className={`unit-card ${kind}`} key={kind}>
-                  <div><strong>{stats.name}</strong><span>{stats.hp} resistencia · {stats.damage} impacto</span><small>{kind === 'basic' ? 'Rápido y económico.' : 'Más lento; soporta más control.'}</small></div>
+                  <div><strong>{stats.name}</strong><span>{stats.hp} resistencia · {stats.damage} impacto</span><small>{kind === 'basic' ? 'Rápido y económico.' : kind === 'support'
+                    ? `Apoyo: +${supportBoost}% de velocidad a básicos/resistentes en radio ${supportRules.radius}; no se acumula.`
+                    : 'Más lento; soporta más control.'}</small></div>
                   <button disabled={game.budget < stats.cost} aria-label={`Agregar ${stats.name} (${stats.cost} créditos)`} onClick={() => act({ type: 'add', kind, route })}>+ {stats.cost}</button>
                 </div>;
               })}
@@ -321,7 +343,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
           <div className="tactical-note"><strong>{defending ? `${game.deployed.length} defensas desplegadas` : 'Defensa fija'}</strong>
             <p>{defending
               ? `Las defensas y créditos se conservan. Refuerzo: ${defenseRules.reinforcements[1]} créditos por nueva oleada. Retirar devuelve el 100%; no hay reparación ni mejoras.`
-              : `${guards.length} guardias, ${gameRules.slowFactor * 100}% de velocidad al pasar un vallado. Los anillos muestran alcance; las barras verdes, resistencia.`}</p>
+              : `${activeGuards.filter((guard) => guard.kind === 'guard').length} guardias${game.eventId === 'football' ? ' y control de grupos en S4' : ''}, ${gameRules.slowFactor * 100}% de velocidad al pasar un vallado. Los anillos muestran alcance; las barras verdes, resistencia.`}</p>
           </div>
           <fieldset>
             <legend>03 / CÁMARA Y CALIDAD</legend>
@@ -368,6 +390,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
           <li>Iniciá la oleada: avanzan automáticamente y seguridad puede detenerlos. Tu orden de preparación sigue el ritmo del evento.</li>
         </>}</ol>
         <p>Los vallados ralentizan, no bloquean rutas. Durante una oleada no podés comprar ni retirar; la pausa permite observar.</p>
+        {game.eventId === 'football' && <p>En Fútbol, Apoyo acelera un {supportBoost}% a básicos/resistentes a distancia ≤{supportRules.radius}, sin afectar apoyos ni acumularse. Se combina con vallados y termina al salir de alcance o ser detenido. Control de grupos aplica {crowdRules.damage} de control a hasta {crowdRules.maxTargets} objetivos cada {crowdRules.interval} s; en defensa ocupa un puesto S en lugar de seguridad.</p>}
         <p>Arrastrá para desplazar la cámara; rueda para zoom o usá los botones. Una partida nueva pide confirmación si ya tenés progreso.</p>
         <p className="hint">Sátira ficticia, sin gore ni daño a civiles. Referencias esquemáticas, sin afiliación ni patrocinio. Abrir esta ayuda pausa una oleada en curso; reanudala desde el panel al cerrar.</p>
         <button className="primary" autoFocus onClick={() => setHelpOpen(false)}>Entendido</button>

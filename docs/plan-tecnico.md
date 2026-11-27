@@ -618,3 +618,48 @@ Avisos/procedencia y publicación documentados no equivalen a evaluación legal.
 Actualización solo documental: no se repiten tests, build, Playwright ni
 despliegue por este cierre. Etapa 6 es una propuesta de profundidad jugable
 en PC; falta aprobar alcance y reglas antes de implementarla.
+
+## Etapa 6 — piloto de Fútbol, 2026-11-27
+
+D-42/D-43 aprueban Apoyo y Control de grupos con valores provisionales,
+solo en Fútbol y con sustituciones contra IA; no amplían campaña ni plataformas.
+
+### Implementación
+
+- `game.ts`: disponibilidad validada por evento y zona, apoyo radial no
+  acumulable y control de hasta tres objetivos. Control y detenciones se resuelven
+  antes de calcular beneficiarios sobre posiciones previas al movimiento.
+  Reutilizar el mismo paso fijo; no introducir relojes ligados al render.
+- Defensa desplegada guarda `{id, kind}` para conservar elección y retirar por
+  coste real. Targets defensivos son listas por puesto; cooldowns y prioridades
+  existentes conservados. Sin migración: las partidas no se persisten.
+- Fútbol: primer básico sustituido en oleadas defensivas 2/3, cantidad/rutas
+  conservadas; S4 de defensa fija sustituido por Control de grupos.
+- `PlayableGame.tsx`: compras y selector de defensa, costes/retirada, próxima
+  composición, ayuda y aviso del piloto. Helpers de disponibilidad compartidos
+  con simulación, sin ofrecer compras que las reglas rechazan.
+- `GameScene.tsx`: aura y silueta de apoyo instanciadas, señales de control de
+  varios objetivos y modelo de puesto propio. Capacidad existente de 10 unidades
+  suficiente; hasta 12 señales defensivas (4 puestos × 3 objetivos).
+- Contadores de victorias y clave de almacenamiento conservados; sin nuevas
+  dependencias, servicios, recursos externos ni despliegue automático.
+
+### Validación del bloque
+
+- Type-check/build para `/mc-centro/` y 41 tests correctos.
+- Se conservan las 34 pruebas previas; siete nuevas cubren compras/ocupación/
+  devolución, disponibilidad, radio y no acumulación, exclusión de apoyos,
+  pérdida del efecto al detener la fuente y combinación con vallados,
+  prioridad/límite/intervalo de control, igualdad a 30/60/144 FPS y sustituciones
+  contra IA con preservación de otros eventos.
+- HTTP del preview correcto. El intento acotado de comprobar selector/compras
+  en PC agotó 5 s en el selector inicial; no se forzaron clics ni se reiteró el
+  flujo. No se afirma que compras, retirada o presentación del piloto hayan
+  pasado en navegador. Revisión manual jugable/visual pendiente.
+- No se ejecutaron partidas largas, nuevos benchmarks ni pruebas móviles.
+  Las mediciones históricas de etapa 5 no certifican el contenido nuevo.
+- Continúa el aviso de bundle >500 kB: aproximadamente 1.229 MB JS minificado /
+  335.4 kB gzip. No se repite build ni suite por la documentación del bloque.
+
+Etapa 6 sigue abierta. La implementación está local; la publicación de etapa 5
+permanece sin actualizar hasta revisión y despliegue posterior.

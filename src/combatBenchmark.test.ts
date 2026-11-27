@@ -21,7 +21,8 @@ describe('medición de combate real', () => {
 
   it('no acepta una muestra incompleta y termina exactamente a los 60 segundos', () => {
     const measurement = createCombatMeasurement();
-    const game = { ...createGame('defense'), phase: 'running' as const, deployed: ['S1', 'S2', 'V1'],
+    const game = { ...createGame('defense'), phase: 'running' as const,
+      deployed: [{ id: 'S1', kind: 'guard' as const }, { id: 'S2', kind: 'guard' as const }, { id: 'V1', kind: 'barrier' as const }],
       units: [{ id: 1, kind: 'basic' as const, route: 0 as const, progress: 0.2, hp: 14 }] };
     expect(() => summarizeCombat(measurement)).toThrow('60 segundos');
     for (let second = 0; second <= 66; second++) recordCombatFrame(measurement, second * 1000, game);

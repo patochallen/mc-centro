@@ -182,19 +182,30 @@ sin errores bloqueantes, derechos de recursos documentados y metas verificadas.
 El cierre por D-41 acepta el corte publicado con las mediciones diferidas
 identificadas; no equivale a acreditar íntegramente este criterio técnico.
 
-## Etapa 6 propuesta — Profundidad jugable en PC
+## Etapa 6 — Profundidad jugable en PC
 
-**Estado:** propuesta, no aprobada ni iniciada.
+**Estado:** en curso. Piloto aprobado por D-42/D-43 e implementado solo en Fútbol:
+Apoyo y Control de grupos, compras durante preparación y sustituciones contra IA.
+Type-check/build y 41 tests correctos. Revisión jugable/visual en PC pendiente;
+la prueba automatizada del selector agotó el tiempo y no se repitió en bucle.
+No se publicó una actualización de etapa 6.
 
-**Depende de:** etapa 5; aprobación de alcance y reglas nuevas antes de implementar.
+**Depende de:** etapa 5.
 
-Recomendación de primer bloque: una unidad de apoyo y una defensa orientada
-a controlar grupos, con funciones distintas de básicos/resistentes y seguridad
-actuales. Definir interacción, costes, límites y despliegue antes de implementarlas.
+Primer bloque: reglas y valores provisionales del
+[diseño](diseno-juego.md#piloto-de-fútbol--etapa-6), disponibles solo en Fútbol.
+El apoyo no se acumula ni acelera otros apoyos; control de grupos ocupa un
+puesto S en lugar de seguridad, con retirada por su coste real.
+IA: sustituir el primer básico en oleadas 2 y 3 y cambiar S4 en defensa fija
+de ataque. Misma cantidad de atacantes y mismas rutas.
 
-Conservar el clásico y los balances aceptados salvo cambios expresamente aprobados.
-Luego evaluar cómo incorporarlas a los eventos y, en otro bloque, una campaña
-corta. No asumir desbloqueos, mejoras permanentes ni cambios de persistencia.
+**Aceptación del bloque:** compras/retiros e información correctas en ambos modos,
+apoyo/área legibles, ausencia de regresiones en los otros eventos y revisión
+jugable del balance provisional. No cerrar ni extender el piloto por pasar tests.
+
+Clásico, Manifestación y Recital conservan sus reglas. Ampliar a otros eventos
+y, después, campaña corta requieren nueva aprobación.
+No asumir desbloqueos, mejoras permanentes ni cambios de persistencia.
 PC sigue como foco; móvil y multijugador no se habilitan automáticamente.
 
 ## Regla de alcance

@@ -4,10 +4,16 @@ import { eventSpawnTime, getGameEvent } from './events';
 import type { EventId } from './events';
 
 export type RouteId = 0 | 1 | 2;
-export type UnitKind = 'basic' | 'resistant';
+export type UnitKind = 'basic' | 'resistant' | 'support';
 export type Phase = 'preparation' | 'running' | 'between-waves' | 'won' | 'lost';
 export type GameMode = 'attack' | 'defense';
-export type DefenseKind = 'guard' | 'barrier';
+export type DefenseKind = 'guard' | 'crowd' | 'barrier';
+export type GuardKind = Exclude<DefenseKind, 'barrier'>;
+export type Guard = {
+  id: string; position: Point; kind: GuardKind;
+  range: number; damage: number; interval: number; maxTargets: number;
+};
+export type DeployedDefense = { id: string; kind: DefenseKind };
 
 export const routeOptions: readonly { id: RouteId; name: string; description: string }[] = [
   { id: 0, name: 'A', description: 'Corrientes oeste · recorrido largo' },
@@ -17,8 +23,16 @@ export const routeOptions: readonly { id: RouteId; name: string; description: st
 export const unitStats = {
   basic: { name: 'Básico', cost: 10, hp: 14, speed: 3.1, damage: 8, color: '#e6ac60' },
   resistant: { name: 'Resistente', cost: 20, hp: 40, speed: 2.2, damage: 18, color: '#b999df' },
+  support: { name: 'Apoyo', cost: 25, hp: 18, speed: 2.6, damage: 6, color: '#81d1ad' },
 } satisfies Record<UnitKind, { name: string; cost: number; hp: number; speed: number; damage: number; color: string }>;
-export const unitKinds: readonly UnitKind[] = ['basic', 'resistant'];
+const baseUnitKinds: readonly UnitKind[] = ['basic', 'resistant'];
+export const unitKinds: readonly UnitKind[] = [...baseUnitKinds, 'support'];
+export const supportRules = { radius: 2, speedMultiplier: 1.2 };
+export const crowdRules = { range: 3, damage: 4, interval: 0.8, maxTargets: 3 };
+
+export function getUnitKinds(eventId: EventId) {
+  return eventId === 'football' ? unitKinds : baseUnitKinds;
+}
 export const gameRules = {
   integrity: 100,
   budgets: [80, 90, 100] as const,
@@ -28,11 +42,11 @@ export const gameRules = {
 };
 export const FIXED_STEP = 1 / 30;
 
-export const guards: readonly { id: string; position: Point; range: number; damage: number; interval: number }[] = [
-  { id: 'S1', position: [-6, -5.2], range: 3, damage: 8, interval: 0.8 },
-  { id: 'S2', position: [6.3, 6], range: 3, damage: 8, interval: 0.8 },
-  { id: 'S3', position: [6.3, -10], range: 3, damage: 8, interval: 0.8 },
-  { id: 'S4', position: [8, -3.5], range: 3, damage: 8, interval: 0.8 },
+export const guards: readonly Guard[] = [
+  { id: 'S1', position: [-6, -5.2], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S2', position: [6.3, 6], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S3', position: [6.3, -10], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S4', position: [8, -3.5], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
 ];
 export const slowingBarriers: readonly { route: RouteId; position: Point }[] = [
   { route: 0, position: [-6, -3.7] },
@@ -43,9 +57,10 @@ export const slowingBarriers: readonly { route: RouteId; position: Point }[] = [
 export const defenseRules = { initialBudget: 90, reinforcements: [0, 30, 30] as const };
 export const defenseStats = {
   guard: { name: 'Seguridad', cost: 30 },
+  crowd: { name: 'Control de grupos', cost: 40 },
   barrier: { name: 'Vallado', cost: 10 },
 };
-export const defenseSlots: readonly { id: string; kind: DefenseKind; position: Point; route: RouteId | null }[] = [
+export const defenseSlots: readonly { id: string; kind: 'guard' | 'barrier'; position: Point; route: RouteId | null }[] = [
   ...guards.map((guard) => ({ id: guard.id, kind: 'guard' as const, position: guard.position, route: null })),
   ...slowingBarriers.map((barrier, index) => ({
     id: `V${index + 1}`, kind: 'barrier' as const, position: barrier.position, route: barrier.route,
@@ -70,13 +85,26 @@ export const defenseWaves: readonly (readonly { kind: UnitKind; route: RouteId }
 ];
 
 export function getGuards(state: GameState) {
-  return state.mode === 'attack' ? guards : guards.filter((guard) => state.deployed.includes(guard.id));
+  if (state.mode === 'attack' && state.eventId !== 'football') return guards;
+  const active = state.mode === 'attack' ? guards
+    : guards.filter((guard) => state.deployed.some((entry) => entry.id === guard.id));
+  return active.map((guard): Guard => {
+    const crowd = state.mode === 'attack'
+      ? state.eventId === 'football' && guard.id === 'S4'
+      : state.deployed.some((entry) => entry.id === guard.id && entry.kind === 'crowd');
+    return crowd ? { ...guard, ...crowdRules, kind: 'crowd' } : guard;
+  });
 }
 
 export function getBarriers(state: GameState) {
   return state.mode === 'attack' ? slowingBarriers : slowingBarriers.filter(
-    (_, index) => state.deployed.includes(`V${index + 1}`),
+    (_, index) => state.deployed.some((entry) => entry.id === `V${index + 1}`),
   );
+}
+
+export function getDefenseKinds(eventId: EventId, slot: Pick<typeof defenseSlots[number], 'kind'>): readonly DefenseKind[] {
+  if (slot.kind === 'barrier') return ['barrier'];
+  return eventId === 'football' ? ['guard', 'crowd'] : ['guard'];
 }
 
 const routeLengths = routes.map((route) => route.slice(1).reduce((sum, point, index) => {
@@ -90,7 +118,7 @@ export type PendingUnit = PlannedUnit & { spawnAt: number };
 export type GameState = {
   eventId: EventId;
   mode: GameMode;
-  deployed: string[];
+  deployed: DeployedDefense[];
   phase: Phase;
   wave: number;
   budget: number;
@@ -101,14 +129,14 @@ export type GameState = {
   nextId: number;
   ticks: number;
   guardCooldowns: number[];
-  guardTargets: (number | null)[];
+  guardTargets: number[][];
   arrived: number;
   stopped: number;
 };
 export type GameAction =
   | { type: 'add'; kind: UnitKind; route: RouteId }
   | { type: 'remove'; id: number }
-  | { type: 'deploy'; slotId: string }
+  | { type: 'deploy'; slotId: string; kind?: DefenseKind }
   | { type: 'withdraw'; slotId: string }
   | { type: 'launch' }
   | { type: 'next-wave' }
@@ -122,7 +150,7 @@ export function createGame(mode: GameMode = 'attack', eventId: EventId = 'classi
     budget: mode === 'attack' ? gameRules.budgets[0] : defenseRules.initialBudget,
     integrity: gameRules.integrity, plan: [], pending: [], units: [],
     nextId: 1, ticks: 0, guardCooldowns: mode === 'attack' ? guards.map(() => 0) : [],
-    guardTargets: mode === 'attack' ? guards.map(() => null) : [], arrived: 0, stopped: 0,
+    guardTargets: mode === 'attack' ? guards.map(() => []) : [], arrived: 0, stopped: 0,
   };
 }
 
@@ -137,7 +165,7 @@ export function applyGameAction(state: GameState, action: GameAction): ActionRes
     return {
       state: { ...state, phase: 'preparation', wave: state.wave + 1,
         plan: [], pending: [], units: [], ticks: 0,
-        guardCooldowns: getGuards(state).map(() => 0), guardTargets: getGuards(state).map(() => null),
+        guardCooldowns: getGuards(state).map(() => 0), guardTargets: getGuards(state).map(() => []),
         budget: nextBudget },
     };
   }
@@ -148,15 +176,19 @@ export function applyGameAction(state: GameState, action: GameAction): ActionRes
     if (state.mode !== 'defense') return { state, error: 'El despliegue pertenece al modo defensa.' };
     const slot = defenseSlots.find((entry) => entry.id === action.slotId);
     if (!slot) return { state, error: 'La zona de defensa no es válida.' };
-    const occupied = state.deployed.includes(slot.id);
+    const occupied = state.deployed.find((entry) => entry.id === slot.id);
     if (action.type === 'deploy' && occupied) return { state, error: 'Esa zona ya está ocupada.' };
     if (action.type === 'withdraw' && !occupied) return { state, error: 'No hay una defensa en esa zona.' };
-    const cost = defenseStats[slot.kind].cost;
+    const kind = action.type === 'withdraw' ? occupied!.kind : action.kind ?? slot.kind;
+    if (!getDefenseKinds(state.eventId, slot).includes(kind)) {
+      return { state, error: 'Esa defensa no está disponible en esta zona o evento.' };
+    }
+    const cost = defenseStats[kind].cost;
     if (action.type === 'deploy' && state.budget < cost) return { state, error: 'No alcanza el presupuesto para esa defensa.' };
-    const deployed = action.type === 'deploy' ? [...state.deployed, slot.id]
-      : state.deployed.filter((id) => id !== slot.id);
+    const deployed = action.type === 'deploy' ? [...state.deployed, { id: slot.id, kind }]
+      : state.deployed.filter((entry) => entry.id !== slot.id);
     const next = { ...state, deployed, budget: state.budget + (action.type === 'deploy' ? -cost : cost) };
-    return { state: { ...next, guardCooldowns: getGuards(next).map(() => 0), guardTargets: getGuards(next).map(() => null) } };
+    return { state: { ...next, guardCooldowns: getGuards(next).map(() => 0), guardTargets: getGuards(next).map(() => []) } };
   }
   if (state.mode === 'defense') {
     if (action.type !== 'launch') return { state, error: 'La composición atacante es prefijada en defensa.' };
@@ -168,6 +200,9 @@ export function applyGameAction(state: GameState, action: GameAction): ActionRes
   if (action.type === 'add') {
     const stats = unitStats[action.kind];
     if (!stats || !routes[action.route]) return { state, error: 'La unidad o la ruta no es válida.' };
+    if (!getUnitKinds(state.eventId).includes(action.kind)) {
+      return { state, error: 'Esa unidad no está disponible en este evento.' };
+    }
     if (state.budget < stats.cost) return { state, error: 'No alcanza el presupuesto para esa unidad.' };
     return { state: { ...state, budget: state.budget - stats.cost, nextId: state.nextId + 1,
       plan: [...state.plan, { id: state.nextId, kind: action.kind, route: action.route }] } };
@@ -187,11 +222,25 @@ export function getDefenseWave(state: Pick<GameState, 'eventId' | 'wave'>) {
   const rotation = getGameEvent(state.eventId).routeRotation;
   const wave = defenseWaves[state.wave - 1];
   if (!wave) throw new Error('La oleada solicitada no existe.');
-  return wave.map((unit) => ({ ...unit, route: routeOptions[(unit.route + rotation) % routeOptions.length]!.id }));
+  const supportIndex = state.eventId === 'football' && state.wave >= 2
+    ? wave.findIndex((unit) => unit.kind === 'basic') : -1;
+  return wave.map((unit, index) => ({
+    ...unit, kind: index === supportIndex ? 'support' as const : unit.kind,
+    route: routeOptions[(unit.route + rotation) % routeOptions.length]!.id,
+  }));
 }
 
 function distance(a: Point, b: Point) {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+
+export function getSupportedUnitIds(units: readonly Unit[]) {
+  if (!units.some((unit) => unit.kind === 'support' && unit.hp > 0)) return new Set<number>();
+  const positions = units.map((unit) => ({ unit, position: pointOnRoute(routes[unit.route]!, unit.progress) }));
+  const supports = positions.filter(({ unit }) => unit.kind === 'support' && unit.hp > 0);
+  return new Set(positions.filter(({ unit, position }) => unit.kind !== 'support' && unit.hp > 0
+    && supports.some((source) => distance(position, source.position) <= supportRules.radius))
+    .map(({ unit }) => unit.id));
 }
 
 function tickGame(state: GameState): GameState {
@@ -209,18 +258,19 @@ function tickGame(state: GameState): GameState {
   const guardCooldowns = state.guardCooldowns.map((cooldown, index) => {
     const remaining = Math.max(0, cooldown - FIXED_STEP);
     if (remaining > 1e-9) return remaining;
-    guardTargets[index] = null;
+    guardTargets[index] = [];
     const guard = activeGuards[index]!;
-    const target = units.filter((unit) => unit.hp > 0
+    const targets = units.filter((unit) => unit.hp > 0
       && distance(pointOnRoute(routes[unit.route]!, unit.progress), guard.position) <= guard.range)
-      .sort((a, b) => b.progress - a.progress || a.id - b.id)[0];
-    if (!target) return 0;
-    target.hp -= guard.damage;
-    guardTargets[index] = target.id;
+      .sort((a, b) => b.progress - a.progress || a.id - b.id).slice(0, guard.maxTargets);
+    if (targets.length === 0) return 0;
+    for (const target of targets) target.hp -= guard.damage;
+    guardTargets[index] = targets.map((target) => target.id);
     return guard.interval;
   });
   const stopped = state.stopped + units.filter((unit) => unit.hp <= 0).length;
   units = units.filter((unit) => unit.hp > 0);
+  const supported = getSupportedUnitIds(units);
   let integrity = state.integrity;
   let arrived = state.arrived;
   units = units.filter((unit) => {
@@ -228,7 +278,8 @@ function tickGame(state: GameState): GameState {
     const slowed = activeBarriers.some((barrier) => barrier.route === unit.route
       && distance(position, barrier.position) <= gameRules.slowRadius);
     unit.progress = Math.min(1, unit.progress
-      + unitStats[unit.kind].speed * (slowed ? gameRules.slowFactor : 1) * FIXED_STEP / routeLengths[unit.route]!);
+      + unitStats[unit.kind].speed * (slowed ? gameRules.slowFactor : 1)
+      * (supported.has(unit.id) ? supportRules.speedMultiplier : 1) * FIXED_STEP / routeLengths[unit.route]!);
     if (unit.progress < 1) return true;
     integrity = Math.max(0, integrity - unitStats[unit.kind].damage);
     arrived++;

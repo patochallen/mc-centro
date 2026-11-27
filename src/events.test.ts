@@ -51,6 +51,17 @@ describe('variación de eventos', () => {
     expect(act(state, { type: 'restart', eventId: 'football' })).toEqual(createGame('defense', 'football'));
   });
 
+  it('sustituye un básico por apoyo solo en oleadas 2 y 3 de Fútbol sin cambiar cantidades ni rutas', () => {
+    for (const wave of [1, 2, 3]) {
+      const original = getDefenseWave({ eventId: 'classic', wave });
+      const pilot = getDefenseWave({ eventId: 'football', wave });
+      expect(pilot).toHaveLength(original.length);
+      expect(pilot.map((unit) => unit.route)).toEqual(original.map((unit) => unit.route));
+      expect(pilot.filter((unit) => unit.kind === 'support')).toHaveLength(wave === 1 ? 0 : 1);
+      expect(pilot.filter((unit) => unit.kind === 'resistant')).toHaveLength(original.filter((unit) => unit.kind === 'resistant').length);
+    }
+  });
+
   it('termina las partidas sin defensa y permite una victoria atacante en cada evento', () => {
     for (const event of gameEvents) {
       let defense = createGame('defense', event.id);

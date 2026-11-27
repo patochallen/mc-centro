@@ -227,3 +227,36 @@ La revisión de balance sigue abierta. Las pruebas muestran una composición
 resistente por C capaz de ganar en todos los eventos; no demuestran que ninguna
 composición domine todas las variantes. Este criterio de cierre requiere
 comparar alternativas y ajustar si corresponde, sin alterar el clásico aceptado.
+
+## Piloto de Fútbol — etapa 6
+
+D-42/D-43 aprueban este bloque para probar, no como balance definitivo.
+Solo Fútbol incorpora el contenido. Clásico, Manifestación y Recital conservan
+sus composiciones, defensas, costes y ritmos anteriores.
+
+| Elemento | Parámetros provisionales | Función |
+| --- | --- | --- |
+| Apoyo | Coste 25, resistencia 18, velocidad 2.6, impacto 6 | +20% de velocidad a básicos/resistentes vivos a distancia ≤2 |
+| Control de grupos | Coste 40, alcance 3, control 4 por objetivo cada 0.8 s | Hasta tres objetivos vivos por pulso, mayor avance primero y luego menor ID |
+
+- Apoyo no se acelera a sí mismo ni a otros apoyos. Varias fuentes no acumulan
+  bonificaciones; salir del radio o detener la fuente elimina el efecto.
+- Se combina multiplicativamente con vallados: 45% × 1.2 = 54% de velocidad
+  base para una unidad beneficiada dentro del vallado.
+- Resolver primero control defensivo y detenciones, luego calcular beneficiarios
+  desde posiciones anteriores al movimiento de ese tick. Una fuente detenida
+  no bonifica ese mismo tick; no depende del orden de las unidades ni del FPS.
+- En defensa, elegir seguridad normal o Control de grupos para un puesto S libre.
+  Una sola defensa por puesto, sin cambios durante la oleada. Retirar devuelve
+  el coste de lo realmente desplegado (30 o 40), sin duplicación.
+- Defensa contra IA: el primer básico de oleadas 2 y 3 se sustituye por apoyo,
+  conservando cantidad, orden, ruta y ritmo de entrada. Se anuncia en la vista previa.
+- Ataque contra defensa fija: solo S4 usa Control de grupos; S1–S3 conservan seguridad.
+- Silueta cónica y aura verde para apoyo; puesto con tres indicadores y rótulo
+  para Control de grupos. Señales abstractas de control muestran varios objetivos.
+- Presupuestos, refuerzos, integridad, tres oleadas, pausa y victorias locales
+  conservados. No migrar ni borrar contadores existentes de Fútbol; no se guardan
+  partidas ni se crean mejoras permanentes.
+
+Revisión jugable/visual del usuario pendiente en ambos modos. Ampliar el piloto
+a otros eventos o campaña requiere aprobación posterior.

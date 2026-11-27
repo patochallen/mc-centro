@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, InstancedMesh, Object3D, Vector3 } from 'three';
 import { Barrier, Box, Cameras, City, GuardModel, MapLabel as Label, Routes } from './Scene';
-import { defenseSlots, FIXED_STEP, getBarriers, getGuards, guards, routeOptions, unitStats } from './game';
+import { crowdRules, defenseSlots, defenseStats, FIXED_STEP, getBarriers, getGuards, guards, routeOptions, supportRules, unitStats } from './game';
 import type { GameState, RouteId } from './game';
 import { pointOnRoute, routes } from './prototype';
 import type { CameraAction, Tool } from './prototype';
@@ -18,23 +18,27 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
   const beams = useRef<InstancedMesh>(null);
   const limbs = useRef<InstancedMesh>(null);
   const hats = useRef<InstancedMesh>(null);
+  const auras = useRef<InstancedMesh>(null);
+  const markers = useRef<InstancedMesh>(null);
   const dummy = useMemo(() => new Object3D(), []);
   const colors = useMemo(() => ({
     basic: new Color(unitStats.basic.color),
     resistant: new Color(unitStats.resistant.color),
+    support: new Color(unitStats.support.color),
   }), []);
   const up = useMemo(() => new Vector3(0, 1, 0), []);
 
   useFrame(() => {
-    if (!bodies.current || !heads.current || !health.current || !beams.current || !limbs.current || !hats.current) return;
+    if (!bodies.current || !heads.current || !health.current || !beams.current || !limbs.current || !hats.current || !auras.current || !markers.current) return;
     const state = stateRef.current;
     bodies.current.count = heads.current.count = health.current.count = state.units.length;
     limbs.current.count = state.units.length * 4;
     hats.current.count = state.units.length;
+    let supportCount = 0;
     state.units.forEach((unit, index) => {
       const [x, z] = pointOnRoute(routes[unit.route]!, unit.progress);
       const offset = ((unit.id % 3) - 1) * 0.16;
-      const scale = unit.kind === 'resistant' ? 1.3 : 1;
+      const scale = unit.kind === 'resistant' ? 1.3 : unit.kind === 'support' ? 1.05 : 1;
       const stride = Math.sin(state.ticks * FIXED_STEP * 10 + unit.id) * 0.1;
       dummy.position.set(x + offset, 0.67 * scale, z);
       dummy.quaternion.identity();
@@ -49,6 +53,18 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
       dummy.scale.set(scale * (unit.kind === 'resistant' ? 1.25 : 1), 0.11 * scale, scale);
       dummy.updateMatrix();
       hats.current!.setMatrixAt(index, dummy.matrix);
+      if (unit.kind === 'support') {
+        dummy.position.set(x + offset, 1.58 * scale, z);
+        dummy.scale.setScalar(scale);
+        dummy.updateMatrix();
+        markers.current!.setMatrixAt(supportCount, dummy.matrix);
+        dummy.position.set(x, 0.12, z);
+        dummy.rotation.set(-Math.PI / 2, 0, 0);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        auras.current!.setMatrixAt(supportCount++, dummy.matrix);
+        dummy.quaternion.identity();
+      }
       for (let limb = 0; limb < 4; limb++) {
         const side = limb % 2 === 0 ? -1 : 1;
         dummy.position.set(x + offset + side * (limb < 2 ? 0.13 : 0.32) * scale,
@@ -57,31 +73,35 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
         dummy.updateMatrix();
         limbs.current!.setMatrixAt(index * 4 + limb, dummy.matrix);
       }
-      dummy.position.set(x + offset, 1.55 * scale, z);
+      dummy.position.set(x + offset, (unit.kind === 'support' ? 1.95 : 1.55) * scale, z);
       dummy.scale.set(0.75 * unit.hp / unitStats[unit.kind].hp, 0.07, 0.09);
       dummy.updateMatrix();
       health.current!.setMatrixAt(index, dummy.matrix);
     });
+    auras.current.count = markers.current.count = supportCount;
     const activeGuards = getGuards(state);
-    beams.current.count = activeGuards.length;
+    let beamIndex = 0;
     for (let index = 0; index < activeGuards.length; index++) {
       const guard = activeGuards[index]!;
-      const target = state.units.find((unit) => unit.id === state.guardTargets[index]);
-      dummy.quaternion.identity();
-      dummy.scale.setScalar(0);
-      if (target && state.phase === 'running' && state.guardCooldowns[index]! > guard.interval - 0.12) {
-        const [x, z] = pointOnRoute(routes[target.route]!, target.progress);
-        const from = new Vector3(guard.position[0], 0.8, guard.position[1]);
-        const to = new Vector3(x, 0.8, z);
-        const direction = to.clone().sub(from);
-        dummy.position.copy(from).add(to).multiplyScalar(0.5);
-        dummy.quaternion.setFromUnitVectors(up, direction.clone().normalize());
-        dummy.scale.set(1, direction.length(), 1);
+      for (let targetIndex = 0; targetIndex < guard.maxTargets; targetIndex++) {
+        const target = state.units.find((unit) => unit.id === state.guardTargets[index]![targetIndex]);
+        dummy.quaternion.identity();
+        dummy.scale.setScalar(0);
+        if (target && state.phase === 'running' && state.guardCooldowns[index]! > guard.interval - 0.12) {
+          const [x, z] = pointOnRoute(routes[target.route]!, target.progress);
+          const from = new Vector3(guard.position[0], 0.8, guard.position[1]);
+          const to = new Vector3(x, 0.8, z);
+          const direction = to.clone().sub(from);
+          dummy.position.copy(from).add(to).multiplyScalar(0.5);
+          dummy.quaternion.setFromUnitVectors(up, direction.clone().normalize());
+          dummy.scale.set(1, direction.length(), 1);
+        }
+        dummy.updateMatrix();
+        beams.current.setMatrixAt(beamIndex++, dummy.matrix);
       }
-      dummy.updateMatrix();
-      beams.current.setMatrixAt(index, dummy.matrix);
     }
-    for (const mesh of [bodies.current, heads.current, health.current, beams.current, limbs.current, hats.current]) {
+    beams.current.count = beamIndex;
+    for (const mesh of [bodies.current, heads.current, health.current, beams.current, limbs.current, hats.current, auras.current, markers.current]) {
       mesh.instanceMatrix.needsUpdate = true;
     }
     if (bodies.current.instanceColor) bodies.current.instanceColor.needsUpdate = true;
@@ -104,7 +124,14 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
       <instancedMesh ref={health} args={[undefined, undefined, CAPACITY]} frustumCulled={false}>
         <boxGeometry /><meshBasicMaterial color="#8bebbb" />
       </instancedMesh>
-      <instancedMesh ref={beams} args={[undefined, undefined, guards.length]} frustumCulled={false}>
+      <instancedMesh ref={auras} args={[undefined, undefined, CAPACITY]} frustumCulled={false}>
+        <ringGeometry args={[supportRules.radius - 0.04, supportRules.radius, 32]} />
+        <meshBasicMaterial color={unitStats.support.color} transparent opacity={0.65} />
+      </instancedMesh>
+      <instancedMesh ref={markers} args={[undefined, undefined, CAPACITY]} frustumCulled={false}>
+        <coneGeometry args={[0.28, 0.4, 4]} /><meshStandardMaterial color="#81d1ad" />
+      </instancedMesh>
+      <instancedMesh ref={beams} args={[undefined, undefined, guards.length * crowdRules.maxTargets]} frustumCulled={false}>
         <cylinderGeometry args={[0.025, 0.025, 1, 4]} /><meshBasicMaterial color="#75e4e7" transparent opacity={0.8} />
       </instancedMesh>
     </group>
@@ -160,8 +187,8 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
             <circleGeometry args={[0.9, 24]} />
             <meshBasicMaterial color={selectedSlot === slot.id ? '#ffe395' : '#479da6'} transparent opacity={0.75} />
           </mesh>
-          {selectable && <Label text={`${slot.id} · ${slot.kind === 'guard' ? 'Seguridad' : 'Vallado'}`} position={[0, 2, 0]} />}
-          {selectedSlot === slot.id && slot.kind === 'guard' && !snapshot.deployed.includes(slot.id) && (
+          {selectable && <Label text={`${slot.id} · ${defenseStats[snapshot.deployed.find((entry) => entry.id === slot.id)?.kind ?? slot.kind].name}`} position={[0, 2, 0]} />}
+          {selectedSlot === slot.id && slot.kind === 'guard' && !snapshot.deployed.some((entry) => entry.id === slot.id) && (
             <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
               <ringGeometry args={[2.96, 3, 40]} /><meshBasicMaterial color="#ffe395" />
             </mesh>
@@ -175,6 +202,13 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
             <meshBasicMaterial color="#71cfda" transparent opacity={0.55} />
           </mesh>
           <GuardModel />
+          {guard.kind === 'crowd' && <>
+            <Box position={[0.43, 0.55, 0]} size={[0.3, 0.9, 0.3]} color="#406d70" />
+            {[-0.1, 0, 0.1].map((offset) => (
+              <Box key={offset} position={[0.43 + offset, 1.07, 0]} size={[0.065, 0.18, 0.1]} color="#9ae0d3" />
+            ))}
+            <Label text={`${guard.id} · Grupos`} position={[0, 2.1, 0]} width={3.5} />
+          </>}
         </group>
       ))}
       {getBarriers(snapshot).map((barrier) => (

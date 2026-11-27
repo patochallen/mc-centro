@@ -46,6 +46,12 @@ Comprobación final de carga utilizable diferida por pedido del usuario.
 Type-check/build con `/mc-centro/` y 34 tests correctos. Revisión visual y auditiva aceptada
 por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
 
+Etapa 6 en curso: piloto solo en **Fútbol**, con Apoyo (+20% de velocidad
+a básicos/resistentes cercanos, sin acumulación) y Control de grupos (hasta
+tres objetivos). IA ajustada mediante sustituciones, sin cambiar cantidad/rutas.
+Build/type-check y 41 tests correctos; revisión jugable/visual del piloto pendiente.
+Implementación local: la web publicada sigue en etapa 5 hasta un nuevo despliegue.
+
 Está confirmado:
 
 - Juego 3D para navegador en PC; celular en una fase posterior.
@@ -78,10 +84,9 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Definir el siguiente bloque de jugabilidad para PC. Propuesta de etapa 6:
-una unidad con función de apoyo y una defensa de control de grupos, antes de
-ampliar campaña o progresión. Alcance y reglas todavía requieren aprobación;
-no se modifican el clásico ni los balances aceptados por esta propuesta.
+Probar el piloto de Fútbol en ataque y defensa y revisar sus valores provisionales.
+Clásico, Manifestación y Recital conservan el corte anterior.
+No ampliar a otros eventos, campaña o progresión sin nueva aprobación.
 Carga utilizable, rendimiento de defensa, estrés 80/12 y móvil quedan diferidos,
 sin certificar cumplimiento.
 
@@ -105,6 +110,19 @@ npm test
 No hay backend, cuentas ni telemetría.
 
 ## Qué probar
+
+### Piloto de Fútbol — etapa 6
+
+- Seleccionar Fútbol y crear una partida nueva para acceder al contenido.
+- Ataque: Apoyo cuesta 25, tiene resistencia 18 e impacto 6. El aura de radio 2
+  acelera básicos/resistentes un 20%, sin afectar apoyos ni acumularse.
+  S4 usa Control de grupos; los otros tres puestos conservan seguridad.
+- Defensa: seleccionar un puesto S libre, elegir Seguridad (30) o Control de
+  grupos (40) y confirmar. Retirar durante preparación devuelve el coste real.
+- Control de grupos: alcance 3, control 4 cada 0.8 s a hasta tres objetivos.
+  La IA incorpora un apoyo en oleadas 2 y 3; revisar composición anunciada.
+- Probar ambos modos sin cambiar presupuestos, refuerzos ni reglas de pausa.
+  Clásico, Manifestación y Recital no ofrecen las compras nuevas.
 
 ### Arte, ayuda y sonido — etapa 5
 
