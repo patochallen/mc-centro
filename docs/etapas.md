@@ -154,6 +154,9 @@ Type-check/build para `/mc-centro/` y 34 tests correctos. El usuario aceptó la 
 y auditiva el 2026-11-27 (D-34). No acredita pruebas individuales de ayuda,
 accesibilidad, navegadores ni rendimiento.
 Medición de combate real incorporada; usuario optó por medir antes de cerrar.
+Primeros resultados aportados el 2026-11-27 corresponden a desarrollo.
+Nueva muestra de ataque en producción cumple: mediana 120.48 FPS, p95 9.40 ms,
+5 s de calentamiento y 60 s medidos. Falta defensa en producción; no repetir ataque.
 Estrés 80/12 diferido explícitamente (D-37), sin modificar reglas del corte.
 Etapa no cerrada: resultados de PC, revisión final de la candidata, autorización
 de despliegue y carga desde Pages pendientes. No se declara evaluación legal

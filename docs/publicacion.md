@@ -49,7 +49,9 @@ Referencia aportada por el usuario:
 - macOS Tahoe 26.6.2 (25G83).
 - Carga inicial: conexión actual, caché desactivada.
 
-1. Abrir la candidata en ese Chrome, con ventana fija y calidad Normal.
+1. Ejecutar los comandos de build/preview de arriba y abrir exactamente
+   `http://127.0.0.1:5181/mc-centro/`, no la pestaña del servidor de desarrollo.
+   Usar ese Chrome, con ventana fija y calidad Normal.
    Configurar sonido antes de medir; conservar volumen y activación.
 2. En ataque, preparar una composición representativa y pulsar **Medir combate
    real** antes de iniciar. Jugar oleadas completas; preparación y resultados
@@ -67,6 +69,16 @@ Referencia aportada por el usuario:
 La prueba de estrés original de 80 unidades/12 defensas está diferida por
 aprobación explícita. No se modifica el límite ni balance para medir; aprobar
 el corte actual no certifica esa carga futura.
+
+Primeros JSON aportados el 2026-11-27: ambos indican `build: "development"`.
+Mediana 120.48 FPS; p95 ataque 25.70 ms (supera 25 ms), defensa 20.70 ms.
+Se conservan como diagnóstico, no como aprobación de producción. Repetir solo
+ambos modos en preview y comprobar el campo `build` antes de dar la prueba
+por terminada. No se requiere repetir cámaras del laboratorio ni tests por ello.
+
+Posteriormente se recibió ataque con `build: "production"`: mediana 120.48 FPS,
+p95 9.40 ms y 60 s de combate medidos; cumple ambas metas. No repetir ataque.
+Solo falta la muestra de defensa en producción, además de los pasos de publicación.
 
 ## Publicación manual
 

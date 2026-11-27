@@ -35,7 +35,10 @@ Etapa 5 en curso: primer bloque de arte low-poly propio para escenario y unidade
 ayuda breve para ambos modos y efectos originales sintetizados con volumen/silencio.
 Sin cambios de reglas ni balance; sin música ni recursos artísticos externos.
 Candidata para GitHub Pages preparada, todavía no publicada. Medición de
-combate real disponible; pruebas finales y resultados de PC pendientes.
+combate real disponible. Ataque en producción cumple las metas: mediana
+120.48 FPS y p95 9.40 ms, con 60 s medidos. Defensa en producción pendiente;
+su muestra anterior de desarrollo no acredita la candidata.
+Pruebas finales y publicación pendientes.
 Type-check/build con `/mc-centro/` y 34 tests correctos. Revisión visual y auditiva aceptada
 por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
 
@@ -71,8 +74,9 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Medir ataque y defensa en el MacBook Pro M1 Pro, 16 GB, Chrome y macOS indicados
-en la guía de publicación. Metas del corte: mediana ≥60 FPS, p95 ≤25 ms.
+Completar solo defensa en el build de producción, no en `npm run dev`,
+con el equipo/configuración indicados en la guía de publicación. Los JSON deben
+indicar `build: "production"`. Metas del corte: mediana ≥60 FPS, p95 ≤25 ms.
 Estrés 80/12 diferido explícitamente; no cambia reglas ni certifica carga futura.
 Después, autorizar el despliegue manual y comprobar carga desde GitHub Pages
 con conexión actual y caché desactivada (meta ≤10 s).

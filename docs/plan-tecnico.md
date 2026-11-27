@@ -501,3 +501,56 @@ meta utilizable ≤10 s desde Pages. Estos son datos del usuario, no resultados.
 
 Etapa sigue abierta hasta resultados, revisión final y autorización/comprobación
 de publicación. Móvil diferido.
+
+### Mediciones de combate aportadas por el usuario — 2026-11-27
+
+Archivos `obelisco-combate-attack-classic.json` y
+`obelisco-combate-defense-classic.json`. Ambas muestras identifican explícitamente
+`benchmark: "combat"` y **`build: "development"`**:
+
+| Modo | Mediana FPS | p95 (ms) | Frames | Unidades máx. / promedio | Segmentos |
+| --- | --- | --- | --- | --- | --- |
+| Ataque | 120.48192494215621 | 25.699999809265137 | 6109 | 8 / 3.897998333318999 | 6 |
+| Defensa | 120.48192494215621 | 20.699999809265137 | 6188 | 10 / 4.1464166666268305 | 7 |
+
+Configuración común: Clásico, cámara ortográfica, calidad `standard`, viewport
+679 × 696, DPR 1.5; calentamiento 5 s y combate medido 60 s. Máximos: 4 guardias
+y 3 vallados. Sonido desactivado, volumen configurado 0.35.
+User-agent informado: Chrome/157.0.0.0 sobre Macintosh. El equipo de referencia
+fue declarado en D-38; el JSON no identifica por sí solo hardware ni versión
+real del sistema operativo.
+
+Ambas medianas superan ≥60 FPS. Defensa cumple numéricamente p95 ≤25 ms;
+ataque excede el límite por aproximadamente 0.70 ms. No redondear ese exceso
+a un resultado aprobado ni modificar la meta.
+
+Son diagnósticos de desarrollo, no validación de la candidata de producción.
+Repetir únicamente ambos modos con el build y preview de `/mc-centro/`,
+manteniendo configuración y carga comparables y verificando
+`build: "production"` en los JSON. No ajustar balance, calidad o gráficos
+basándose únicamente en estas muestras: si producción también incumple,
+investigar el coste antes de cerrar.
+
+Registro solo documental, sin repetir build, tests ni Playwright. Carga desde
+Pages, revisión final y autorización de publicación siguen pendientes.
+
+### Ataque en producción — 2026-11-27
+
+El usuario proporcionó nuevamente `obelisco-combate-attack-classic.json`,
+ahora con `build: "production"` y `benchmark: "combat"`:
+
+- Mediana: 120.48192494215621 FPS; p95: 9.399999618530273 ms.
+- 7200 frames; calentamiento 5 s y combate medido 60 s, en 5 segmentos.
+- Máximo 8 unidades, promedio 3.8209150000095238; 4 guardias y 3 vallados máximos.
+- Clásico, ataque, ortográfica, calidad `standard`, viewport 1167 × 696, DPR 1.5.
+- Audio desactivado, volumen configurado 0.35; user-agent Chrome/157.0.0.0.
+
+Cumple mediana ≥60 FPS y p95 ≤25 ms para esta muestra representativa de ataque.
+No demuestra rendimiento con sonido activo, otras variantes ni estrés 80/12.
+El viewport difiere del diagnóstico de desarrollo (679 × 696): no atribuir
+la mejora exclusivamente al tipo de build.
+
+No repetir ataque ni ejecutar tests/build por este registro. Defensa en
+producción continúa pendiente: la ruta del JSON anterior ya no existe y no se
+proporcionó una muestra nueva. No se reutiliza el dato de desarrollo como si
+fuera producción. Publicación y carga desde Pages siguen pendientes.
