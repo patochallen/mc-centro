@@ -31,14 +31,18 @@ Build y 28 tests correctos. El usuario confirmó una partida completa y guardado
 correctos; balance entre eventos aceptado y victorias conservadas tras recarga.
 Rendimiento en PC identificado permanece como pendiente técnico explícito.
 
-Etapa 5 en curso: primer bloque de arte low-poly propio para escenario y unidades,
+Etapa 5 cerrada por aceptación del usuario, con carga utilizable pendiente
+explícito. Arte low-poly propio para escenario y unidades,
 ayuda breve para ambos modos y efectos originales sintetizados con volumen/silencio.
 Sin cambios de reglas ni balance; sin música ni recursos artísticos externos.
-Candidata para GitHub Pages preparada, todavía no publicada. Medición de
+Candidata publicada en [GitHub Pages](https://patochallen.github.io/mc-centro/).
+Workflow de despliegue correcto; HTML, assets, licencias y escena comprobados.
+Medición de
 combate real disponible. Ataque en producción cumple las metas: mediana
-120.48 FPS y p95 9.40 ms, con 60 s medidos. Defensa en producción pendiente;
+120.48 FPS y p95 9.40 ms, con 60 s medidos. Defensa en producción diferida
+por pedido del usuario, sin bloquear publicación;
 su muestra anterior de desarrollo no acredita la candidata.
-Pruebas finales y publicación pendientes.
+Comprobación final de carga utilizable diferida por pedido del usuario.
 Type-check/build con `/mc-centro/` y 34 tests correctos. Revisión visual y auditiva aceptada
 por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
 
@@ -74,12 +78,12 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Completar solo defensa en el build de producción, no en `npm run dev`,
-con el equipo/configuración indicados en la guía de publicación. Los JSON deben
-indicar `build: "production"`. Metas del corte: mediana ≥60 FPS, p95 ≤25 ms.
-Estrés 80/12 diferido explícitamente; no cambia reglas ni certifica carga futura.
-Después, autorizar el despliegue manual y comprobar carga desde GitHub Pages
-con conexión actual y caché desactivada (meta ≤10 s).
+Definir el siguiente bloque de jugabilidad para PC. Propuesta de etapa 6:
+una unidad con función de apoyo y una defensa de control de grupos, antes de
+ampliar campaña o progresión. Alcance y reglas todavía requieren aprobación;
+no se modifican el clásico ni los balances aceptados por esta propuesta.
+Carga utilizable, rendimiento de defensa, estrés 80/12 y móvil quedan diferidos,
+sin certificar cumplimiento.
 
 ## Ejecutar
 

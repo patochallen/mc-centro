@@ -144,11 +144,13 @@ Registrar resultados y ajustes, sin afirmar balance definitivo.
 
 ## Etapa 5 — Arte, audio y preparación de publicación
 
-**Estado:** en curso. Primer bloque aprobado por D-31 a D-33 e implementado:
+**Estado:** cerrada por aceptación del usuario (D-41), con carga utilizable
+pendiente explícito. Primer bloque aprobado por D-31 a D-33 e implementado:
 arte low-poly propio en escenario/unidades, ayuda breve para ambos modos y efectos
 sintetizados con volumen/silencio, sin música. Reglas y mapa lógico sin cambios.
-GitHub Pages elegido para `patochallen/mc-centro`; flujo manual preparado,
-todavía no publicado. Local ficticio McCentro, paleta conservada y avisos visibles.
+GitHub Pages publicado en `https://patochallen.github.io/mc-centro/`;
+workflow manual correcto y escena comprobada. Local ficticio McCentro,
+paleta conservada y avisos visibles.
 
 Type-check/build para `/mc-centro/` y 34 tests correctos. El usuario aceptó la revisión visual
 y auditiva el 2026-11-27 (D-34). No acredita pruebas individuales de ayuda,
@@ -156,10 +158,12 @@ accesibilidad, navegadores ni rendimiento.
 Medición de combate real incorporada; usuario optó por medir antes de cerrar.
 Primeros resultados aportados el 2026-11-27 corresponden a desarrollo.
 Nueva muestra de ataque en producción cumple: mediana 120.48 FPS, p95 9.40 ms,
-5 s de calentamiento y 60 s medidos. Falta defensa en producción; no repetir ataque.
+5 s de calentamiento y 60 s medidos. Defensa en producción diferida por pedido
+del usuario (D-39), sin aprobar sus metas; no condiciona esta publicación.
 Estrés 80/12 diferido explícitamente (D-37), sin modificar reglas del corte.
-Etapa no cerrada: resultados de PC, revisión final de la candidata, autorización
-de despliegue y carga desde Pages pendientes. No se declara evaluación legal
+El usuario pidió saltar la medición de carga utilizable y continuar.
+El cierre no certifica la meta ≤10 s; ese pendiente se conserva.
+No se declara evaluación legal
 ni ausencia de conflicto de marca por usar un nombre ficticio parecido.
 Ver [guía de publicación](publicacion.md).
 
@@ -175,6 +179,23 @@ Ver [guía de publicación](publicacion.md).
 
 **Aceptación:** flujo desde carga hasta resultado en la matriz acordada;
 sin errores bloqueantes, derechos de recursos documentados y metas verificadas.
+El cierre por D-41 acepta el corte publicado con las mediciones diferidas
+identificadas; no equivale a acreditar íntegramente este criterio técnico.
+
+## Etapa 6 propuesta — Profundidad jugable en PC
+
+**Estado:** propuesta, no aprobada ni iniciada.
+
+**Depende de:** etapa 5; aprobación de alcance y reglas nuevas antes de implementar.
+
+Recomendación de primer bloque: una unidad de apoyo y una defensa orientada
+a controlar grupos, con funciones distintas de básicos/resistentes y seguridad
+actuales. Definir interacción, costes, límites y despliegue antes de implementarlas.
+
+Conservar el clásico y los balances aceptados salvo cambios expresamente aprobados.
+Luego evaluar cómo incorporarlas a los eventos y, en otro bloque, una campaña
+corta. No asumir desbloqueos, mejoras permanentes ni cambios de persistencia.
+PC sigue como foco; móvil y multijugador no se habilitan automáticamente.
 
 ## Regla de alcance
 

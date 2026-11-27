@@ -554,3 +554,67 @@ No repetir ataque ni ejecutar tests/build por este registro. Defensa en
 producción continúa pendiente: la ruta del JSON anterior ya no existe y no se
 proporcionó una muestra nueva. No se reutiliza el dato de desarrollo como si
 fuera producción. Publicación y carga desde Pages siguen pendientes.
+
+### Autorización de publicación — 2026-11-27
+
+D-39/D-40: el usuario difirió el JSON de defensa y pidió pasar a publicación.
+No se aprueba rendimiento de defensa ni se vuelve a solicitar esa muestra.
+Ataque en producción cumple; estrés 80/12 y móvil siguen diferidos.
+
+Verificado repositorio público `patochallen/mc-centro`, rama `main`, `origin`
+configurado y commit local/remoto coincidente:
+`e54189ec0287474d193826cea0e7f2be064d234c`.
+Flujo `pages.yml` activo y presente en GitHub; sin ejecuciones al comenzar
+esta comprobación. No se creó repositorio ni se modificó visibilidad.
+
+Publicación autorizada, pero no ejecutada aún. Las herramientas de GitHub
+disponibles permiten consultar Actions, no iniciar el flujo ni configurar Pages.
+El navegador de pruebas no tiene sesión iniciada y GitHub CLI no está instalado.
+No se extraen credenciales ni se instala tooling para eludir esa limitación.
+Activación inicial desde la sesión del usuario; después verificar ejecución,
+URL, assets y carga. Sin nuevas pruebas/build por estos cambios documentales.
+
+### Primera publicación en GitHub Pages — 2026-11-27
+
+El usuario configuró Pages e inició el workflow manual. Ejecución
+[45938728129](https://github.com/patochallen/mc-centro/actions/runs/45938728129):
+`completed/success`, rama `main`, commit
+`e54189ec0287474d193826cea0e7f2be064d234c`.
+El flujo ejecuta tests/build antes de desplegar; no se repitieron localmente.
+
+URL pública: [Obelisco · McCentro](https://patochallen.github.io/mc-centro/).
+Comprobaciones:
+
+- HTML HTTP 200 con título y base correctos.
+- JS `index-GRHWzG8f.js` y CSS `index-CuH95B77.css`: HTTP 200 y tipos correctos.
+- `licenses.md` y `fiber-license.txt`: HTTP 200.
+- Escena 3D renderizada, rótulo McCentro y controles visibles en captura PC
+  1280 × 900; botones de compra habilitados.
+- Sin errores JavaScript de aplicación registrados. Primera navegación
+  registró 404 del favicon raíz, no bloqueante, y sigue la advertencia conocida
+  de `THREE.Clock` de React Three Fiber.
+- Con caché desactivada y sin throttling, navegador automatizado informó
+  338766 bytes para documento y JS/CSS, incluyendo sobrecarga de transferencia.
+  Navegación 4455.30 ms; **no equivale a tiempo utilizable**.
+- La espera automatizada de disponibilidad agotó 10 s. Una inspección posterior
+  y captura mostraron el juego disponible, pero no se obtuvo una medición válida
+  de tiempo utilizable. No se declara cumplida la meta ≤10 s ni se repite el
+  intento como bucle. Comprobación en Chrome 157 del PC de referencia pendiente.
+
+Publicación completada y persistente. Etapa 5 permanece abierta solo hasta
+acreditar carga utilizable; defensa, estrés 80/12 y móvil siguen diferidos
+explícitamente, sin certificar sus metas ni afirmar evaluación legal.
+
+### Cierre de etapa 5 — 2026-11-27
+
+D-41: el usuario pidió saltar la comprobación final de carga utilizable y
+continuar. Se cierra la etapa por aceptación del corte publicado, con medición
+de carga pendiente explícito; no se acredita la meta ≤10 s.
+
+Ataque en producción cumple sus metas en la muestra aportada. Rendimiento de
+defensa, estrés 80/12 y móvil siguen diferidos, sin aprobar esas mediciones.
+Avisos/procedencia y publicación documentados no equivalen a evaluación legal.
+
+Actualización solo documental: no se repiten tests, build, Playwright ni
+despliegue por este cierre. Etapa 6 es una propuesta de profundidad jugable
+en PC; falta aprobar alcance y reglas antes de implementarla.

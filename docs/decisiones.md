@@ -48,6 +48,9 @@ Registro inicial: 2026-11-26.
 | D-36 | Local ficticio McCentro, nombre parecido y paleta roja/amarilla conservada | Rótulo propio, sin logos oficiales; no acredita ausencia de conflicto de marca |
 | D-37 | Medir el corte actual con 60 s acumulados de combate real; diferir estrés 80/12 | No contar preparación/pausa ni cambiar balance; registrar carga y producción |
 | D-38 | PC de referencia y perfil de carga indicados por el usuario | MacBook Pro M1 Pro, 16 GB; Chrome arm64; conexión actual y caché desactivada |
+| D-39 | Diferir el JSON de defensa en producción y pasar a publicación | No aprobar ni inferir rendimiento de defensa; no exigir esa muestra para publicar |
+| D-40 | Publicar la candidata en GitHub Pages de `patochallen/mc-centro` | Despliegue autorizado; no cambiar visibilidad, crear cuentas ni añadir servicios pagos |
+| D-41 | Saltar la medición de carga utilizable y continuar tras la publicación | Cerrar etapa 5 con ese pendiente explícito; no certificar la meta ≤10 s |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -120,6 +123,24 @@ Referencia: Chrome 157.0.8103.79 (Official Build, arm64), macOS Tahoe 26.6.2 (25
 La meta representativa conserva ≥60 FPS de mediana y p95 ≤25 ms; el estrés
 80/12 queda diferido, no aprobado por una muestra menor.
 
+D-39 y D-40 aprobadas el 2026-11-27: el usuario pidió olvidar el JSON de defensa
+y pasar a publicación. Ataque en producción cumple las metas según el plan
+técnico; defensa queda pendiente técnico explícito, no validada.
+El repositorio existente es público, usa `main` y su commit coincide con el local.
+Esta autorización no implica evaluación legal ni cierre de etapa antes de
+comprobar despliegue y carga desde Pages.
+
+Publicación ejecutada el 2026-11-27: el usuario inició el workflow manual;
+la ejecución `45938728129` terminó correctamente y la candidata quedó disponible
+en `https://patochallen.github.io/mc-centro/`. Assets, licencias y escena
+verificados. Falta acreditar tiempo de carga utilizable en el PC de referencia.
+
+D-41 aprobada el 2026-11-27: el usuario pidió saltar el último paso de carga
+y continuar. Se cierra etapa 5 por aceptación del corte publicado, no por
+cumplimiento acreditado de todas las mediciones. Carga utilizable, defensa en
+producción, estrés 80/12 y móvil permanecen diferidos. No se afirma evaluación
+legal ni aprobación de nuevas mecánicas, campaña o multijugador.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -138,13 +159,15 @@ P-01 aprobada mediante D-31.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-12 | Resultados de combate real en ataque y defensa del PC identificado | Cerrar etapa 5 |
-| A-13 | Autorización de publicación y comprobación de carga/utilización desde Pages | Cerrar etapa 5 |
+| A-14 | Alcance y reglas del siguiente bloque de jugabilidad en PC | Implementar etapa 6 |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
 aportada por el usuario el 2026-11-26; modelo de hardware pendiente en aquel registro.
 A-05 y A-11 resueltas por D-38; faltan resultados, no la selección del equipo/perfil.
+A-12: ataque medido en producción; defensa diferida por D-39. Autorización de
+publicación de A-13 resuelta por D-40; despliegue correcto y escena comprobada.
+Falta acreditar la meta de carga utilizable.
 
 ## Pendientes posteriores
 

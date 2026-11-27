@@ -1,7 +1,11 @@
 # Candidata de publicación — etapa 5
 
-GitHub Pages elegido para `patochallen/mc-centro`. Preparar el flujo no equivale
-a publicar: no se creó repositorio, no se configuró remoto ni se subió código.
+GitHub Pages elegido para `patochallen/mc-centro`. Publicación autorizada el
+2026-11-27 (D-40), ejecutada correctamente ese mismo día.
+URL: [Obelisco · McCentro](https://patochallen.github.io/mc-centro/).
+Repositorio público existente con `main`; `origin` configurado y commit remoto
+coincidente con el local. No se creó el repositorio ni se cambió su visibilidad
+desde el asistente.
 
 ## Identidad, recursos y avisos
 
@@ -78,23 +82,33 @@ por terminada. No se requiere repetir cámaras del laboratorio ni tests por ello
 
 Posteriormente se recibió ataque con `build: "production"`: mediana 120.48 FPS,
 p95 9.40 ms y 60 s de combate medidos; cumple ambas metas. No repetir ataque.
-Solo falta la muestra de defensa en producción, además de los pasos de publicación.
+El usuario difirió la muestra de defensa en producción (D-39) y autorizó
+continuar a publicación; no se considera medido ni aprobado ese rendimiento.
 
 ## Publicación manual
 
-1. Confirmar revisión de la candidata y autorización de publicar.
+1. Autorización de publicar confirmada por D-40.
 2. Verificar que `patochallen/mc-centro` exista, que GitHub Pages esté disponible
    para su visibilidad/plan y que el código que se suba pueda ser divulgado.
    No asumir cambios de visibilidad, creación de cuentas ni servicios pagos.
 3. Subir los cambios aprobados a la rama predeterminada mediante el flujo
-   habitual del usuario. El repositorio local actualmente no tiene remoto.
+   habitual del usuario. Actualmente `main` local y remoto coinciden y contienen
+   el flujo de publicación; no hace falta volver a subir la candidata para iniciarlo.
 4. En GitHub, **Settings → Pages → Source: GitHub Actions**.
 5. En **Actions → Publicar en GitHub Pages → Run workflow**,
    elegir la rama predeterminada. El flujo instala el lockfile, ejecuta tests,
    genera el build con `/mc-centro/`, incorpora licencias y despliega.
    No se publica automáticamente al hacer push.
-6. URL esperada, solo después de un despliegue exitoso:
+6. URL publicada y verificada tras el despliegue exitoso:
    `https://patochallen.github.io/mc-centro/`.
+
+Primera publicación: [workflow 45938728129](https://github.com/patochallen/mc-centro/actions/runs/45938728129),
+correcto, rama `main`, commit `e54189ec0287474d193826cea0e7f2be064d234c`.
+HTML, JS/CSS y ambos avisos de licencia respondieron 200; escena 3D y controles
+visibles comprobados en navegador automatizado.
+La medición automatizada de tiempo utilizable agotó el plazo sin producir
+un resultado de cierre. El usuario difirió esa medición mediante D-41;
+no se considera cumplida la meta de carga.
 
 ## Comprobación de la URL publicada
 
@@ -107,4 +121,6 @@ Solo falta la muestra de defensa en producción, además de los pasos de publica
   para la conexión actual y recargar. Registrar tamaño transferido y tiempo
   hasta mapa visible y controles utilizables; meta ≤10 s.
   Los bytes de localhost no certifican la transferencia de GitHub Pages.
-- Registrar resultados antes de cerrar etapa 5. Móvil sigue diferido.
+- Esta comprobación de tiempo utilizable quedó diferida por D-41. Etapa 5
+  cerrada por aceptación del corte publicado, sin certificar la meta ≤10 s.
+  Móvil sigue diferido.
