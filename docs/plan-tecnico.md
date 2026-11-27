@@ -759,3 +759,54 @@ D-48 aprueba un botón en el laboratorio para exportar solo el escenario estáti
 La ejecución de esas pruebas y del chequeo de tipos no fue autorizada.
 No se reintentó; no se afirma validación del binario ni del build.
 Descarga real, texturas embebidas e importación en Blender pendientes de revisión.
+
+### Modelo de seguridad GLB — 2026-11-27
+
+El usuario pide sustituir `GuardModel` por el modelo de `public` y confirma que
+es propio. El archivo existente es `police.glb` (1,333,700 bytes), con rig,
+convertido mediante FBX2glTF. No se reintroducen modificaciones deshechas
+en el escenario; cambios limitados al modelo y su carga.
+
+- `GameScene.tsx`: GLTFLoader con `import.meta.env.BASE_URL`, compatible con Pages.
+  Carga en ambos modos antes de habilitar preparación; caché compartida.
+- `guardModel.ts`: SkeletonUtils.clone para independizar esqueletos y conservar
+  geometrías/materiales compartidos. Centrado horizontal, pies en Y=0 y altura
+  de 1.46 unidades; dimensiones inválidas generan un error explícito.
+- `Scene.tsx`: `GuardModel` renderiza la copia GLB, sin figuras procedurales.
+  Libera esqueletos de cada instancia al desmontar, sin disponer recursos
+  compartidos. Inicialmente se conservó la pose del archivo sin activar
+  animaciones; ver la actualización siguiente.
+- `PlayableGame.tsx`: estado de carga visible en el pie del mapa; fallos de
+  carga o dimensiones llegan a SceneBoundary con alerta y registro existente.
+- Puestos, alcance, reglas y señales adicionales de Control de grupos intactos.
+  GLB del laboratorio sigue exportando solo City, sin defensores.
+
+Pruebas enfocadas añadidas para el archivo real, altura/apoyo/centrado sin
+mutar el original, esqueletos independientes y rechazo de modelo vacío.
+Su ejecución y el chequeo de tipos no fueron autorizados; no se reintentó.
+Render, orientación y carga real en navegador pendientes de revisión.
+Sin nueva certificación de rendimiento ni despliegue.
+
+### Animaciones de seguridad — 2026-11-27
+
+El usuario solicita `CharacterArmature|Idle` en espera y
+`CharacterArmature|Idle_Shoot` al disparar.
+
+- Mixer independiente por instancia, con los clips compartidos del GLB.
+  Clips ausentes o de duración inválida generan un error explícito.
+- Disparo único por pulso defensivo: se recupera el tick a partir del cooldown
+  y los IDs controlados, incluso si el objetivo ya desapareció en ese tick.
+  Control de grupos también reproduce un solo clip por pulso.
+- Pose de combate muestreada por tiempo de simulación, no por cantidad de
+  renders. Espera en preparación avanza por segundos del render; se evita
+  saltar tras interrupciones prolongadas.
+- Al terminar el disparo vuelve a Idle. Nueva preparación, evento, oleada o
+  reinicio limpian la señal anterior. Pausa, pantalla inactiva y las suspensiones
+  existentes deshabilitan el avance; no se añaden relojes de daño.
+- Se detienen las acciones y liberan bindings del mixer al desmontar,
+  manteniendo la liberación de esqueletos y los recursos compartidos.
+
+Tres pruebas enfocadas añadidas en el archivo existente: transiciones, pausa,
+reinicio y nuevos disparos; misma pose a 30/60/144 FPS; clips faltantes.
+Su ejecución y el chequeo de tipos no fueron autorizados, sin reintentos.
+Revisión visual y validación técnica pendientes. Reglas, mapa y balance intactos.

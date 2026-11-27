@@ -4,12 +4,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import {
   CanvasTexture, Color, InstancedMesh, MOUSE, Object3D, OrthographicCamera,
-  MeshStandardMaterial, PerspectiveCamera, Shape, TOUCH, Vector2, Vector3,
+  MeshStandardMaterial, PerspectiveCamera, Shape, SkinnedMesh, TOUCH, Vector2, Vector3,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { cityBuildings, citySize, citySurfaces, pads, pointOnRoute, routes, summarizeFrames } from './prototype';
-import type { Group } from 'three';
+import { cityBuildings, citySize, citySurfaces, osmTrafficSignalPosition, pads, pointOnRoute, routes, summarizeFrames } from './prototype';
+import type { AnimationClip, Group } from 'three';
 import type { BenchmarkResult, CameraAction, CameraMode, Point, Tool } from './prototype';
+import { createGuardAnimator, prepareGuardModel } from './guardModel';
+import type { GameState } from './game';
 
 type SceneProps = {
   mode: CameraMode;
@@ -141,7 +143,7 @@ export function MapLabel({ text, position, width = 6 }: {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = '#f4e0a8';
-    context.fillText(text, canvas.width / 2, canvas.height / 2);
+    context.fillText(text, canvas.width / 2, canvas.height / 2, canvas.width - 24);
     return new CanvasTexture(canvas);
   }, [text]);
   useEffect(() => () => texture.dispose(), [texture]);
@@ -272,8 +274,17 @@ export function City() {
       <meshStandardMaterial color="#e8e3d6" />
     </mesh>
     {cityBuildings.map((building) => <CityBuilding key={building.id} building={building} />)}
+    <group name="OSM-semaforo-180512987" position={[osmTrafficSignalPosition[0], 0, osmTrafficSignalPosition[1]]}>
+      <Box position={[0, 1.3, 0]} size={[0.12, 2.6, 0.12]} color="#53605c" />
+      <Box position={[0, 2.3, 0.1]} size={[0.32, 0.8, 0.24]} color="#263330" />
+      {['#bf6659', '#c4a65d', '#6b9977'].map((color, index) => (
+        <Box key={color} position={[0, 2.55 - index * 0.25, 0.23]}
+          size={[0.15, 0.15, 0.025]} color={color} />
+      ))}
+    </group>
     <MapLabel text="AV. CORRIENTES" position={[20, 0.8, -4]} width={6} />
     <MapLabel text="AV. 9 DE JULIO" position={[7, 0.8, 18]} width={6} />
+    <MapLabel text="© OpenStreetMap contributors" position={[21, 0.8, 23]} width={6} />
   </group>;
 }
 
@@ -355,20 +366,23 @@ export function Barrier({ x, z }: { x: number; z: number }) {
   );
 }
 
-export function GuardModel() {
-  return <group>
-    <Box position={[0, 0.68, 0]} size={[0.52, 0.65, 0.42]} color="#355b77" />
-    <Box position={[0, 0.62, 0.23]} size={[0.38, 0.45, 0.06]} color="#223d56" />
-    <Box position={[0.12, 0.85, 0.27]} size={[0.09, 0.11, 0.03]} color="#f3d48c" />
-    {[-1, 1].map((side) => <group key={side}>
-      <Box position={[side * 0.14, 0.25, 0]} size={[0.18, 0.5, 0.2]} color="#263c4b" />
-      <Box position={[side * 0.14, 0.09, 0.07]} size={[0.22, 0.18, 0.36]} color="#142128" />
-      <Box position={[side * 0.35, 0.7, 0.06]} size={[0.16, 0.45, 0.16]} color="#355b77" />
-    </group>)}
-    <mesh position={[0, 1.18, 0]}><sphereGeometry args={[0.24, 8, 6]} /><meshStandardMaterial color="#edc5a3" /></mesh>
-    <Box position={[0, 1.4, 0]} size={[0.5, 0.13, 0.48]} color="#243d56" />
-    <Box position={[0, 1.36, 0.23]} size={[0.5, 0.05, 0.2]} color="#142128" />
-  </group>;
+export function GuardModel({ scene, animations, stateRef, guardId, animationEnabled }: {
+  scene: Group; animations: readonly AnimationClip[]; stateRef: RefObject<GameState>;
+  guardId: string; animationEnabled: boolean;
+}) {
+  const model = useMemo(() => prepareGuardModel(scene), [scene]);
+  const animator = useMemo(() => createGuardAnimator(model, animations), [model, animations]);
+  useFrame((_, seconds) => animator.update(stateRef.current, guardId, seconds, animationEnabled));
+  useEffect(() => {
+    animator.reset();
+    return () => {
+      animator.dispose();
+      model.traverse((node) => {
+        if (node instanceof SkinnedMesh) node.skeleton.dispose();
+      });
+    };
+  }, [model, animator]);
+  return <primitive object={model} dispose={null} />;
 }
 
 function Placement({ selected, placed, tool, locked, onSelect }: Pick<SceneProps, 'selected' | 'placed' | 'tool' | 'locked' | 'onSelect'>) {

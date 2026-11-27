@@ -63,9 +63,27 @@ La primera maqueta tenía build/type-check y 33 pruebas afectadas correctos.
 Las pruebas de la actualización cenital no fueron autorizadas y el build no
 se ejecutó; revisión visual y validación técnica de esta versión pendientes.
 Esta maqueta es local, no se publicó.
+Se ajustaron las proporciones del terreno al recorte declarado del OSM y se
+añadió un semáforo a partir de una coordenada ya revisada. Origen en el centro
+del recorte; no implica georreferenciación de las huellas manuales ni del Obelisco.
+Datos © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+bajo [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+Este ajuste se hizo sin nuevas lecturas ni ejecución, por pedido del usuario.
 El laboratorio ofrece **Exportar escenario GLB**: descarga local del escenario
 estático para editarlo en Blender. Implementado, con validación de exportación
 y tipos pendiente por denegación de la ejecución.
+
+Los defensores usan `public/police.glb`, modelo propio confirmado por el usuario
+(el archivo disponible se llama `police.glb`, no `plice.glb`).
+Carga compartida entre modos, esqueleto independiente por puesto y altura
+normalizada a 1.46 unidades con los pies sobre el suelo.
+Animaciones `CharacterArmature|Idle` en espera y `CharacterArmature|Idle_Shoot`
+una vez por pulso de control, regresando a espera al terminar el clip.
+Pausa y pantalla inactiva congelan las animaciones; tiempo de combate tomado
+de los ticks de simulación, sin repetir el disparo en cada fotograma.
+sin cambios de reglas ni restauración de cambios deshechos en el escenario.
+Pruebas del modelo, animaciones y chequeo de tipos no autorizados;
+revisión visual pendiente.
 
 Está confirmado:
 

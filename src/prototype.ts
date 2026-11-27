@@ -3,13 +3,32 @@ export type Tool = 'navigate' | 'place';
 export type CameraAction = 'home' | 'zoom-in' | 'zoom-out' | 'left' | 'right';
 export type Point = readonly [number, number];
 
-export const citySize = { width: 62, depth: 42 };
+const osmBounds = {
+  minlat: -34.604656, minlon: -58.382796,
+  maxlat: -34.602952, maxlon: -58.38035,
+};
+const osmCenterLatitude = (osmBounds.minlat + osmBounds.maxlat) / 2;
+const osmCenterLongitude = (osmBounds.minlon + osmBounds.maxlon) / 2;
+const longitudeScale = Math.cos(osmCenterLatitude * Math.PI / 180);
+export const citySize = {
+  width: 62,
+  depth: 62 * (osmBounds.maxlat - osmBounds.minlat)
+    / ((osmBounds.maxlon - osmBounds.minlon) * longitudeScale),
+};
+// Local coordinates are centered on the OSM crop, not a surveyed monument position.
+const unitsPerLongitudeDegree = citySize.width / (osmBounds.maxlon - osmBounds.minlon);
+export const osmTrafficSignalPosition: Point = [
+  (-58.3821572 - osmCenterLongitude) * unitsPerLongitudeDegree,
+  -(-34.6034825 - osmCenterLatitude) * unitsPerLongitudeDegree / longitudeScale,
+];
+const northEdge = -citySize.depth / 2;
+const southEdge = citySize.depth / 2;
 export const citySurfaces: readonly {
   id: string; footprint: readonly Point[]; kind: 'road' | 'pavement' | 'garden'; color: string;
 }[] = [
   { id: '9-de-julio', kind: 'road', color: '#50585b', footprint: [
-    [-9, -21], [8, -21], [9, -14], [9.5, -7], [9.6, 1], [10, 8],
-    [8, 15], [5, 21], [-7, 21], [-10, 14], [-11, 6], [-9.5, -2], [-7.4, -6], [-7.8, -10],
+    [-9, northEdge], [8, northEdge], [9, -14], [9.5, -7], [9.6, 1], [10, 8],
+    [8, 15], [5, southEdge], [-7, southEdge], [-10, 14], [-11, 6], [-9.5, -2], [-7.4, -6], [-7.8, -10],
   ] },
   { id: 'corrientes', kind: 'road', color: '#50585b', footprint: [
     [-31, -4.3], [-10, -5.4], [0, -4.4], [10, -3.8], [31, -5.8],

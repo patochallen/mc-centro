@@ -185,6 +185,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
                 setMessage('Se perdió el contexto gráfico. Volvé a cargar para continuar.');
               })}>
               <GameScene snapshot={game} stateRef={stateRef} command={command} tool={measuring ? 'place' : tool} route={route}
+                animateGuards={enabled && !paused}
                 selectedSlot={selectedSlot} onSlot={(id) => { setSelectedSlot(id); setSelectedDefense('guard'); }}
                 selectable={preparing} quality={quality} onRoute={setRoute} onReady={onReady} />
               {measuring && <GameBenchmark stateRef={stateRef} quality={quality} audioEnabled={audioEnabled} audioVolume={audioVolume}
@@ -192,7 +193,7 @@ export default function PlayableGame({ active, mode, counts, onVictory, onSound,
             </Canvas>
           </SceneBoundary>
           {contextLost && <div className="scene-error" role="alert"><h2>Se perdió el contexto gráfico</h2><button onClick={() => location.reload()}>Volver a cargar</button></div>}
-          <div className="map-caption"><span>{event.label}</span><strong>{event.heading}</strong><small>Mapa esquemático · cámara ortográfica</small></div>
+          <div className="map-caption"><span>{event.label}</span><strong>{event.heading}</strong><small role={ready ? undefined : 'status'}>{ready ? 'Mapa esquemático · cámara ortográfica' : 'Cargando escenario y modelo de seguridad…'}</small></div>
           <div className="integrity-card">
             <span>INTEGRIDAD DEL LOCAL</span><strong>{game.integrity}<small> / {gameRules.integrity}</small></strong>
             <progress aria-label="Integridad del local" max={gameRules.integrity} value={game.integrity} />

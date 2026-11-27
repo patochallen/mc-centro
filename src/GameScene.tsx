@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import type { RefObject } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useLoader } from '@react-three/fiber';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Color, InstancedMesh, Object3D, Vector3 } from 'three';
 import { Barrier, Box, Cameras, City, GuardModel, MapLabel as Label, Routes } from './Scene';
 import { crowdRules, defenseSlots, defenseStats, FIXED_STEP, getBarriers, getGuards, guards, routeOptions, supportRules, unitStats } from './game';
@@ -150,9 +151,12 @@ type Props = {
   onReady: () => void;
   selectedSlot: string | null;
   onSlot: (id: string) => void;
+  animateGuards: boolean;
 };
 
-export default function GameScene({ snapshot, stateRef, command, tool, route, selectable, quality, onRoute, onReady, selectedSlot, onSlot }: Props) {
+export default function GameScene({ snapshot, stateRef, command, tool, route, selectable, quality, onRoute, onReady, selectedSlot, onSlot, animateGuards }: Props) {
+  const guardModel = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}police.glb`);
+  console.log(guardModel);
   const event = getGameEvent(snapshot.eventId);
   const ready = useRef(false);
   useFrame(() => {
@@ -201,7 +205,8 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
             <ringGeometry args={[guard.range - 0.035, guard.range, 40]} />
             <meshBasicMaterial color="#71cfda" transparent opacity={0.55} />
           </mesh>
-          <GuardModel />
+          <GuardModel scene={guardModel.scene} animations={guardModel.animations}
+            stateRef={stateRef} guardId={guard.id} animationEnabled={animateGuards} />
           {guard.kind === 'crowd' && <>
             <Box position={[0.43, 0.55, 0]} size={[0.3, 0.9, 0.3]} color="#406d70" />
             {[-0.1, 0, 0.1].map((offset) => (
