@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import type { RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import {
@@ -7,6 +8,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { cityBuildings, citySize, citySurfaces, pads, pointOnRoute, routes, summarizeFrames } from './prototype';
+import type { Group } from 'three';
 import type { BenchmarkResult, CameraAction, CameraMode, Point, Tool } from './prototype';
 
 type SceneProps = {
@@ -24,6 +26,7 @@ type SceneProps = {
   onProgress: (seconds: number) => void;
   onResult: (result: BenchmarkResult) => void;
   onBenchmarkInterrupted: () => void;
+  cityRef: RefObject<Group | null>;
 };
 
 export function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool' | 'command'>) {
@@ -142,7 +145,7 @@ export function MapLabel({ text, position, width = 6 }: {
     return new CanvasTexture(canvas);
   }, [text]);
   useEffect(() => () => texture.dispose(), [texture]);
-  return <sprite position={position} scale={[width, width * 96 / 512, 1]}>
+  return <sprite name={text} position={position} scale={[width, width * 96 / 512, 1]}>
     <spriteMaterial map={texture} depthTest={false} />
   </sprite>;
 }
@@ -154,7 +157,7 @@ function footprintShape(footprint: readonly Point[]) {
 function GroundSurface({ surface }: { surface: typeof citySurfaces[number] }) {
   const shape = useMemo(() => footprintShape(surface.footprint), [surface]);
   const elevation = surface.kind === 'road' ? 0.025 : surface.kind === 'pavement' ? 0.05 : 0.075;
-  return <mesh position={[0, elevation, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+  return <mesh name={surface.id} position={[0, elevation, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
     <shapeGeometry args={[shape]} />
     <meshStandardMaterial color={surface.color} roughness={0.95} />
   </mesh>;
@@ -194,7 +197,7 @@ function CityBuilding({ building }: { building: typeof cityBuildings[number] }) 
     upperMaterial.opacity = foreground ? 0.18 : 1;
     upperMaterial.depthWrite = !foreground;
   });
-  return <group>
+  return <group name={building.id}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <extrudeGeometry args={[shape, { depth: 2.8, bevelEnabled: false }]} />
       <meshStandardMaterial color={building.shop ? '#656b70' : building.color} roughness={0.95} />
@@ -214,7 +217,7 @@ function CityBuilding({ building }: { building: typeof cityBuildings[number] }) 
 }
 
 export function City() {
-  return <group>
+  return <group name="Escenario">
     <Box position={[0, -0.25, 0]} size={[citySize.width, 0.5, citySize.depth]} color="#d2c9b8" />
     {citySurfaces.map((surface) => <GroundSurface key={surface.id} surface={surface} />)}
     {[-1, 1].map((side) => <group key={side}>
@@ -260,11 +263,11 @@ export function City() {
       <meshStandardMaterial color="#819567" roughness={0.95} />
     </mesh>
     <Box position={[0, 0.42, 0]} size={[1.8, 0.32, 1.8]} color="#c9c4b7" />
-    <mesh position={[0, 9.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+    <mesh name="Obelisco" position={[0, 9.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
       <cylinderGeometry args={[0.5, 0.78, 17, 4]} />
       <meshStandardMaterial color="#e8e3d6" roughness={0.95} />
     </mesh>
-    <mesh position={[0, 18.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+    <mesh name="Punta-Obelisco" position={[0, 18.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
       <coneGeometry args={[0.5, 1, 4]} />
       <meshStandardMaterial color="#e8e3d6" />
     </mesh>
@@ -476,7 +479,7 @@ export default function Scene(props: SceneProps) {
         shadow-camera-top={25} shadow-camera-bottom={-25} shadow-camera-far={80}
         shadow-bias={-0.001} />
       <Cameras mode={props.mode} tool={props.tool} command={props.command} />
-      <City />
+      <group ref={props.cityRef} name="Obelisco-McCentro"><City /></group>
       <Routes />
       <People moving={props.moving} />
       {Array.from({ length: 12 }, (_, index) => (

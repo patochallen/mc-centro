@@ -63,6 +63,9 @@ La primera maqueta tenía build/type-check y 33 pruebas afectadas correctos.
 Las pruebas de la actualización cenital no fueron autorizadas y el build no
 se ejecutó; revisión visual y validación técnica de esta versión pendientes.
 Esta maqueta es local, no se publicó.
+El laboratorio ofrece **Exportar escenario GLB**: descarga local del escenario
+estático para editarlo en Blender. Implementado, con validación de exportación
+y tipos pendiente por denegación de la ejecución.
 
 Está confirmado:
 
@@ -200,6 +203,15 @@ Las estadísticas y cantidades son parámetros provisionales de balance.
 
 ### Laboratorio 3D
 
+- **Exportar escenario GLB** descarga `obelisco-mccentro.glb`: terreno, edificios,
+  plaza, vegetación, materiales y rótulos propios. Edificios opacos y rótulos
+  convertidos en planos fijos de doble cara con sus texturas incluidas.
+- No incluye unidades, marcas de rutas, vallados de prueba, cámaras, luces,
+  interfaz ni reglas. Los rótulos dejan de orientarse hacia la cámara.
+- En Blender: **Archivo → Importar → glTF 2.0**. Grupos identificados por edificio
+  y superficie; escala en unidades tácticas, no metros acreditados.
+  Exportación deshabilitada durante benchmark y viceversa; errores visibles
+  y registrados en consola. No se comprobó todavía la descarga ni la importación.
 - Alternar ortográfica y perspectiva; cada cambio recentra la vista.
 - Explorar con arrastre, rueda o dos dedos; girar y hacer zoom con botones.
 - Elegir **Colocar**, tocar una zona o seleccionarla por su ID, confirmar,

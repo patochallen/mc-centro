@@ -735,3 +735,27 @@ del mismo lote no se ejecutó. No se reintentó por otra herramienta.
 Los 33 tests y el build anteriores corresponden a la primera maqueta, no
 certifican esta actualización. Revisión visual en navegador también pendiente;
 se conserva la denegación del servidor temporal. No se publicó esta versión.
+
+### Exportación local GLB — 2026-11-27
+
+D-48 aprueba un botón en el laboratorio para exportar solo el escenario estático.
+
+- `Scene.tsx`: grupo referenciado que contiene solo `City`, sin hermanos de
+  carga cosmética, rutas ni colocación. Nombres para edificios, superficies,
+  monumento y rótulos; sin cambios visuales ni de simulación por esta herramienta.
+- `sceneExport.ts`: copia del grupo y materiales independientes, con pisos
+  superiores opacos. Sustituye sprites por mallas planas de doble cara con
+  textura propia y transformación conservada; dejan de ser billboards.
+- GLTFExporter cargado mediante importación diferida, salida binaria GLB.
+  Libera materiales temporales y geometrías de rótulos también ante fallo;
+  no dispone geometrías ni texturas de la escena activa.
+- `Laboratory.tsx`: descarga `obelisco-mccentro.glb` como `model/gltf-binary`,
+  indicador de actividad, errores visibles y `console.error`. URL temporal
+  revocada; bloqueo mutuo con benchmark. No hay backend, subida ni publicación.
+- Pruebas enfocadas añadidas: cabecera/chunk GLB, conversión de rótulos,
+  exclusión de hermanos, opacidad sin mutación ni liberación de recursos vivos
+  y propagación de fallo sin resultado vacío.
+
+La ejecución de esas pruebas y del chequeo de tipos no fue autorizada.
+No se reintentó; no se afirma validación del binario ni del build.
+Descarga real, texturas embebidas e importación en Blender pendientes de revisión.

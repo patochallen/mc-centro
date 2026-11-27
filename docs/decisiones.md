@@ -57,6 +57,7 @@ Registro inicial: 2026-11-26.
 | D-45 | El usuario informa que publicó el piloto y pide no ejecutar acciones | Registrar su confirmación sin nueva verificación del despliegue |
 | D-46 | Empezar por una maqueta más fiel a la captura de la zona | Trazado, plaza, volúmenes, local en planta baja y cámara antes de fachadas detalladas |
 | D-47 | Usar la vista cenital de Google Maps aportada para armar la escena | Ajustar la planta con geometría propia; no importar imágenes, teselas ni modelos del servicio |
+| D-48 | Añadir exportación GLB del escenario estático desde el laboratorio | Descarga local para Blender, edificios opacos y rótulos planos; sin reglas ni recursos de Google Maps |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -186,6 +187,14 @@ La interpretación sigue en escala táctica, sin coordenadas ni medidas verifica
 La captura se usa solo como referencia, no se distribuye ni se transforma en textura.
 Las nuevas pruebas fueron rechazadas; el build de esta actualización no se
 ejecutó. No se repiten ni se elude la denegación.
+
+D-48 aprobada el 2026-11-27. Solo el escenario: geometrías, materiales y texturas
+propias, sin unidades, rutas marcadas, vallados del laboratorio, cámaras, luces
+ni interfaz. Exportar una copia para no alterar transparencias ni materiales
+del juego. Rótulos convertidos de sprites a planos fijos de doble cara.
+No añade dependencias: se utiliza GLTFExporter de Three.js con carga diferida.
+No autoriza reimportación automática, publicación ni integración de assets externos.
+La prueba GLB y el chequeo de tipos fueron rechazados; validación pendiente.
 
 ## Propuestas, no compromisos
 

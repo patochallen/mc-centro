@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PCFShadowMap } from 'three';
+import type { Group } from 'three';
 import Scene from './Scene';
 import SceneBoundary from './SceneBoundary';
 import { pads } from './prototype';
 import type { BenchmarkResult, CameraAction, CameraMode, Tool } from './prototype';
+import { exportCityGlb } from './sceneExport';
 
 export default function Laboratory() {
   const [mode, setMode] = useState<CameraMode>('orthographic');
@@ -16,6 +18,9 @@ export default function Laboratory() {
   const [quality, setQuality] = useState<'low' | 'standard'>('standard');
   const [ready, setReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const cityRef = useRef<Group | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
   const [benchmarkId, setBenchmarkId] = useState(0);
   const benchmarkSequence = useRef(0);
   const [measuring, setMeasuring] = useState(false);
@@ -81,6 +86,31 @@ export default function Laboratory() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+  const downloadCity = async () => {
+    setExporting(true);
+    setExportError(null);
+    setMessage('Preparando el escenario estático en GLB…');
+    try {
+      if (!cityRef.current) throw new Error('El escenario todavía no está listo para exportar.');
+      const data = await exportCityGlb(cityRef.current);
+      const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
+      try {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'obelisco-mccentro.glb';
+        link.click();
+        setMessage('Descarga GLB iniciada: escenario estático con edificios opacos y rótulos planos.');
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    } catch (error) {
+      console.error('No se pudo exportar el escenario GLB.', error);
+      setExportError('No se pudo exportar el escenario GLB. Volvé a intentarlo; si persiste, revisá la consola.');
+      setMessage('La exportación GLB falló.');
+    } finally {
+      setExporting(false);
+    }
+  };
 
   return (
     <main className="app">
@@ -104,6 +134,7 @@ export default function Laboratory() {
                 });
               }}>
               <Scene mode={mode} tool={tool} command={command} selected={selected} placed={placed}
+                cityRef={cityRef}
                 moving={moving && !hidden && !mobilePortrait} quality={quality} benchmarkId={benchmarkId} locked={measuring}
                 onSelect={choosePad} onReady={onReady} onProgress={setSeconds}
                 onResult={onResult} onBenchmarkInterrupted={onInterrupted} />
@@ -163,7 +194,7 @@ export default function Laboratory() {
           </fieldset>
           <section className="benchmark" aria-label="Medición de rendimiento">
             <span className="eyebrow">BENCHMARK / 5 s + 60 s</span>
-            <button className="primary" disabled={measuring || !ready || contextLost} onClick={() => {
+            <button className="primary" disabled={measuring || exporting || !ready || contextLost} onClick={() => {
               setResult(null); setSeconds(0); setMeasuring(true); setMoving(true);
               setPlaced([]); setSelected(null); setTool('place');
               cameraAction('home'); setBenchmarkId(++benchmarkSequence.current);
@@ -172,6 +203,15 @@ export default function Laboratory() {
             {measuring && <button onClick={() => { setMeasuring(false); setBenchmarkId(0); setMessage('Medición cancelada.'); }}>Cancelar medición</button>}
             {result && <div className="benchmark-result"><strong>{result.medianFps.toFixed(1)} FPS <small>mediana</small></strong><span>Frame p95: {result.p95Ms.toFixed(1)} ms</span><button onClick={downloadResult}>Descargar JSON</button></div>}
             <p className="hint">Medición local, no certifica celulares reales ni velocidad de carga inicial.</p>
+          </section>
+          <section className="benchmark" aria-label="Exportación del escenario">
+            <span className="eyebrow">ESCENARIO / GLB</span>
+            <button disabled={exporting || measuring || !ready || contextLost} onClick={() => void downloadCity()}>
+              {exporting ? 'Exportando…' : 'Exportar escenario GLB'}
+            </button>
+            <p className="hint">Para Blender: edificios opacos y rótulos planos fijos con texturas incluidas.
+              Sin unidades, rutas marcadas, vallados de prueba, cámaras ni reglas de juego. Descarga local.</p>
+            {exportError && <p role="alert">{exportError}</p>}
           </section>
           <p className="feedback" role="status">{message}</p>
           <footer className="panel-footer">McCentro es un local ficticio, sin afiliación ni patrocinio de marcas reales. Arte propio, sin logos ni recursos externos.<br />{import.meta.env.PROD && <><a href={`${import.meta.env.BASE_URL}licenses.md`}>Licencias de software</a> · <a href={`${import.meta.env.BASE_URL}fiber-license.txt`}>Aviso de React Three Fiber</a></>}</footer>

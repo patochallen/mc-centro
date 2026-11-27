@@ -242,6 +242,18 @@ visibilidad del objetivo, unidades y puestos al girar, y controles en ambos
 modos y cámaras del laboratorio. Solo después avanzar a fachadas y materiales.
 No implica escala real ni importación de modelos/texturas de terceros.
 
+### Herramienta del laboratorio — exportación GLB
+
+D-48: botón para descargar el escenario estático y editarlo en Blender.
+Copia con edificios opacos y rótulos convertidos en planos fijos; materiales
+y texturas propios. Sin unidades, rutas marcadas, vallados de prueba, cámaras,
+luces, reglas ni interfaz. No modifica la escena activa.
+
+Implementado con GLTFExporter de Three.js, carga diferida y errores explícitos.
+No se permite exportar durante benchmark ni medir durante exportación.
+Validación pendiente: pruebas y chequeo de tipos no autorizados; descarga real,
+texturas e importación en Blender todavía sin comprobar. No se publicó.
+
 ## Regla de alcance
 
 Un problema de rendimiento o de claridad se resuelve antes de ampliar contenido.
