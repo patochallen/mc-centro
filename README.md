@@ -81,9 +81,12 @@ Animaciones `CharacterArmature|Idle` en espera y `CharacterArmature|Idle_Shoot`
 una vez por pulso de control, regresando a espera al terminar el clip.
 Pausa y pantalla inactiva congelan las animaciones; tiempo de combate tomado
 de los ticks de simulación, sin repetir el disparo en cada fotograma.
-sin cambios de reglas ni restauración de cambios deshechos en el escenario.
-Pruebas del modelo, animaciones y chequeo de tipos no autorizados;
-revisión visual pendiente.
+Los guardias giran hacia el primer objetivo vivo del pulso y recuperan su
+orientación inicial al quedarse sin objetivo o terminar la oleada.
+Sin cambios de reglas ni restauración de cambios deshechos en el escenario.
+Pruebas del modelo y animaciones no autorizadas; chequeo de tipos correcto
+tras incorporar `@types/node` para las pruebas con `node:fs`.
+Revisión visual pendiente.
 
 Está confirmado:
 

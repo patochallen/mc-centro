@@ -810,3 +810,23 @@ Tres pruebas enfocadas añadidas en el archivo existente: transiciones, pausa,
 reinicio y nuevos disparos; misma pose a 30/60/144 FPS; clips faltantes.
 Su ejecución y el chequeo de tipos no fueron autorizados, sin reintentos.
 Revisión visual y validación técnica pendientes. Reglas, mapa y balance intactos.
+
+### Orientación del guardia y tipos de Node — 2026-11-27
+
+- Cada instancia conserva su orientación inicial y gira en Y hacia la posición
+  de ruta del primer objetivo vivo de su pulso. En Control de grupos respeta
+  el orden de IDs, no el orden del arreglo de unidades.
+- Sin objetivo presente, cooldown activo o combate en marcha, recupera la
+  orientación inicial. Pausar mantiene el giro actual; no modifica objetivos,
+  alcance ni simulación.
+- Dos pruebas de orientación añadidas: seguimiento, pausa, objetivo desaparecido,
+  fin de oleada y prioridad de Control de grupos. La suite de animaciones se
+  registró a nivel de archivo, no dentro del `finally` de una prueba asíncrona.
+  Ejecución de esas pruebas no autorizada; revisión visual pendiente.
+
+El usuario informa que TypeScript no encuentra `node:fs` en la prueba.
+Es un módulo integrado en Node, pero faltaba su tipado: instalado `@types/node`
+22 como dependencia de desarrollo y añadido `node` a `compilerOptions.types`.
+Manifiesto y lockfile actualizados por npm; no se añade un módulo Node al bundle
+del navegador. Diagnósticos de la prueba y configuración sin errores;
+`npx tsc --noEmit` correcto. No se reejecutan pruebas previamente denegadas.
