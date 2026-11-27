@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import type { RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CanvasTexture, Color, InstancedMesh, Object3D, Vector3 } from 'three';
-import { Barrier, Box, Cameras, City, Routes } from './Scene';
-import { defenseSlots, getBarriers, getGuards, guards, routeOptions, unitStats } from './game';
+import { Color, InstancedMesh, Object3D, Vector3 } from 'three';
+import { Barrier, Box, Cameras, City, GuardModel, MapLabel as Label, Routes } from './Scene';
+import { defenseSlots, FIXED_STEP, getBarriers, getGuards, guards, routeOptions, unitStats } from './game';
 import type { GameState, RouteId } from './game';
 import { pointOnRoute, routes } from './prototype';
 import type { CameraAction, Tool } from './prototype';
@@ -11,35 +11,13 @@ import { getGameEvent } from './events';
 
 const CAPACITY = 10;
 
-function Label({ text, position }: { text: string; position: [number, number, number] }) {
-  const texture = useMemo(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 96;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('No se pudo crear una etiqueta del mapa.');
-    context.fillStyle = '#142128';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.font = 'bold 36px sans-serif';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.fillStyle = '#f4e0a8';
-    context.fillText(text, canvas.width / 2, canvas.height / 2);
-    return new CanvasTexture(canvas);
-  }, [text]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return (
-    <sprite position={position} scale={[6, 1.125, 1]}>
-      <spriteMaterial map={texture} depthTest={false} />
-    </sprite>
-  );
-}
-
 function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
   const bodies = useRef<InstancedMesh>(null);
   const heads = useRef<InstancedMesh>(null);
   const health = useRef<InstancedMesh>(null);
   const beams = useRef<InstancedMesh>(null);
+  const limbs = useRef<InstancedMesh>(null);
+  const hats = useRef<InstancedMesh>(null);
   const dummy = useMemo(() => new Object3D(), []);
   const colors = useMemo(() => ({
     basic: new Color(unitStats.basic.color),
@@ -48,14 +26,17 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
   const up = useMemo(() => new Vector3(0, 1, 0), []);
 
   useFrame(() => {
-    if (!bodies.current || !heads.current || !health.current || !beams.current) return;
+    if (!bodies.current || !heads.current || !health.current || !beams.current || !limbs.current || !hats.current) return;
     const state = stateRef.current;
     bodies.current.count = heads.current.count = health.current.count = state.units.length;
+    limbs.current.count = state.units.length * 4;
+    hats.current.count = state.units.length;
     state.units.forEach((unit, index) => {
       const [x, z] = pointOnRoute(routes[unit.route]!, unit.progress);
       const offset = ((unit.id % 3) - 1) * 0.16;
       const scale = unit.kind === 'resistant' ? 1.3 : 1;
-      dummy.position.set(x + offset, 0.62 * scale, z);
+      const stride = Math.sin(state.ticks * FIXED_STEP * 10 + unit.id) * 0.1;
+      dummy.position.set(x + offset, 0.67 * scale, z);
       dummy.quaternion.identity();
       dummy.scale.setScalar(scale);
       dummy.updateMatrix();
@@ -64,7 +45,19 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
       dummy.position.y = 1.13 * scale;
       dummy.updateMatrix();
       heads.current!.setMatrixAt(index, dummy.matrix);
-      dummy.position.y = 1.55 * scale;
+      dummy.position.y = 1.32 * scale;
+      dummy.scale.set(scale * (unit.kind === 'resistant' ? 1.25 : 1), 0.11 * scale, scale);
+      dummy.updateMatrix();
+      hats.current!.setMatrixAt(index, dummy.matrix);
+      for (let limb = 0; limb < 4; limb++) {
+        const side = limb % 2 === 0 ? -1 : 1;
+        dummy.position.set(x + offset + side * (limb < 2 ? 0.13 : 0.32) * scale,
+          (limb < 2 ? 0.24 : 0.67) * scale, z + side * stride);
+        dummy.scale.set(0.14 * scale, (limb < 2 ? 0.42 : 0.38) * scale, 0.16 * scale);
+        dummy.updateMatrix();
+        limbs.current!.setMatrixAt(index * 4 + limb, dummy.matrix);
+      }
+      dummy.position.set(x + offset, 1.55 * scale, z);
       dummy.scale.set(0.75 * unit.hp / unitStats[unit.kind].hp, 0.07, 0.09);
       dummy.updateMatrix();
       health.current!.setMatrixAt(index, dummy.matrix);
@@ -88,7 +81,7 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
       dummy.updateMatrix();
       beams.current.setMatrixAt(index, dummy.matrix);
     }
-    for (const mesh of [bodies.current, heads.current, health.current, beams.current]) {
+    for (const mesh of [bodies.current, heads.current, health.current, beams.current, limbs.current, hats.current]) {
       mesh.instanceMatrix.needsUpdate = true;
     }
     if (bodies.current.instanceColor) bodies.current.instanceColor.needsUpdate = true;
@@ -97,7 +90,13 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
   return (
     <group>
       <instancedMesh ref={bodies} args={[undefined, undefined, CAPACITY]} frustumCulled={false} castShadow>
-        <capsuleGeometry args={[0.16, 0.4, 2, 5]} /><meshStandardMaterial />
+        <boxGeometry args={[0.44, 0.58, 0.3]} /><meshStandardMaterial />
+      </instancedMesh>
+      <instancedMesh ref={limbs} args={[undefined, undefined, CAPACITY * 4]} frustumCulled={false}>
+        <boxGeometry /><meshStandardMaterial color="#35434d" />
+      </instancedMesh>
+      <instancedMesh ref={hats} args={[undefined, undefined, CAPACITY]} frustumCulled={false}>
+        <boxGeometry args={[0.4, 1, 0.4]} /><meshStandardMaterial color="#394653" />
       </instancedMesh>
       <instancedMesh ref={heads} args={[undefined, undefined, CAPACITY]} frustumCulled={false}>
         <sphereGeometry args={[0.18, 6, 4]} /><meshStandardMaterial color="#edc5a3" />
@@ -150,7 +149,6 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
           <Box position={[0.75, 2.75, 0]} size={[1.5, 0.9, 0.12]} color={event.accent} />
         </group>
       ))}
-      <Label text="McDonald's · objetivo" position={[11, 5, -8]} />
       <Actors stateRef={stateRef} />
       {snapshot.mode === 'defense' && defenseSlots.map((slot) => (
         <group key={slot.id} position={[slot.position[0], 0.1, slot.position[1]]}>
@@ -176,9 +174,7 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
             <ringGeometry args={[guard.range - 0.035, guard.range, 40]} />
             <meshBasicMaterial color="#71cfda" transparent opacity={0.55} />
           </mesh>
-          <Box position={[0, 0.6, 0]} size={[0.5, 0.8, 0.4]} color="#355b77" />
-          <mesh position={[0, 1.18, 0]}><sphereGeometry args={[0.21, 6, 4]} /><meshStandardMaterial color="#edc5a3" /></mesh>
-          <Box position={[0, 1.36, 0]} size={[0.45, 0.13, 0.45]} color="#243d56" />
+          <GuardModel />
         </group>
       ))}
       {getBarriers(snapshot).map((barrier) => (

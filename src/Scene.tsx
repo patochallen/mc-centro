@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import {
-  Color, InstancedMesh, MOUSE, Object3D, OrthographicCamera,
+  CanvasTexture, Color, InstancedMesh, MOUSE, Object3D, OrthographicCamera,
   PerspectiveCamera, TOUCH, Vector3,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -121,12 +121,44 @@ export function Box({ position, size, color }: {
   );
 }
 
+export function MapLabel({ text, position, width = 6 }: {
+  text: string; position: [number, number, number]; width?: number;
+}) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 96;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('No se pudo crear una etiqueta del mapa.');
+    context.fillStyle = '#142128';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.font = 'bold 36px sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillStyle = '#f4e0a8';
+    context.fillText(text, canvas.width / 2, canvas.height / 2);
+    return new CanvasTexture(canvas);
+  }, [text]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <sprite position={position} scale={[width, width * 96 / 512, 1]}>
+    <spriteMaterial map={texture} depthTest={false} />
+  </sprite>;
+}
+
 export function City() {
   return (
     <group>
       <Box position={[0, -0.25, 0]} size={[38, 0.5, 38]} color="#bdc7ba" />
       <Box position={[0, 0.015, 0]} size={[10, 0.05, 38]} color="#394850" />
       <Box position={[0, 0.025, 0]} size={[38, 0.05, 7]} color="#394850" />
+      {[-1, 1].map((side) => (
+        <group key={`curb-${side}`}>
+          <Box position={[side * 5.2, 0.065, 12]} size={[0.3, 0.12, 14]} color="#e0d6ba" />
+          <Box position={[side * 5.2, 0.065, -12]} size={[0.3, 0.12, 14]} color="#e0d6ba" />
+          <Box position={[side * 12.5, 0.065, 3.45]} size={[13, 0.12, 0.25]} color="#e0d6ba" />
+          <Box position={[side * 12.5, 0.065, -3.45]} size={[13, 0.12, 0.25]} color="#e0d6ba" />
+        </group>
+      ))}
       {[-13, -9, 9, 13].map((z) => (
         <group key={z}>
           <Box position={[-2.6, 0.06, z]} size={[0.12, 0.03, 2]} color="#eef2d7" />
@@ -143,26 +175,54 @@ export function City() {
       ))}
       <Box position={[0, 0.15, 0]} size={[3.6, 0.3, 6.5]} color="#83a87a" />
       <Box position={[0, 0.45, 0]} size={[2.2, 0.6, 2.2]} color="#e4dcc8" />
-      <Box position={[0, 5, 0]} size={[1.2, 8.5, 1.2]} color="#eee5d2" />
+      <Box position={[0, 0.85, 0]} size={[1.7, 0.2, 1.7]} color="#f4ead4" />
+      <mesh position={[0, 5, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <cylinderGeometry args={[0.63, 0.88, 8.5, 4]} />
+        <meshStandardMaterial color="#eee5d2" roughness={0.95} />
+      </mesh>
+      <Box position={[0, 1.3, 0.62]} size={[0.3, 0.6, 0.04]} color="#657477" />
+      <Box position={[0, 2.1, 0.61]} size={[0.48, 0.12, 0.04]} color="#b3a58d" />
       <mesh position={[0, 9.75, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-        <coneGeometry args={[0.85, 1, 4]} />
+        <coneGeometry args={[0.63, 1, 4]} />
         <meshStandardMaterial color="#eee5d2" />
       </mesh>
       <Box position={[11, 1.75, -8]} size={[8, 3.5, 5]} color="#c7b7a1" />
       <Box position={[11, 3.6, -8]} size={[8.4, 0.35, 5.4]} color="#30464c" />
+      <Box position={[11, 3.85, -8]} size={[7.5, 0.18, 4.5]} color="#647679" />
+      <Box position={[11, 2.2, -5.05]} size={[8.15, 0.18, 0.9]} color="#e6c89c" />
       <Box position={[11, 2.7, -5.45]} size={[8, 0.7, 0.16]} color="#bd443e" />
       {[8.5, 11, 13.5].map((x) => (
         <Box key={x} position={[x, 1.25, -5.45]} size={[1.7, 1.8, 0.12]} color="#6b929b" />
       ))}
       <Box position={[11, 2.72, -5.32]} size={[2.3, 0.13, 0.05]} color="#f5cd69" />
+      {[7.4, 9.8, 12.2, 14.6].map((x) => (
+        <Box key={`shop-post-${x}`} position={[x, 1.2, -5.35]} size={[0.12, 2.1, 0.12]} color="#f2dfb9" />
+      ))}
+      <Box position={[11, 0.25, -5.1]} size={[1.2, 0.5, 0.8]} color="#f0d7ae" />
+      <MapLabel text="McDonald's · local objetivo" position={[11, 4.8, -8]} width={7} />
       {[[-12, -11], [-12, 11], [12, 13]].map(([x, z], index) => (
         <group key={index}>
           <Box position={[x!, 2.5 + index, z!]} size={[7, 5 + index * 2, 7]} color={['#879f9e', '#a5a2ac', '#a9927e'][index]!} />
           <Box position={[x!, 5.15 + index * 2, z!]} size={[7.4, 0.3, 7.4]} color="#52636a" />
           {[0, 1, 2].map((window) => (
-            <Box key={window} position={[x! - 2 + window * 2, 2.7, z! + 3.55]}
-              size={[1, 1.4, 0.08]} color="#c9dfda" />
+            <group key={window}>
+              {[1.7, 3.8].map((y) => (
+                <group key={y}>
+                  <Box position={[x! - 2 + window * 2, y, z! + 3.55]} size={[1.25, 1.45, 0.08]} color="#eadfc9" />
+                  <Box position={[x! - 2 + window * 2, y, z! + 3.61]} size={[1, 1.2, 0.08]} color="#7b9ca4" />
+                </group>
+              ))}
+            </group>
           ))}
+          <Box position={[x!, 0.35, z! + 3.55]} size={[7.2, 0.45, 0.3]} color="#dacdb6" />
+          <Box position={[x!, 4.95, z! + 3.55]} size={[7.2, 0.2, 0.25]} color="#eadfc9" />
+        </group>
+      ))}
+      {[[-6.3, 5.1], [5.9, -6.1]].map(([x, z], index) => (
+        <group key={`street-${index}`} position={[x!, 0, z!]}>
+          <Box position={[0, 1.5, 0]} size={[0.13, 3, 0.13]} color="#40575c" />
+          <Box position={[0.4, 3, 0]} size={[0.9, 0.15, 0.25]} color="#eddfb0" />
+          <MapLabel text={index === 0 ? 'AV. CORRIENTES' : 'AV. 9 DE JULIO'} position={[0, 2.4, 0]} width={3.5} />
         </group>
       ))}
       {[[-7, 7], [-7, -8], [16, 4], [-16, 4]].map(([x, z], index) => (
@@ -246,11 +306,30 @@ export function Barrier({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0, z]}>
       <Box position={[0, 0.55, 0]} size={[1.6, 0.65, 0.16]} color="#f1bd60" />
+      {[-0.45, 0, 0.45].map((offset) => (
+        <Box key={offset} position={[offset, 0.55, 0.1]} size={[0.12, 0.5, 0.03]} color="#394850" />
+      ))}
       {[-0.65, 0.65].map((offset) => (
         <Box key={offset} position={[offset, 0.3, 0]} size={[0.12, 0.6, 0.6]} color="#46575e" />
       ))}
     </group>
   );
+}
+
+export function GuardModel() {
+  return <group>
+    <Box position={[0, 0.68, 0]} size={[0.52, 0.65, 0.42]} color="#355b77" />
+    <Box position={[0, 0.62, 0.23]} size={[0.38, 0.45, 0.06]} color="#223d56" />
+    <Box position={[0.12, 0.85, 0.27]} size={[0.09, 0.11, 0.03]} color="#f3d48c" />
+    {[-1, 1].map((side) => <group key={side}>
+      <Box position={[side * 0.14, 0.25, 0]} size={[0.18, 0.5, 0.2]} color="#263c4b" />
+      <Box position={[side * 0.14, 0.09, 0.07]} size={[0.22, 0.18, 0.36]} color="#142128" />
+      <Box position={[side * 0.35, 0.7, 0.06]} size={[0.16, 0.45, 0.16]} color="#355b77" />
+    </group>)}
+    <mesh position={[0, 1.18, 0]}><sphereGeometry args={[0.24, 8, 6]} /><meshStandardMaterial color="#edc5a3" /></mesh>
+    <Box position={[0, 1.4, 0]} size={[0.5, 0.13, 0.48]} color="#243d56" />
+    <Box position={[0, 1.36, 0.23]} size={[0.5, 0.05, 0.2]} color="#142128" />
+  </group>;
 }
 
 function Placement({ selected, placed, tool, locked, onSelect }: Pick<SceneProps, 'selected' | 'placed' | 'tool' | 'locked' | 'onSelect'>) {

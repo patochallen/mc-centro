@@ -10,12 +10,16 @@ import type { CameraAction, Tool } from './prototype';
 import { gameEvents, getGameEvent, isEventId } from './events';
 import type { EventId } from './events';
 import type { VictoryCounts } from './victories';
+import { gameSounds } from './audio';
+import type { GameSound } from './audio';
 
-export default function PlayableGame({ active, mode, counts, onVictory }: {
+export default function PlayableGame({ active, mode, counts, onVictory, onSound, onSilence }: {
   active: boolean;
   mode: GameMode;
   counts: VictoryCounts | null;
   onVictory: (eventId: EventId, mode: GameMode) => void;
+  onSound: (sound: GameSound) => void;
+  onSilence: () => void;
 }) {
   const defending = mode === 'defense';
   const [route, setRoute] = useState<RouteId>(0);
@@ -28,6 +32,8 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
   const [paused, setPaused] = useState(false);
   const [draftEvent, setDraftEvent] = useState<EventId>('classic');
   const [confirmNewGame, setConfirmNewGame] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const helpDialog = useRef<HTMLDialogElement>(null);
   const victoryRecorded = useRef(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [portrait, setPortrait] = useState(matchMedia('(max-width: 900px) and (orientation: portrait)').matches);
@@ -47,6 +53,28 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
   const slotOccupied = !!slot && game.deployed.includes(slot.id);
   const upcomingWave = getDefenseWave(game);
   const event = getGameEvent(game.eventId);
+  const previousAudioState = useRef(game);
+
+  useEffect(() => {
+    if (!enabled || paused) onSilence();
+  }, [enabled, paused, onSilence]);
+
+  useEffect(() => {
+    if (enabled && !paused) {
+      for (const sound of gameSounds(previousAudioState.current, game)) onSound(sound);
+    }
+    previousAudioState.current = game;
+  }, [game, enabled, paused, onSound]);
+
+  useEffect(() => {
+    if (!active) setHelpOpen(false);
+  }, [active]);
+
+  useEffect(() => {
+    const dialog = helpDialog.current;
+    if (helpOpen) dialog?.showModal();
+    else if (dialog?.open) dialog.close();
+  }, [helpOpen]);
 
   useEffect(() => {
     if (game.phase !== 'won') {
@@ -76,6 +104,7 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
       return;
     }
     if (action.type === 'add') setMessage(`${unitStats[action.kind].name} agregado a la ruta ${routeOptions[action.route]!.name}.`);
+    if (action.type === 'add' || action.type === 'deploy') onSound('place');
     if (action.type === 'remove') setMessage('Unidad retirada; créditos devueltos a esta preparación.');
     if (action.type === 'deploy') {
       setSelectedSlot(null);
@@ -109,7 +138,7 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
     <main className={`app game ${mode}-game`}>
       <header className="topbar">
         <div className="brand"><span className="brand-mark" aria-hidden="true">▲</span><div><h1>OBELISCO</h1><p>9 DE JULIO × CORRIENTES</p></div></div>
-        <div className="stage-label"><span className="status-dot" /> ETAPA 04 <span className="stage-detail">/ {event.name.toUpperCase()} · {defending ? 'DEFENSA' : 'ATAQUE'}</span></div>
+        <div className="stage-label"><span className="status-dot" /> ETAPA 05 <span className="stage-detail">/ {event.name.toUpperCase()} · {defending ? 'DEFENSA' : 'ATAQUE'}</span></div>
         <span className="prototype-badge">CORTE JUGABLE · BALANCE PROVISIONAL</span>
       </header>
       <div className="workspace">
@@ -156,6 +185,7 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
           </section></div>}
         </section>
         <aside className="panel" aria-label="Preparación y seguimiento de oleadas">
+          <button className="help-button" onClick={() => { setHelpOpen(true); if (game.phase === 'running') setPaused(true); }}>Cómo jugar · {defending ? 'Defensa' : 'Ataque'}</button>
           <section className="event-selector" aria-label="Selección de evento">
             <label htmlFor={`${mode}-event`}>EVENTO PARA PARTIDA NUEVA</label>
             <select id={`${mode}-event`} value={draftEvent} onChange={(change) => {
@@ -280,6 +310,23 @@ export default function PlayableGame({ active, mode, counts, onVictory }: {
         </aside>
       </div>
       <div className="rotate-notice" role={portrait ? 'alert' : undefined}><span aria-hidden="true">↻</span><h2>Giralo y mirá el cruce.</h2><p>Jugá con el celular en horizontal. La partida queda suspendida mientras lo girás.</p></div>
+      <dialog ref={helpDialog} className="help-dialog" aria-labelledby={`${mode}-help-title`} onClose={() => setHelpOpen(false)} onCancel={() => setHelpOpen(false)}>
+        <span className="eyebrow">GUÍA RÁPIDA / {defending ? 'DEFENSA' : 'ATAQUE'}</span>
+        <h2 id={`${mode}-help-title`}>{defending ? 'Que la esquina aguante.' : 'Prepará la próxima oleada.'}</h2>
+        <ol>{defending ? <>
+          <li>Protegé el local: ganás al sobrevivir tres oleadas con integridad positiva.</li>
+          <li>Elegí un puesto S para seguridad o V para vallado, revisá cobertura y confirmá. Retirar devuelve el coste completo.</li>
+          <li>Revisá las rutas y el ritmo de la próxima oleada. Las defensas y los créditos se conservan; recibís refuerzos entre oleadas.</li>
+        </> : <>
+          <li>Agotá la integridad del local antes de terminar tres oleadas.</li>
+          <li>Elegí ruta y agregá básicos o resistentes con el presupuesto disponible. Retirar devuelve créditos durante preparación.</li>
+          <li>Iniciá la oleada: avanzan automáticamente y seguridad puede detenerlos. Tu orden de preparación sigue el ritmo del evento.</li>
+        </>}</ol>
+        <p>Los vallados ralentizan, no bloquean rutas. Durante una oleada no podés comprar ni retirar; la pausa permite observar.</p>
+        <p>Arrastrá para desplazar la cámara; rueda para zoom o usá los botones. Una partida nueva pide confirmación si ya tenés progreso.</p>
+        <p className="hint">Sátira ficticia, sin gore ni daño a civiles. Referencias esquemáticas, sin afiliación ni patrocinio. Abrir esta ayuda pausa una oleada en curso; reanudala desde el panel al cerrar.</p>
+        <button className="primary" autoFocus onClick={() => setHelpOpen(false)}>Entendido</button>
+      </dialog>
     </main>
   );
 }

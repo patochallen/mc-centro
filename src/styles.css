@@ -24,6 +24,15 @@ button.primary:hover:not(:disabled) { background: #f7ddaa; border-color: #f7ddaa
 .app { min-height: calc(100dvh - 50px); }
 .mode-nav { height: 50px; display: flex; align-items: center; gap: 8px; padding: 3px 20px; border-bottom: 1px solid #2b3b42; background: #0c151b; }
 .mode-nav button { font-size: 11px; padding: 6px 14px; }
+.audio-controls { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.audio-controls label { display: flex; gap: 8px; align-items: center; font-size: 10px; color: #b6cbc6; }
+.audio-controls input { width: 95px; min-height: 32px; accent-color: #edca7c; }
+.help-button { width: 100%; margin-bottom: 15px; font-size: 12px; }
+.help-dialog { max-width: 530px; width: calc(100% - 40px); max-height: calc(100dvh - 40px); padding: 28px; background: #142128; color: #e9eee9; border: 1px solid #a1c5be; border-radius: 12px; }
+.help-dialog::backdrop { background: #101a21c9; }
+.help-dialog h2 { font-size: 28px; color: #edca7c; margin: 12px 0 20px; line-height: 1.15; }
+.help-dialog ol { padding-left: 22px; }.help-dialog li, .help-dialog p { font-size: 13px; line-height: 1.7; margin-bottom: 12px; }
+.help-dialog > button { width: 100%; }
 .topbar { height: 82px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #2b3b42; }
 .brand { display: flex; align-items: center; gap: 13px; }
 .brand-mark { color: #edca7c; font-size: 29px; }

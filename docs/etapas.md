@@ -144,8 +144,15 @@ Registrar resultados y ajustes, sin afirmar balance definitivo.
 
 ## Etapa 5 — Arte, audio y preparación de publicación
 
-**Estado:** habilitada para planificación; todavía no iniciada. Dirección de arte,
-recursos autorizados, audio y alcance de publicación requieren aprobación.
+**Estado:** en curso. Primer bloque aprobado por D-31 a D-33 e implementado:
+arte low-poly propio en escenario/unidades, ayuda breve para ambos modos y efectos
+sintetizados con volumen/silencio, sin música. Reglas y mapa lógico sin cambios.
+Continuar local; hosting se elegirá después de revisar el arte.
+
+Type-check/build y 31 tests correctos. El usuario aceptó la revisión visual
+y auditiva el 2026-11-27 (D-34). No acredita pruebas individuales de ayuda,
+accesibilidad, navegadores ni rendimiento.
+Etapa no cerrada; derechos de marca, validación final y distribución pendientes.
 
 **Depende de:** etapa 4; revisión de derechos antes de integrar recursos finales.
 

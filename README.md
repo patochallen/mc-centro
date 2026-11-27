@@ -30,6 +30,12 @@ Build y 28 tests correctos. El usuario confirmó una partida completa y guardado
 correctos; balance entre eventos aceptado y victorias conservadas tras recarga.
 Rendimiento en PC identificado permanece como pendiente técnico explícito.
 
+Etapa 5 en curso: primer bloque de arte low-poly propio para escenario y unidades,
+ayuda breve para ambos modos y efectos originales sintetizados con volumen/silencio.
+Sin cambios de reglas ni balance; sin música, recursos externos ni publicación.
+Type-check/build y 31 tests correctos. Revisión visual y auditiva aceptada
+por el usuario el 2026-11-27. No equivale a validar rendimiento ni publicación.
+
 Está confirmado:
 
 - Juego 3D para navegador en PC; celular en una fase posterior.
@@ -60,11 +66,12 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Planificar etapa 5: dirección de arte, audio autorizado y preparación de publicación,
-sin asumir recursos, servicios ni costos todavía no aprobados. La comprobación de
+Preparar el cierre de etapa 5: revisión de marcas y avisos, elección de hosting
+y validación final de navegador, accesibilidad y rendimiento.
+No hay despliegue autorizado todavía. La comprobación de
 rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
 al cerrar etapas 2, 3 y 4. Identificar hardware y perfil de red para acreditar rendimiento
-y carga. No comenzar ambos bandos en paralelo.
+y carga.
 
 ## Ejecutar
 
@@ -86,6 +93,19 @@ npm test
 No hay backend, cuentas ni telemetría.
 
 ## Qué probar
+
+### Arte, ayuda y sonido — etapa 5
+
+- Revisar Obelisco, fachadas, veredas, carteles, seguridad y siluetas de atacantes,
+  sin que tapen rutas ni puestos de defensa.
+- Abrir **Cómo jugar** en ataque y defensa; se puede cerrar con **Entendido**
+  o Escape. Una oleada en curso queda pausada: reanudar desde el panel al cerrar.
+- Pulsar **Activar sonido**: el audio comienza solo tras ese gesto, inicialmente
+  está silenciado. Ajustar **Volumen** y probar **Silenciar**.
+- Señales breves de compra, inicio/fin de oleada, llegada, detención y resultado.
+  Pausar, cambiar pantalla u ocultar la pestaña corta los efectos pendientes.
+- Sin música, audio externo ni persistencia de ajustes; los fallos de activación
+  se informan y no impiden jugar.
 
 ### Partida de ataque
 
@@ -151,4 +171,7 @@ Parámetros de defensa provisionales, sujetos a revisión.
 El mapa es esquemático; la esquina exacta todavía debe validarse. Los vallados
 del laboratorio siguen siendo cosméticos; los de la partida sí ralentizan.
 Todos los recursos visuales
-son geometría y materiales generados en el proyecto, sin logos ni audio externo.
+son geometría, materiales y rótulos generados en el proyecto, sin logos ni recursos
+externos. Los efectos se generan con Web Audio; el uso de marca requiere revisión
+antes de publicar. El nuevo arte cambia la carga gráfica: los benchmarks anteriores
+son históricos y no certifican este bloque.

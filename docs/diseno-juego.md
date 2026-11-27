@@ -110,9 +110,20 @@ siguen pendientes. No hay aumentos permanentes de estadísticas.
 
 ## Sonido
 
-Propuesta: ambiente porteño, efectos cómicos y señales claras de oleada y peligro.
-Controles de volumen y silencio. No usar canciones, transmisiones deportivas
-o cánticos grabados de terceros sin revisar derechos.
+Confirmado por D-32: efectos originales sintetizados, volumen y silencio, sin
+música. Señales breves para compra, inicio/fin de oleada, llegadas, detenciones
+y resultado. Audio inicialmente silenciado, activado mediante un botón;
+no se guardan los ajustes. Pausa, pantalla inactiva y pestaña oculta cortan
+efectos pendientes. No influye en las reglas ni reemplaza avisos visuales.
+Fallos de activación/interrupción se informan; la partida puede seguir sin sonido.
+No usar canciones, transmisiones deportivas o cánticos grabados de terceros.
+
+## Ayuda breve — etapa 5
+
+Guía accesible desde ambos modos: objetivo, preparación, créditos/despliegue,
+oleadas, pausa y cámara. Se abre como diálogo con foco contenido y cierra mediante
+botón o Escape. Abrirla durante una oleada pausa la partida; al cerrar, reanudar
+manualmente. No añade tutorial obligatorio ni cambia reglas de preparación.
 
 ## Corte jugable de ataque — etapa 2
 

@@ -40,6 +40,10 @@ Registro inicial: 2026-11-26.
 | D-28 | Todos los eventos disponibles y registro local de victorias | Sin desbloqueos, cuentas ni servicios; almacenamiento solo en este navegador |
 | D-29 | Revisión manual de una partida completa de etapa 4: se ve y guarda correctamente | Partida y guardado aceptados en el caso probado; balance comparativo sigue pendiente |
 | D-30 | Balance entre eventos aceptado, victorias conservadas tras recarga y cierre de etapa 4 | Rendimiento en PC identificado permanece pendiente explícito |
+| D-31 | Etapa 5: low-poly caricaturesco para escenario y unidades, con detalles porteños | Arte propio, legibilidad táctica y coordenadas lógicas conservadas |
+| D-32 | Efectos originales sintetizados con volumen/silencio, sin música; ayuda breve para ambos modos | Web Audio tras gesto explícito; sin recursos externos ni nuevas mecánicas |
+| D-33 | Continuar local y elegir hosting después de revisar el arte | No publicar ni incorporar servicios todavía |
+| D-34 | Revisión visual y auditiva del bloque de etapa 5 aceptada | Arte y sonido aceptados; no cierra etapa ni autoriza publicación |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -94,11 +98,20 @@ rendimiento en PC pendiente. La aceptación corresponde al corte actual; no
 afirma un balance definitivo ni una demostración exhaustiva de estrategias.
 Móvil continúa diferido. No se repiten ejecuciones por el cierre documental.
 
+D-31 a D-33 aprobadas al iniciar etapa 5, después del cierre de etapa 4.
+El bloque abarca Obelisco, fachadas, veredas, señalética, seguridad y atacantes;
+no autoriza logos, modelos, fotos o grabaciones de terceros. La revisión de marca
+y fidelidad de la esquina sigue pendiente. No cambia reglas ni balances aceptados.
+
+D-34 registrada el 2026-11-27: el usuario confirmó «revisión visual y auditiva ok».
+No se infieren pruebas individuales de ayuda, accesibilidad, navegadores o
+rendimiento. No se repiten tests, build ni Playwright por este registro documental.
+La revisión de derechos, elección de hosting y validación final siguen pendientes.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
 | --- | --- | --- |
-| P-01 | Estética low-poly | Prototipo y dirección de arte |
 | P-04 | Rutas predefinidas y colocación acotada | Prototipo de etapa 1; reglas finales en etapa 2 |
 | P-06 | Civiles ambientales fuera de las interacciones de daño | Revisión editorial |
 | P-08 | Tres oleadas, integridad 100, presupuestos 80/90/100; básicos y resistentes | Balance del corte de etapa 2 |
@@ -107,6 +120,7 @@ Móvil continúa diferido. No se repiten ejecuciones por el cierre documental.
 | P-11 | Defensa: presupuesto inicial 90, refuerzos 30/30, seguridad 30 y vallado 10 | Revisión del corte de etapa 3 |
 
 P-02, P-03, P-05 y P-07 fueron aprobadas y quedan representadas en D-08 a D-14.
+P-01 aprobada mediante D-31.
 
 ## Pendientes prioritarios
 

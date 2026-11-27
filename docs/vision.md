@@ -22,16 +22,16 @@ de una partida multijugador.
 
 ## Dirección visual
 
-Confirmado: 3D caricaturesco, sin gore.
+Confirmado: 3D low-poly caricaturesco, sin gore (D-31).
 
-Propuesta: estilo low-poly, siluetas exageradas y animaciones cómicas.
+Formas claras, colores porteños y detalles estilizados para escenario y unidades.
+Primer bloque con geometría y rótulos propios, sin recursos gráficos de terceros.
 El mapa puede comprimir distancias para mejorar la jugabilidad, sin presentarse
 como una reconstrucción exacta. La esquina, orientación y fachadas se validarán
 con referencias autorizadas antes de producir arte definitivo.
 
-Ortográfica y perspectiva se compararán con el mismo escenario y las mismas
-acciones. Una cámara ortográfica puede tener ángulo isométrico: no son opciones
-mutuamente excluyentes.
+El corte jugable usa cámara ortográfica con ángulo isométrico (D-15).
+El laboratorio conserva ambas proyecciones.
 
 ## Celebraciones y referencias
 
@@ -55,6 +55,8 @@ fotografías o nombres de personas.
 Antes de publicar se revisarán derechos de los recursos, uso de marca y
 presentación de la sátira. No afirmar afiliación o patrocinio. La evaluación
 legal sigue pendiente; un aviso de ficción no reemplaza esa revisión.
+La etapa 5 continúa local: hosting y distribución se decidirán después de
+revisar el arte (D-33). No hay autorización de publicación todavía.
 
 ## Fuera del primer alcance propuesto
 

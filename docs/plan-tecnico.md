@@ -380,3 +380,60 @@ de una búsqueda automatizada de todas las composiciones.
 
 No hubo cambios de código ni nuevas ejecuciones por el cierre documental.
 Se mantienen el último build y los 28 tests correctos.
+
+## Etapa 5 — primer bloque de arte, ayuda y audio
+
+Alcance aprobado por D-31 a D-33, sin cambios en simulación, balance, rutas,
+posiciones de despliegue ni alcance de defensas:
+
+- `Scene.tsx`: Obelisco con cuerpo afilado, fachadas con ventanas/molduras,
+  veredas, detalles del local, carteles propios y modelo de seguridad. Escenario
+  compartido con laboratorio; etiquetas reutilizadas en `GameScene.tsx`.
+- `GameScene.tsx`: cuerpos, extremidades y gorros instanciados; resistentes con
+  mayor volumen y gorro más ancho. Animación cosmética basada en ticks de
+  simulación, no en cantidad de frames. Barras y señales abstractas conservadas.
+- `audio.ts`: un único AudioContext compartido desde `App.tsx`, creado y reanudado
+  tras gesto explícito; osciladores triangulares con envolventes breves. Nodos
+  desconectados al finalizar y contexto cerrado al desmontar. Volumen/silencio
+  comunes, sin persistencia ni música. Las señales observan snapshots, sin
+  dependencias de audio en `game.ts`; se agrupan detenciones/llegadas por snapshot.
+  Pausar, salir de una partida u ocultar la pestaña corta los efectos pendientes.
+- `PlayableGame.tsx`: ayuda en diálogo nativo, cierre mediante botón/Escape,
+  foco contenido y pausa explícita al abrir durante una oleada. Reanudar manualmente.
+
+### Procedencia y publicación
+
+Geometría, materiales, textos y efectos generados dentro del proyecto, sin
+descargar modelos, logos, fotos, texturas ni grabaciones. Uniformes y personajes
+genéricos, sin insignias de terceros. McDonald's continúa como referencia textual:
+esto no acredita permiso de marca; revisión editorial/legal pendiente.
+El mapa continúa esquemático. D-33 mantiene ejecución local, sin hosting aprobado.
+
+### Validación del bloque
+
+- Type-check/build y 31 tests correctos: se conservan las 28 pruebas previas y
+  se añaden tres enfocadas en señales por transición, agrupación de contadores
+  y reinicio/cambio de evento sin reproducir resultados anteriores.
+- El inicio del servidor temporal de validación no fue autorizado. No se probó
+  el flujo visual, diálogo ni reproducción real en navegador y no se reiteró
+  mediante otra vía. Revisión visual/auditiva por el usuario pendiente.
+- No se hicieron pruebas móviles, partidas completas ni benchmarks nuevos.
+  El arte modifica el coste gráfico: las mediciones anteriores permanecen como
+  antecedentes, no certifican esta versión. Medición final en PC identificado,
+  navegadores objetivo y carga con perfil de red siguen pendientes.
+- Continúa el aviso de bundle >500 kB: aproximadamente 1.219 MB JS minificado /
+  332.5 kB gzip en el build del bloque, sin nuevas dependencias.
+
+Este bloque no cierra etapa 5 ni habilita publicación.
+
+### Revisión manual de etapa 5 — 2026-11-27
+
+D-34: el usuario confirmó que la revisión visual y auditiva está bien.
+Arte y sonido aceptados por revisión manual; no se afirma que la automatización
+previamente bloqueada haya pasado ni que se hayan probado individualmente
+ayuda, accesibilidad, todos los navegadores o rendimiento.
+
+Actualización solo documental, sin nuevas ejecuciones. Se mantienen el build
+y las 31 pruebas del bloque, más el type-check final y las tres pruebas de audio
+repetidas tras los últimos ajustes. Etapa 5 sigue abierta: revisión de marcas,
+avisos, hosting y validación final pendientes; móvil continúa diferido.
