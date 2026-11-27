@@ -224,8 +224,17 @@ Rutas, puestos y vallados reflejados juntos: mismas distancias, cobertura,
 costes y simulación. La entrada A cambia su descripción a Corrientes este.
 Laboratorio conserva ambas proyecciones y sus controles.
 
-Build/type-check y 33 pruebas afectadas correctos. Servidor temporal de revisión
-no autorizado: presentación en navegador pendiente, sin reintentos por otra vía.
+Primera maqueta: build/type-check y 33 pruebas afectadas correctos.
+Servidor temporal de revisión no autorizado: presentación en navegador pendiente.
+
+D-47 actualiza la planta con la segunda referencia cenital: plaza con extremos
+en punta, explanadas circulares, canteros y senderos, calzadas curvas, diagonales
+y manzanas irregulares. Terreno más ancho y encuadre adaptado; edificio objetivo
+en planta baja, con fachada ajustada a su nueva huella.
+Las coordenadas jugables y reglas de la primera maqueta se conservan.
+Las pruebas de esta actualización fueron rechazadas y el build no se ejecutó;
+no se considera validada por los resultados de la primera versión.
+Sin reintentos por otra vía.
 La maqueta no se publicó. No se certifica rendimiento con los benchmarks previos.
 
 **Aceptación:** revisar ubicación y proporciones frente a la referencia,

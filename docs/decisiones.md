@@ -56,6 +56,7 @@ Registro inicial: 2026-11-26.
 | D-44 | Revisión manual: Apoyo, Control de grupos y eventos aceptados | Primer bloque del piloto aceptado; no autoriza extenderlo ni publicar automáticamente |
 | D-45 | El usuario informa que publicó el piloto y pide no ejecutar acciones | Registrar su confirmación sin nueva verificación del despliegue |
 | D-46 | Empezar por una maqueta más fiel a la captura de la zona | Trazado, plaza, volúmenes, local en planta baja y cámara antes de fachadas detalladas |
+| D-47 | Usar la vista cenital de Google Maps aportada para armar la escena | Ajustar la planta con geometría propia; no importar imágenes, teselas ni modelos del servicio |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -175,6 +176,16 @@ Implementación: reflejar rutas, puestos y vallados juntos sobre el eje X permit
 llevar el objetivo al otro lado sin modificar distancias, tiempos ni cobertura.
 La entrada A se rotula ahora Corrientes este. No se afirma reconstrucción
 geográfica exacta; ubicación y proporciones requieren revisión del usuario.
+
+D-47 registrada el 2026-11-27: el usuario aportó una segunda captura,
+esta vez cenital, y pidió usarla para armar la escena. Se actualiza la planta
+con plaza de extremos en punta, explanadas circulares, calzadas curvas,
+diagonales y manzanas irregulares. El edificio objetivo conserva McCentro
+en planta baja y su llegada jugable; no se modifican rutas ni reglas en este ajuste.
+La interpretación sigue en escala táctica, sin coordenadas ni medidas verificadas.
+La captura se usa solo como referencia, no se distribuye ni se transforma en textura.
+Las nuevas pruebas fueron rechazadas; el build de esta actualización no se
+ejecutó. No se repiten ni se elude la denegación.
 
 ## Propuestas, no compromisos
 

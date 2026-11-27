@@ -54,11 +54,14 @@ y eventos el 2026-11-27; primer bloque validado por revisión manual.
 El usuario confirmó la publicación del piloto; no se volvió a verificar el
 despliegue por su pedido de no ejecutar acciones.
 
-Segundo bloque de etapa 6: maqueta del entorno basada en la captura aportada.
-Plaza alargada, calzadas separadas, edificios altos de esquina y McCentro en
-planta baja. Rutas y puestos reflejados hacia el lado del local, conservando
-distancias y cobertura; A ahora entra por Corrientes este.
-Build/type-check y 33 pruebas afectadas correctos; revisión visual pendiente.
+Segundo bloque de etapa 6: maqueta del entorno actualizada con la vista cenital
+de Google Maps aportada como referencia. Plaza con extremos en punta,
+explanadas circulares, calzadas curvas, diagonales y manzanas irregulares.
+McCentro permanece en planta baja; rutas y puestos conservan sus coordenadas
+de la primera maqueta y A entra por Corrientes este.
+La primera maqueta tenía build/type-check y 33 pruebas afectadas correctos.
+Las pruebas de la actualización cenital no fueron autorizadas y el build no
+se ejecutó; revisión visual y validación técnica de esta versión pendientes.
 Esta maqueta es local, no se publicó.
 
 Está confirmado:
@@ -125,13 +128,15 @@ No hay backend, cuentas ni telemetría.
 
 - En ataque y defensa, comprobar el local en la planta baja del edificio oscuro
   de esquina, la plaza alargada y los volúmenes vecinos frente a la referencia.
+- Comparar con la vista cenital: extremos en punta de la plaza, explanadas
+  circulares, canteros con senderos, diagonales y calzadas alrededor del conjunto.
 - A entra desde Corrientes este; B y C usan el lado del local. Los recorridos,
   puestos y vallados cambiaron de lado juntos, sin cambiar distancias ni reglas.
 - Girar y recentrar: los pisos superiores del primer plano se vuelven
   transparentes; revisar que rutas, selección y fachada objetivo sean legibles.
 - Laboratorio: comprobar ambas cámaras y las zonas de colocación.
 - Las alturas y anchos son aproximaciones para esta maqueta, no medidas reales.
-  No se importó la captura como textura ni ningún recurso externo.
+  No se importó la captura de Google Maps como textura ni ningún recurso externo.
 
 ### Piloto de Fútbol — etapa 6
 

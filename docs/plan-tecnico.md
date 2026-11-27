@@ -710,3 +710,28 @@ Validación del bloque:
 
 La maqueta queda local, sin despliegue. Aprobar primero ubicación, proporciones,
 encuadre y visibilidad al girar antes de incorporar fachadas y materiales.
+
+### Actualización con referencia cenital — 2026-11-27
+
+D-47: el usuario solicita armar la escena con su nueva captura de Google Maps.
+
+- `prototype.ts`: superficies poligonales de calzadas, veredas y jardines,
+  plaza de extremos en punta y huellas irregulares a ambos lados de las diagonales.
+  Terreno de 62 × 42 unidades tácticas; no representa dimensiones verificadas.
+- `Scene.tsx`: superficies propias por tipo, senderos y marcas viales por
+  segmentos, explanadas circulares y canteros. Reutiliza la construcción de
+  contornos para suelo y edificios. Fachada del local ajustada a la nueva huella
+  y encuadre horizontal ampliado en ambas cámaras.
+- Rutas, puestos, vallados y reglas de simulación sin cambios respecto de la
+  primera maqueta. Vallados cosméticos del laboratorio fuera de los edificios.
+- Prueba espacial existente ampliada para verificar que las muestras de las
+  rutas pisan calzadas/veredas y no jardines, además de evitar edificios y
+  terminar frente al local.
+- Captura solo como referencia: no se importan imágenes, teselas, texturas
+  ni modelos de Google Maps; sin nuevas dependencias ni servicios.
+
+Validación pendiente: el usuario rechazó la ejecución de pruebas; el build
+del mismo lote no se ejecutó. No se reintentó por otra herramienta.
+Los 33 tests y el build anteriores corresponden a la primera maqueta, no
+certifican esta actualización. Revisión visual en navegador también pendiente;
+se conserva la denegación del servidor temporal. No se publicó esta versión.

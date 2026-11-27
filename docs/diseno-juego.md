@@ -102,6 +102,15 @@ Escala compacta y geometría aproximada, sin acreditar coordenadas ni alturas
 reales. La referencia no se integra como textura ni modelo. Revisión visual
 de ubicación, proporciones y oclusión pendiente antes de detallar arquitectura.
 
+D-47 incorpora la vista cenital aportada: la plaza ya no es una franja
+rectangular simétrica. Se representan extremos en punta, explanadas circulares,
+canteros triangulares y senderos; las calzadas rodean el conjunto con curvas.
+Las diagonales delimitan manzanas irregulares, incluida la del edificio objetivo.
+Corrientes cruza al norte del Obelisco; se elimina el segundo cruce transversal
+simétrico de la maqueta inicial. Las rutas, puestos y reglas actuales se conservan.
+La planta es una interpretación compacta, no un relevamiento georreferenciado.
+La imagen de Google Maps no se integra al juego como textura ni recurso externo.
+
 ## Eventos y progresión
 
 | Tema candidato | Variación ambiental | Variación mecánica posible |
