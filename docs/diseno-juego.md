@@ -1,0 +1,109 @@
+# Diseño del juego
+
+Salvo las decisiones identificadas en el [registro](decisiones.md), las reglas
+de este documento son propuestas para discutir y probar.
+
+## Bandos
+
+### Ataque: tower offense
+
+- Preparar una oleada con presupuesto limitado.
+- Elegir composición y entradas habilitadas.
+- Enviar unidades; estas avanzan y actúan automáticamente.
+- Usar habilidades abstractas y observar cómo responde la defensa.
+
+### Defensa: tower defense
+
+- Colocar seguridad, vallados y dispositivos en ubicaciones válidas.
+- Administrar presupuesto, cobertura y mejoras.
+- Resistir oleadas y proteger la integridad del local.
+
+No se presupone control individual de personajes. Control directo, pausa táctica
+y habilidades activas quedan pendientes.
+
+## Bucle de partida propuesto
+
+1. Presentar evento, mapa, objetivo y dificultad.
+2. Preparación: distribuir recursos y ver entradas conocidas.
+3. Ejecución: avanzar la simulación y resolver interacciones.
+4. Balance de oleada: mostrar pérdidas abstractas, recursos y estado del local.
+5. Nueva preparación o resultado final.
+
+Para un prototipo de ataque, la defensa puede usar una disposición prefijada.
+Para uno de defensa, las oleadas pueden estar guionadas. Esto permite probar
+el bucle sin construir primero una IA estratégica completa.
+
+## Victoria, derrota y economía
+
+Propuesta inicial:
+
+- El local tiene una barra de integridad; llegar a cero representa una derrota
+  caricaturesca de la defensa, sin afectar personas dentro del edificio.
+- Ataque gana al agotar la integridad dentro de un número limitado de oleadas.
+- Defensa gana al sobrevivir esas oleadas.
+- Cada bando tiene presupuesto acotado por preparación.
+- No hay recursos infinitos ni reposición ilimitada durante una oleada.
+
+Faltan aprobar: cantidad de oleadas, duración, recursos por fase, devolución
+por retirar defensas, reparación, dificultad y condiciones de empate.
+No asignar valores definitivos antes de probar el bucle.
+
+## Unidades y dispositivos candidatos
+
+| Elemento | Función jugable propuesta | Contrajuego |
+| --- | --- | --- |
+| Atacante básico | Avance cercano, barato | Cobertura sostenida |
+| Atacante resistente | Lento, aguanta más | Concentrar cobertura |
+| Lanzador de proyectiles | Presión a distancia con piedras caricaturescas | Alcance o intercepción |
+| Unidad de efecto de área | Molotov estilizada como efecto temporal abstracto | Separación y mitigación |
+| Seguridad privada | Defensa básica de alcance corto | Presión desde otra ruta |
+| Policía | Control temporal del avance | Composición y tiempos |
+| Vallado | Canalizar o ralentizar | Ruta alternativa |
+| Dispositivo de control | Zona de ralentización con enfriamiento | Evitar o saturar su ventana |
+
+Palos, caras cubiertas, piedras y molotov forman parte de las ideas del usuario;
+su inclusión exacta, presentación y balance siguen pendientes.
+Las "trampas" se proponen como dispositivos no gráficos de control de zona.
+No se simula elaboración de armas ni tácticas reales.
+
+Para el primer corte jugable: una unidad por función indispensable, sin mejoras
+complejas. El listado completo no es un compromiso de alcance del prototipo.
+
+## Mapa y rutas
+
+- Un solo mapa compacto: Obelisco, avenidas, veredas y local objetivo.
+- Entradas y rutas legibles, con zonas de colocación claramente marcadas.
+- Propuesta inicial: rutas predeterminadas y lugares de defensa acotados.
+- Los vallados no pueden dejar todas las rutas sin salida.
+- Si luego se permite colocación libre, validar conectividad antes de aceptar
+  cada obstáculo y explicar visualmente los rechazos.
+
+Elegir entre obstáculos que ralentizan y obstáculos que redirigen es una
+decisión pendiente. No introducir búsqueda de caminos dinámica por anticipado.
+
+## Eventos y progresión
+
+| Tema candidato | Variación ambiental | Variación mecánica posible |
+| --- | --- | --- |
+| Campeonato de fútbol | Banderas, cánticos autorizados, confeti | Oleadas agrupadas |
+| Manifestación política | Carteles, bombos, colores | Presión sostenida |
+| Evento musical | Iluminación y música propia o licenciada | Pulsos de aparición |
+
+Las mecánicas no deben quedar ligadas obligatoriamente a un colectivo real.
+Propuesta: desbloquear variantes, no aumentos permanentes necesarios para ganar.
+Campaña, selección libre de niveles y progreso guardado quedan pendientes.
+
+## Controles y legibilidad
+
+- PC: selección y colocación con mouse; atajos opcionales.
+- Celular: tocar para seleccionar, vista previa y confirmar/cancelar colocación.
+- Desplazamiento y zoom no deben disparar colocaciones accidentales.
+- No depender de hover ni distinguir unidades solamente por color.
+- Mostrar alcance, coste, estado del local, oleada y motivo de acción inválida.
+- Definir orientación móvil, pausa y velocidad tras probar en dispositivos.
+
+## Sonido
+
+Propuesta: ambiente porteño, efectos cómicos y señales claras de oleada y peligro.
+Controles de volumen y silencio. No usar canciones, transmisiones deportivas
+o cánticos grabados de terceros sin revisar derechos.
