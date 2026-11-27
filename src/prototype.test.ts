@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { pointOnRoute, summarizeFrames } from './prototype';
+import { cityBuildings, citySurfaces, pointOnRoute, routes, summarizeFrames } from './prototype';
+import type { Point } from './prototype';
 
 describe('movimiento visual por rutas', () => {
   it('recorre por distancia, no por cantidad de segmentos', () => {
@@ -16,6 +17,34 @@ describe('movimiento visual por rutas', () => {
   it('rechaza rutas incompletas y progreso inválido', () => {
     expect(() => pointOnRoute([[0, 0]], 0)).toThrow();
     expect(() => pointOnRoute([[0, 0], [1, 1]], NaN)).toThrow();
+  });
+
+  it('lleva las tres entradas a la vereda del local por superficies transitables, sin atravesar edificios ni jardines', () => {
+    const inside = ([x, z]: Point, polygon: readonly Point[]) => {
+      let contained = false;
+      for (let index = 0, previous = polygon.length - 1; index < polygon.length; previous = index++) {
+        const [ax, az] = polygon[index]!;
+        const [bx, bz] = polygon[previous]!;
+        if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) contained = !contained;
+      }
+      return contained;
+    };
+    const shop = cityBuildings.find((building) => building.shop)!;
+    const front = Math.max(...shop.footprint.map(([, z]) => z));
+    const xs = shop.footprint.map(([x]) => x);
+    for (const route of routes) {
+      for (let sample = 0; sample <= 200; sample++) {
+        const point = pointOnRoute(route, sample / 200);
+        expect(cityBuildings.some((building) => inside(point, building.footprint))).toBe(false);
+        expect(citySurfaces.some((surface) => surface.kind !== 'garden' && inside(point, surface.footprint))).toBe(true);
+        expect(citySurfaces.some((surface) => surface.kind === 'garden' && inside(point, surface.footprint))).toBe(false);
+      }
+      const [x, z] = pointOnRoute(route, 1);
+      expect(x).toBeGreaterThan(Math.min(...xs));
+      expect(x).toBeLessThan(Math.max(...xs));
+      expect(z - front).toBeGreaterThan(0);
+      expect(z - front).toBeLessThan(1);
+    }
   });
 });
 

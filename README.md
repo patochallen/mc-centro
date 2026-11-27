@@ -51,7 +51,15 @@ a básicos/resistentes cercanos, sin acumulación) y Control de grupos (hasta
 tres objetivos). IA ajustada mediante sustituciones, sin cambiar cantidad/rutas.
 Build/type-check y 41 tests correctos. El usuario aceptó Apoyo, Control de grupos
 y eventos el 2026-11-27; primer bloque validado por revisión manual.
-Implementación local: la web publicada sigue en etapa 5 hasta un nuevo despliegue.
+El usuario confirmó la publicación del piloto; no se volvió a verificar el
+despliegue por su pedido de no ejecutar acciones.
+
+Segundo bloque de etapa 6: maqueta del entorno basada en la captura aportada.
+Plaza alargada, calzadas separadas, edificios altos de esquina y McCentro en
+planta baja. Rutas y puestos reflejados hacia el lado del local, conservando
+distancias y cobertura; A ahora entra por Corrientes este.
+Build/type-check y 33 pruebas afectadas correctos; revisión visual pendiente.
+Esta maqueta es local, no se publicó.
 
 Está confirmado:
 
@@ -85,7 +93,8 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Elegir el siguiente bloque o publicar el piloto de Fútbol ya aceptado.
+Revisar la maqueta: ubicación del local, proporciones y cámara, antes de detallar
+fachadas y materiales. El servidor temporal de revisión no fue autorizado.
 Clásico, Manifestación y Recital conservan el corte anterior.
 No ampliar a otros eventos, campaña o progresión sin nueva aprobación.
 Carga utilizable, rendimiento de defensa, estrés 80/12 y móvil quedan diferidos,
@@ -111,6 +120,18 @@ npm test
 No hay backend, cuentas ni telemetría.
 
 ## Qué probar
+
+### Maqueta de la zona — etapa 6
+
+- En ataque y defensa, comprobar el local en la planta baja del edificio oscuro
+  de esquina, la plaza alargada y los volúmenes vecinos frente a la referencia.
+- A entra desde Corrientes este; B y C usan el lado del local. Los recorridos,
+  puestos y vallados cambiaron de lado juntos, sin cambiar distancias ni reglas.
+- Girar y recentrar: los pisos superiores del primer plano se vuelven
+  transparentes; revisar que rutas, selección y fachada objetivo sean legibles.
+- Laboratorio: comprobar ambas cámaras y las zonas de colocación.
+- Las alturas y anchos son aproximaciones para esta maqueta, no medidas reales.
+  No se importó la captura como textura ni ningún recurso externo.
 
 ### Piloto de Fútbol — etapa 6
 
@@ -200,7 +221,8 @@ Las estadísticas y cantidades son parámetros provisionales de balance.
 Ataque y defensa tienen estados independientes y se suspenden al cambiar de modo.
 Parámetros de defensa provisionales, sujetos a revisión.
 
-El mapa es esquemático; la esquina exacta todavía debe validarse. Los vallados
+El mapa es una maqueta aproximada basada en una referencia visual; ubicación,
+escala y fachada exactas todavía deben validarse. Los vallados
 del laboratorio siguen siendo cosméticos; los de la partida sí ralentizan.
 Todos los recursos visuales
 son geometría, materiales y rótulos generados en el proyecto, sin logos ni recursos

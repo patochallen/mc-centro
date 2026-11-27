@@ -16,7 +16,7 @@ export type Guard = {
 export type DeployedDefense = { id: string; kind: DefenseKind };
 
 export const routeOptions: readonly { id: RouteId; name: string; description: string }[] = [
-  { id: 0, name: 'A', description: 'Corrientes oeste · recorrido largo' },
+  { id: 0, name: 'A', description: 'Corrientes este · recorrido largo' },
   { id: 1, name: 'B', description: '9 de Julio sur · recorrido medio' },
   { id: 2, name: 'C', description: '9 de Julio norte · recorrido corto' },
 ];
@@ -43,15 +43,15 @@ export const gameRules = {
 export const FIXED_STEP = 1 / 30;
 
 export const guards: readonly Guard[] = [
-  { id: 'S1', position: [-6, -5.2], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
-  { id: 'S2', position: [6.3, 6], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
-  { id: 'S3', position: [6.3, -10], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
-  { id: 'S4', position: [8, -3.5], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S1', position: [6, -5.2], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S2', position: [-6.3, 6], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S3', position: [-6.3, -10], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
+  { id: 'S4', position: [-8, -3.5], kind: 'guard', range: 3, damage: 8, interval: 0.8, maxTargets: 1 },
 ];
 export const slowingBarriers: readonly { route: RouteId; position: Point }[] = [
-  { route: 0, position: [-6, -3.7] },
-  { route: 1, position: [4.8, 6] },
-  { route: 2, position: [4.8, -10] },
+  { route: 0, position: [6, -3.7] },
+  { route: 1, position: [-4.8, 6] },
+  { route: 2, position: [-4.8, -10] },
 ];
 
 export const defenseRules = { initialBudget: 90, reinforcements: [0, 30, 30] as const };

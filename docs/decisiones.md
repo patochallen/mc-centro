@@ -54,6 +54,8 @@ Registro inicial: 2026-11-26.
 | D-42 | Aprobar Apoyo y Control de grupos con los valores propuestos para probar | Bonificación radial no acumulable y control de hasta tres objetivos; balance provisional |
 | D-43 | Piloto solo en Fútbol, con sustituciones contra IA | Clásico, Manifestación y Recital conservan el corte anterior |
 | D-44 | Revisión manual: Apoyo, Control de grupos y eventos aceptados | Primer bloque del piloto aceptado; no autoriza extenderlo ni publicar automáticamente |
+| D-45 | El usuario informa que publicó el piloto y pide no ejecutar acciones | Registrar su confirmación sin nueva verificación del despliegue |
+| D-46 | Empezar por una maqueta más fiel a la captura de la zona | Trazado, plaza, volúmenes, local en planta baja y cámara antes de fachadas detalladas |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -162,6 +164,18 @@ una matriz exhaustiva de casos, nuevos benchmarks, balance definitivo ni cierre
 de toda la etapa. No se repiten tests, build ni Playwright por este registro.
 Ampliación de eventos, campaña y actualización publicada requieren decisión posterior.
 
+D-45/D-46 registradas el 2026-11-27. Tras informar la publicación, el usuario
+aportó una vista oblicua con el edificio objetivo señalado y aprobó empezar
+el bloque de escenario. No aprobó ampliar eventos ni introducir campaña.
+La captura sirve como referencia, no como recurso distribuido ni fuente de
+medidas o permisos sobre modelos de terceros.
+
+La primera maqueta mantiene escala táctica aproximada y la identidad McCentro.
+Implementación: reflejar rutas, puestos y vallados juntos sobre el eje X permite
+llevar el objetivo al otro lado sin modificar distancias, tiempos ni cobertura.
+La entrada A se rotula ahora Corrientes este. No se afirma reconstrucción
+geográfica exacta; ubicación y proporciones requieren revisión del usuario.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -180,7 +194,7 @@ P-01 aprobada mediante D-31.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-16 | Publicar el piloto aceptado o definir el siguiente bloque | Continuar etapa 6 |
+| A-17 | Aprobar ubicación, proporciones y cámara de la maqueta | Detallar fachadas y materiales |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
 A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
@@ -191,6 +205,7 @@ publicación de A-13 resuelta por D-40; despliegue correcto y escena comprobada.
 Falta acreditar la meta de carga utilizable.
 A-14 resuelta por D-42/D-43. A-13 diferida por D-41, no aprobada como medición.
 A-15 resuelta por aceptación manual D-44.
+A-16 resuelta por D-45/D-46.
 
 ## Pendientes posteriores
 

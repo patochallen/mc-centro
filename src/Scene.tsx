@@ -3,11 +3,11 @@ import { useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import {
   CanvasTexture, Color, InstancedMesh, MOUSE, Object3D, OrthographicCamera,
-  PerspectiveCamera, TOUCH, Vector3,
+  MeshStandardMaterial, PerspectiveCamera, Shape, TOUCH, Vector2, Vector3,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { pads, pointOnRoute, routes, summarizeFrames } from './prototype';
-import type { BenchmarkResult, CameraAction, CameraMode, Tool } from './prototype';
+import { cityBuildings, citySize, citySurfaces, pads, pointOnRoute, routes, summarizeFrames } from './prototype';
+import type { BenchmarkResult, CameraAction, CameraMode, Point, Tool } from './prototype';
 
 type SceneProps = {
   mode: CameraMode;
@@ -37,10 +37,12 @@ export function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool
   const camera = cameras[mode];
 
   useLayoutEffect(() => {
-    camera.position.set(32, 38, 32);
-    camera.lookAt(0, 0, 0);
+    camera.position.set(32, 42, 32);
+    camera.lookAt(0, 3, 0);
     set({ camera });
     const orbit = new OrbitControls(camera, gl.domElement);
+    orbit.target.set(0, 3, 0);
+    orbit.update();
     orbit.enableDamping = true;
     orbit.minDistance = 20;
     orbit.maxDistance = 100;
@@ -65,7 +67,7 @@ export function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool
       camera.bottom = -size.height / 2;
       camera.near = 0.1;
       camera.far = 160;
-      camera.zoom = Math.min(size.width, size.height) / 44;
+      camera.zoom = Math.min(size.width / 84, size.height / 64);
     } else {
       camera.aspect = size.width / size.height;
     }
@@ -83,9 +85,9 @@ export function Cameras({ mode, tool, command }: Pick<SceneProps, 'mode' | 'tool
     if (!orbit) return;
     const { action } = command;
     if (action === 'home') {
-      orbit.target.set(0, 0, 0);
-      camera.position.set(32, 38, 32);
-      if (camera instanceof OrthographicCamera) camera.zoom = Math.min(size.width, size.height) / 44;
+      orbit.target.set(0, 3, 0);
+      camera.position.set(32, 42, 32);
+      if (camera instanceof OrthographicCamera) camera.zoom = Math.min(size.width / 84, size.height / 64);
     } else if (action === 'left' || action === 'right') {
       camera.position.sub(orbit.target)
         .applyAxisAngle(new Vector3(0, 1, 0), action === 'left' ? Math.PI / 8 : -Math.PI / 8)
@@ -145,97 +147,131 @@ export function MapLabel({ text, position, width = 6 }: {
   </sprite>;
 }
 
+function footprintShape(footprint: readonly Point[]) {
+  return new Shape(footprint.map(([x, z]) => new Vector2(x, -z)));
+}
+
+function GroundSurface({ surface }: { surface: typeof citySurfaces[number] }) {
+  const shape = useMemo(() => footprintShape(surface.footprint), [surface]);
+  const elevation = surface.kind === 'road' ? 0.025 : surface.kind === 'pavement' ? 0.05 : 0.075;
+  return <mesh position={[0, elevation, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+    <shapeGeometry args={[shape]} />
+    <meshStandardMaterial color={surface.color} roughness={0.95} />
+  </mesh>;
+}
+
+function GroundLine({ points, width, color, elevation = 0.085 }: {
+  points: readonly Point[]; width: number; color: string; elevation?: number;
+}) {
+  return <group>
+    {points.slice(1).map(([x, z], index) => {
+      const [fromX, fromZ] = points[index]!;
+      return <mesh key={index} position={[(x + fromX) / 2, elevation, (z + fromZ) / 2]}
+        rotation={[0, -Math.atan2(z - fromZ, x - fromX), 0]} receiveShadow>
+        <boxGeometry args={[Math.hypot(x - fromX, z - fromZ), 0.015, width]} />
+        <meshStandardMaterial color={color} roughness={0.95} />
+      </mesh>;
+    })}
+  </group>;
+}
+
+function CityBuilding({ building }: { building: typeof cityBuildings[number] }) {
+  const shape = useMemo(() => footprintShape(building.footprint), [building]);
+  const upperMaterial = useMemo(() => new MeshStandardMaterial({
+    color: building.color, roughness: 0.95, transparent: true,
+  }), [building.color]);
+  const direction = useMemo(() => new Vector3(), []);
+  const center = useMemo(() => {
+    const xs = building.footprint.map(([x]) => x);
+    const zs = building.footprint.map(([, z]) => z);
+    return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2] as const;
+  }, [building]);
+  useEffect(() => () => upperMaterial.dispose(), [upperMaterial]);
+  useFrame(({ camera }) => {
+    camera.getWorldDirection(direction);
+    // Only upper floors fade; the street-level objective remains identifiable.
+    const foreground = direction.x * center[0] + direction.z * center[1] < 0;
+    upperMaterial.opacity = foreground ? 0.18 : 1;
+    upperMaterial.depthWrite = !foreground;
+  });
+  return <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <extrudeGeometry args={[shape, { depth: 2.8, bevelEnabled: false }]} />
+      <meshStandardMaterial color={building.shop ? '#656b70' : building.color} roughness={0.95} />
+    </mesh>
+    <mesh position={[0, 2.8, 0]} rotation={[-Math.PI / 2, 0, 0]} material={upperMaterial}>
+      <extrudeGeometry args={[shape, { depth: building.height - 2.8, bevelEnabled: false }]} />
+    </mesh>
+    {building.shop && <group>
+      <Box position={[-9.5, 2.4, -5.42]} size={[2.9, 0.65, 0.12]} color="#bd443e" />
+      <Box position={[-7.92, 2.4, -7.2]} size={[0.12, 0.65, 3.3]} color="#bd443e" />
+      {[-10.3, -8.8].map((x) => (
+        <Box key={x} position={[x, 1.05, -5.42]} size={[1.2, 1.9, 0.1]} color="#6b929b" />
+      ))}
+      <MapLabel text="McCentro · planta baja" position={[-9.5, 3.4, -5.3]} width={6} />
+    </group>}
+  </group>;
+}
+
 export function City() {
-  return (
-    <group>
-      <Box position={[0, -0.25, 0]} size={[38, 0.5, 38]} color="#bdc7ba" />
-      <Box position={[0, 0.015, 0]} size={[10, 0.05, 38]} color="#394850" />
-      <Box position={[0, 0.025, 0]} size={[38, 0.05, 7]} color="#394850" />
-      {[-1, 1].map((side) => (
-        <group key={`curb-${side}`}>
-          <Box position={[side * 5.2, 0.065, 12]} size={[0.3, 0.12, 14]} color="#e0d6ba" />
-          <Box position={[side * 5.2, 0.065, -12]} size={[0.3, 0.12, 14]} color="#e0d6ba" />
-          <Box position={[side * 12.5, 0.065, 3.45]} size={[13, 0.12, 0.25]} color="#e0d6ba" />
-          <Box position={[side * 12.5, 0.065, -3.45]} size={[13, 0.12, 0.25]} color="#e0d6ba" />
-        </group>
+  return <group>
+    <Box position={[0, -0.25, 0]} size={[citySize.width, 0.5, citySize.depth]} color="#d2c9b8" />
+    {citySurfaces.map((surface) => <GroundSurface key={surface.id} surface={surface} />)}
+    {[-1, 1].map((side) => <group key={side}>
+      <GroundLine points={side === -1
+        ? [[-3.8, -21], [-4.2, -15], [-4.2, -6]]
+        : [[4.5, 3], [5.1, 9], [3.2, 15], [1.5, 21]]}
+        width={0.8} color="#b5b6a0" elevation={0.04} />
+      {[-18, -14, -10, 10, 14, 18].map((z) => (
+        <GroundLine key={z} points={[[side * 5.7, z], [side * 5.7, z + 1.4]]}
+          width={0.07} color="#eee6cf" elevation={0.04} />
       ))}
-      {[-13, -9, 9, 13].map((z) => (
-        <group key={z}>
-          <Box position={[-2.6, 0.06, z]} size={[0.12, 0.03, 2]} color="#eef2d7" />
-          <Box position={[2.6, 0.06, z]} size={[0.12, 0.03, 2]} color="#eef2d7" />
-        </group>
-      ))}
-      {[-1, 1].map((side) => (
-        <group key={side}>
-          {Array.from({ length: 7 }, (_, index) => (
-            <Box key={index} position={[(index - 3) * 0.6, 0.065, side * 6]}
-              size={[0.3, 0.03, 1.6]} color="#f0eed9" />
-          ))}
-        </group>
-      ))}
-      <Box position={[0, 0.15, 0]} size={[3.6, 0.3, 6.5]} color="#83a87a" />
-      <Box position={[0, 0.45, 0]} size={[2.2, 0.6, 2.2]} color="#e4dcc8" />
-      <Box position={[0, 0.85, 0]} size={[1.7, 0.2, 1.7]} color="#f4ead4" />
-      <mesh position={[0, 5, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-        <cylinderGeometry args={[0.63, 0.88, 8.5, 4]} />
-        <meshStandardMaterial color="#eee5d2" roughness={0.95} />
+      {[-5.8, 1.5].map((z) => <group key={z}>
+        {Array.from({ length: 9 }, (_, index) => (
+          <GroundLine key={index} points={[[side * (3.6 + index * 0.55), z],
+            [side * (3.6 + index * 0.55), z + 1.05]]}
+            width={0.24} color="#f2eddd" />
+        ))}
+      </group>)}
+      {[-15, -12, 12, 15].map((z) => <group key={`tree-${z}`} position={[side * 1.3, 0, z]}>
+        <Box position={[0, 1, 0]} size={[0.22, 2, 0.22]} color="#77614e" />
+        <mesh position={[0, 2.2, 0]}>
+          <icosahedronGeometry args={[0.85, 1]} />
+          <meshStandardMaterial color="#708769" />
+        </mesh>
+      </group>)}
+    </group>)}
+    <GroundLine points={[[-31, -0.7], [-10, -1.5], [10, -0.9], [31, -2.2]]}
+      width={0.38} color="#79a78f" elevation={0.04} />
+    <GroundLine points={[[0, -19.5], [-0.6, -15], [0.8, -12], [-2.3, -11]]}
+      width={0.22} color="#d7cdb8" />
+    <GroundLine points={[[1.3, -15.7], [-1.3, -15.7], [3, -11]]}
+      width={0.22} color="#d7cdb8" />
+    <GroundLine points={[[0.5, 19], [-0.5, 13], [2.6, 11], [-2.5, 9.5]]}
+      width={0.22} color="#d7cdb8" />
+    {[[-0.1, -8, 2.5], [0.3, 5.2, 2.6]].map(([x, z, radius], index) => (
+      <mesh key={index} position={[x!, 0.06, z!]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[radius!, 40]} />
+        <meshStandardMaterial color="#c6bda9" roughness={0.95} />
       </mesh>
-      <Box position={[0, 1.3, 0.62]} size={[0.3, 0.6, 0.04]} color="#657477" />
-      <Box position={[0, 2.1, 0.61]} size={[0.48, 0.12, 0.04]} color="#b3a58d" />
-      <mesh position={[0, 9.75, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-        <coneGeometry args={[0.63, 1, 4]} />
-        <meshStandardMaterial color="#eee5d2" />
-      </mesh>
-      <Box position={[11, 1.75, -8]} size={[8, 3.5, 5]} color="#c7b7a1" />
-      <Box position={[11, 3.6, -8]} size={[8.4, 0.35, 5.4]} color="#30464c" />
-      <Box position={[11, 3.85, -8]} size={[7.5, 0.18, 4.5]} color="#647679" />
-      <Box position={[11, 2.2, -5.05]} size={[8.15, 0.18, 0.9]} color="#e6c89c" />
-      <Box position={[11, 2.7, -5.45]} size={[8, 0.7, 0.16]} color="#bd443e" />
-      {[8.5, 11, 13.5].map((x) => (
-        <Box key={x} position={[x, 1.25, -5.45]} size={[1.7, 1.8, 0.12]} color="#6b929b" />
-      ))}
-      <Box position={[11, 2.72, -5.32]} size={[2.3, 0.13, 0.05]} color="#f5cd69" />
-      {[7.4, 9.8, 12.2, 14.6].map((x) => (
-        <Box key={`shop-post-${x}`} position={[x, 1.2, -5.35]} size={[0.12, 2.1, 0.12]} color="#f2dfb9" />
-      ))}
-      <Box position={[11, 0.25, -5.1]} size={[1.2, 0.5, 0.8]} color="#f0d7ae" />
-      <MapLabel text="McCentro · local ficticio" position={[11, 4.8, -8]} width={7} />
-      {[[-12, -11], [-12, 11], [12, 13]].map(([x, z], index) => (
-        <group key={index}>
-          <Box position={[x!, 2.5 + index, z!]} size={[7, 5 + index * 2, 7]} color={['#879f9e', '#a5a2ac', '#a9927e'][index]!} />
-          <Box position={[x!, 5.15 + index * 2, z!]} size={[7.4, 0.3, 7.4]} color="#52636a" />
-          {[0, 1, 2].map((window) => (
-            <group key={window}>
-              {[1.7, 3.8].map((y) => (
-                <group key={y}>
-                  <Box position={[x! - 2 + window * 2, y, z! + 3.55]} size={[1.25, 1.45, 0.08]} color="#eadfc9" />
-                  <Box position={[x! - 2 + window * 2, y, z! + 3.61]} size={[1, 1.2, 0.08]} color="#7b9ca4" />
-                </group>
-              ))}
-            </group>
-          ))}
-          <Box position={[x!, 0.35, z! + 3.55]} size={[7.2, 0.45, 0.3]} color="#dacdb6" />
-          <Box position={[x!, 4.95, z! + 3.55]} size={[7.2, 0.2, 0.25]} color="#eadfc9" />
-        </group>
-      ))}
-      {[[-6.3, 5.1], [5.9, -6.1]].map(([x, z], index) => (
-        <group key={`street-${index}`} position={[x!, 0, z!]}>
-          <Box position={[0, 1.5, 0]} size={[0.13, 3, 0.13]} color="#40575c" />
-          <Box position={[0.4, 3, 0]} size={[0.9, 0.15, 0.25]} color="#eddfb0" />
-          <MapLabel text={index === 0 ? 'AV. CORRIENTES' : 'AV. 9 DE JULIO'} position={[0, 2.4, 0]} width={3.5} />
-        </group>
-      ))}
-      {[[-7, 7], [-7, -8], [16, 4], [-16, 4]].map(([x, z], index) => (
-        <group key={index} position={[x!, 0, z!]}>
-          <Box position={[0, 0.9, 0]} size={[0.3, 1.8, 0.3]} color="#77614e" />
-          <mesh position={[0, 2.2, 0]} castShadow>
-            <icosahedronGeometry args={[1.4, 0]} />
-            <meshStandardMaterial color="#608d69" />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
+    ))}
+    <mesh position={[0.3, 0.08, 5.2]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[2.7, 2.95, 40]} />
+      <meshStandardMaterial color="#819567" roughness={0.95} />
+    </mesh>
+    <Box position={[0, 0.42, 0]} size={[1.8, 0.32, 1.8]} color="#c9c4b7" />
+    <mesh position={[0, 9.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+      <cylinderGeometry args={[0.5, 0.78, 17, 4]} />
+      <meshStandardMaterial color="#e8e3d6" roughness={0.95} />
+    </mesh>
+    <mesh position={[0, 18.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+      <coneGeometry args={[0.5, 1, 4]} />
+      <meshStandardMaterial color="#e8e3d6" />
+    </mesh>
+    {cityBuildings.map((building) => <CityBuilding key={building.id} building={building} />)}
+    <MapLabel text="AV. CORRIENTES" position={[20, 0.8, -4]} width={6} />
+    <MapLabel text="AV. 9 DE JULIO" position={[7, 0.8, 18]} width={6} />
+  </group>;
 }
 
 export function Routes() {
@@ -444,7 +480,7 @@ export default function Scene(props: SceneProps) {
       <Routes />
       <People moving={props.moving} />
       {Array.from({ length: 12 }, (_, index) => (
-        <Barrier key={index} x={8 + (index % 6) * 1.25} z={index < 6 ? -4.4 : -11.5} />
+        <Barrier key={index} x={8 + (index % 6) * 1.25} z={index < 6 ? -3.7 : 0.4} />
       ))}
       <Placement {...props} />
       <Benchmark {...props} />

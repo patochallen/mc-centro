@@ -84,6 +84,24 @@ Confirmado para el primer corte: los vallados ralentizan, sin cambiar rutas.
 No introducir búsqueda de caminos dinámica. En el laboratorio son solo
 objetos visuales; en la partida implementada sí ralentizan.
 
+### Maqueta basada en referencia — etapa 6
+
+D-46: antes de ampliar los eventos, aproximar trazado, plaza, volúmenes y cámara
+a la captura oblicua aportada por el usuario. El objetivo sigue siendo McCentro,
+ahora en la planta baja de un edificio alto de esquina, no un local aislado.
+Plaza longitudinal con isletas, cruces y calzadas diferenciadas; edificios
+vecinos representados por siluetas sin detalle de fachadas todavía.
+
+Rutas y defensas se reflejan juntas para conservar longitudes, encuentros,
+ralentización y tiempos. A pasa a Corrientes este; B/C mantienen sur/norte.
+No cambian estadísticas, ritmos, presupuestos ni guardado.
+La cámara encuadra las nuevas alturas; los pisos superiores del primer plano
+se transparentan según orientación y la planta baja objetivo permanece opaca.
+
+Escala compacta y geometría aproximada, sin acreditar coordenadas ni alturas
+reales. La referencia no se integra como textura ni modelo. Revisión visual
+de ubicación, proporciones y oclusión pendiente antes de detallar arquitectura.
+
 ## Eventos y progresión
 
 | Tema candidato | Variación ambiental | Variación mecánica posible |

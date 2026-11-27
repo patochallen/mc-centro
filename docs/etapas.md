@@ -190,7 +190,8 @@ Type-check/build y 41 tests correctos. Primer bloque aceptado por revisión manu
 del usuario: Apoyo, Control de grupos y eventos correctos (D-44).
 La prueba automatizada del selector agotó el tiempo; no se afirma que pasó
 ni se repite por la aceptación manual.
-No se publicó una actualización de etapa 6.
+El usuario informó que publicó el piloto (D-45); sin nueva verificación
+automatizada del despliegue.
 
 **Depende de:** etapa 5.
 
@@ -208,9 +209,29 @@ jugable del balance provisional. No cerrar ni extender el piloto por pasar tests
 Clásico, Manifestación y Recital conservan sus reglas. Ampliar a otros eventos
 y, después, campaña corta requieren nueva aprobación.
 La aceptación del piloto no autoriza esa ampliación ni cierra automáticamente
-la etapa completa. Siguiente bloque o publicación por decidir.
+la etapa completa. El siguiente bloque aprobado es la maqueta del escenario.
 No asumir desbloqueos, mejoras permanentes ni cambios de persistencia.
 PC sigue como foco; móvil y multijugador no se habilitan automáticamente.
+
+### Segundo bloque — maqueta del entorno
+
+D-46 autoriza empezar a aproximar el escenario a la captura del usuario.
+Implementados plaza alargada, calzadas y cruces, volúmenes altos con esquinas
+recortadas y local en planta baja. Cámara recentrada para la nueva altura;
+pisos superiores del primer plano transparentes según orientación.
+
+Rutas, puestos y vallados reflejados juntos: mismas distancias, cobertura,
+costes y simulación. La entrada A cambia su descripción a Corrientes este.
+Laboratorio conserva ambas proyecciones y sus controles.
+
+Build/type-check y 33 pruebas afectadas correctos. Servidor temporal de revisión
+no autorizado: presentación en navegador pendiente, sin reintentos por otra vía.
+La maqueta no se publicó. No se certifica rendimiento con los benchmarks previos.
+
+**Aceptación:** revisar ubicación y proporciones frente a la referencia,
+visibilidad del objetivo, unidades y puestos al girar, y controles en ambos
+modos y cámaras del laboratorio. Solo después avanzar a fachadas y materiales.
+No implica escala real ni importación de modelos/texturas de terceros.
 
 ## Regla de alcance
 

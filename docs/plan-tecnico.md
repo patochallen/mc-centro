@@ -675,3 +675,38 @@ el build y las 41 pruebas correctas. El timeout de automatización sigue como
 antecedente, no se convierte en un resultado aprobado de Playwright.
 La versión publicada permanece en etapa 5. Publicar el piloto o ampliar
 contenido requiere decisión posterior; etapa 6 no se cierra automáticamente.
+
+### Publicación informada y maqueta del entorno — 2026-11-27
+
+D-45: el usuario informó que publicó el piloto y pidió no ejecutar acciones;
+no se volvió a consultar Pages ni GitHub para certificar el despliegue.
+D-46: aprobó comenzar por una maqueta del escenario usando su captura oblicua.
+
+- `prototype.ts`: dimensiones del terreno y huellas/alturas de los edificios
+  compartidas con render y comprobación espacial; recorridos y zonas reflejados.
+- `game.ts`: misma reflexión para puestos y vallados; A se rotula Corrientes
+  este. La transformación conserva distancias, orden de segmentos, cobertura
+  y tiempos; no se cambian estadísticas, economía ni ritmos de eventos.
+- `Scene.tsx`: plaza longitudinal, calzadas separadas, cruces, prismas con esquinas
+  recortadas y McCentro en planta baja. Pisos superiores del primer plano se
+  transparentan según dirección de cámara, sin estado React por fotograma.
+  Material compartido por edificio y liberado al desmontar.
+- Cámara ortográfica con encuadre mayor y centro elevado; perspectiva conservada
+  en laboratorio. Sus vallados cosméticos se sitúan fuera de los edificios.
+- Sin dependencias nuevas ni recursos externos distribuidos. Captura usada solo
+  como referencia; escala y arquitectura aproximadas, no reconstrucción medida.
+
+Validación del bloque:
+
+- Build/type-check con `/mc-centro/` correcto.
+- 33 tests correctos de simulación, eventos e interpolación; nueva prueba
+  comprueba que las tres rutas llegan a la vereda del local y sus muestras no
+  atraviesan las huellas de edificios. Se conservan las pruebas de combate,
+  apoyo y control de grupos con sus resultados anteriores.
+- El servidor temporal de preview no fue autorizado. No se probó la maqueta
+  en navegador ni se intentó eludir la denegación; revisión visual pendiente.
+- Sin benchmark nuevo ni certificación móvil. El aviso de bundle >500 kB
+  persiste: JS 1.229 MB minificado / 335.61 kB gzip aproximadamente.
+
+La maqueta queda local, sin despliegue. Aprobar primero ubicación, proporciones,
+encuadre y visibilidad al girar antes de incorporar fachadas y materiales.
