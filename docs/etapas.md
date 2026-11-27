@@ -3,6 +3,18 @@
 Cada etapa requiere revisar el resultado con el usuario antes de ampliar alcance.
 Las etapas indican dependencias y entregables, no fechas prometidas.
 
+## Alcance vigente — 2026-11-26
+
+D-17 prioriza navegador en PC. Implementación, pruebas táctiles y acreditación
+de rendimiento móvil pasan a una fase posterior aún sin fecha. Las referencias
+a celular en los entregables originales quedan diferidas, no aprobadas.
+No se retiran controles existentes. PC, revisión jugable y rendimiento de
+escritorio mantienen sus criterios de aceptación.
+
+Validación por bloques según D-18: tests de reglas afectadas; revisión visual
+puntual; Playwright solo para flujos nuevos/corregidos; build y suite completa
+al cierre de etapa. No repetir benchmarks por cambios sin coste gráfico.
+
 ## Etapa 0 — Cerrar decisiones de arranque
 
 **Estado:** cerrada el 2026-11-26 con autorización del prototipo. Dispositivos
@@ -27,9 +39,10 @@ alcance del prototipo aprobado. La cámara puede seguir abierta hasta la etapa 1
 
 **Estado:** implementada; cámara ortográfica elegida para el corte jugable.
 Selección 3D, rechazo de arrastres, colocación, cancelación y retiro comprobados
-en escritorio. Los clics automatizados de los botones de cámara fallaron por
-intercepción del canvas; no se consideran verificados. Pruebas táctiles y
-rendimiento en hardware de referencia pendientes.
+en escritorio. Los controles de cámara se verificaron posteriormente con
+Playwright MCP: zoom y giro efectivos, sin clics forzados, en ambas proyecciones.
+Benchmarks de ambas cámaras aportados por el usuario: metas numéricas de PC
+cumplidas en esa configuración. Modelo de equipo pendiente; pruebas táctiles diferidas.
 El usuario autorizó avanzar con esas limitaciones documentadas; no se consideran
 aprobadas las validaciones pendientes.
 
@@ -51,11 +64,15 @@ Elegir cámara y confirmar o corregir el stack con esa evidencia.
 
 ## Etapa 2 — Corte vertical de un bando
 
-**Estado:** implementada para ataque, con balance provisional. Type-check, build
+**Estado:** cerrada por aceptación del usuario el 2026-11-26 (D-20), con
+rendimiento de partida pendiente explícito. Type-check, build
 y 15 tests correctos. Verificados en escritorio: preparación, presupuesto,
 pausa sin compras, conservación de la pausa entre modos, victoria, derrota,
-presupuesto entre oleadas y reinicio. Pruebas táctiles y hardware físico pendientes.
-La etapa sigue pendiente de revisión del usuario y validación móvil.
+presupuesto entre oleadas y reinicio. Jugabilidad y balance general aceptados
+por el usuario el 2026-11-26. Benchmarks del laboratorio satisfactorios.
+La medición de rendimiento con lógica real en PC identificado queda como pendiente
+técnico aceptado para este cierre, no como prueba realizada; móvil diferido.
+No se necesitan ajustes ni repetir tests por esta aprobación.
 
 **Depende de:** etapa 1 y decisión del primer bando.
 
@@ -72,6 +89,9 @@ rutas válidas, unidades sin bloqueos permanentes y resultado consistente.
 Verificar otra vez el rendimiento con lógica real, no solo entidades de prueba.
 
 ## Etapa 3 — Segundo bando y forma final de los modos
+
+**Estado:** habilitada para planificación; todavía no iniciada. Modalidad vigente:
+defensa contra oleadas prefijadas en navegador de PC, sin multijugador en el MVP.
 
 **Depende de:** etapa 2.
 

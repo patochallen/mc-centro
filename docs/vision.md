@@ -17,7 +17,8 @@ de una partida multijugador.
 2. **Lectura táctica inmediata:** rutas, alcance, obstáculos y estados visibles.
 3. **Caos visual, reglas claras:** humor sin ocultar lo que ocurre en la partida.
 4. **Asimetría:** administrar oleadas no debe sentirse igual que montar defensas.
-5. **Sesiones accesibles:** controles cómodos en mouse y pantalla táctil.
+5. **Sesiones accesibles:** controles cómodos con mouse en PC; pantalla táctil
+   como objetivo posterior, diferido por D-17.
 
 ## Dirección visual
 

@@ -13,7 +13,7 @@ Registro inicial: 2026-11-26.
 | D-01 | Mundo 3D en Av. 9 de Julio y Corrientes, con el Obelisco | Escenario porteño reconocible |
 | D-02 | Local de McDonald's como objetivo central | Revisar marca y recursos antes de publicación |
 | D-03 | Contemplar ataque y defensa | Diseñar roles asimétricos sin decidir aún los modos |
-| D-04 | Web para PC y celular desde el inicio | Touch y rendimiento móvil en el primer prototipo |
+| D-04 | Web para PC y celular desde el inicio (alcance inicial, sustituido por D-17) | Conservado como antecedente |
 | D-05 | Probar ambas cámaras antes de decidir | Comparación ortográfica/isométrica y perspectiva |
 | D-06 | Sátira caricaturesca sin gore, con referencias reales | Dirección editorial y visual consistente |
 | D-07 | Implementación por etapas y documentación Markdown | Validar cada incremento antes del siguiente |
@@ -26,6 +26,10 @@ Registro inicial: 2026-11-26.
 | D-14 | Metas de rendimiento del plan técnico aprobadas, sujetas a dispositivos de referencia | No certificar rendimiento hasta medir en hardware identificado |
 | D-15 | Cámara ortográfica con ángulo isométrico para el primer corte jugable | Mantener perspectiva solo en el laboratorio |
 | D-16 | Avanzar a etapa 2 con validaciones de etapa 1 documentadas como pendientes | No equivale a aprobar rendimiento ni controles móviles |
+| D-17 | Priorizar web en PC; posponer implementación y validación móvil | Celular deja de ser criterio de cierre de las etapas actuales |
+| D-18 | Validación proporcional por bloques, no por archivo o ajuste | Tests afectados; Playwright enfocado; build y suite completa al cerrar etapa |
+| D-19 | Jugabilidad y balance general de ataque aceptados para el corte de etapa 2 | No requiere ajustes inmediatos; no implica balance definitivo de campaña |
+| D-20 | Cerrar etapa 2 por aceptación del corte jugable, con rendimiento de partida pendiente explícito | Habilita planificación de etapa 3 sin certificar la medición pendiente |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -34,6 +38,24 @@ iniciales son Chrome de escritorio y Safari/Chrome móviles.
 D-15 y D-16 aprobadas el 2026-11-26. El usuario solicitó build, tests y pruebas
 automatizadas de navegador; los permisos efectivos del entorno siguen siendo
 necesarios. No se considera validado algo por el solo hecho de implementarlo.
+
+D-17 aprobada el 2026-11-26: el soporte móvil sigue como objetivo futuro.
+No retirar los controles existentes ni marcar sus pruebas pendientes como aprobadas.
+D-13 y las metas móviles de D-14 quedan diferidas hasta retomar esa plataforma.
+D-18 aprobada el mismo día: documentación sin ejecución, revisión visual puntual
+para estilos, tests de reglas afectadas y chequeo de tipos cuando corresponda.
+Benchmark solo ante cambios de coste gráfico o hitos de rendimiento. Registrar
+bloqueos de herramientas/permisos sin encadenar reintentos.
+
+D-19 aprobada el 2026-11-26. El usuario también entregó benchmarks de ambas
+cámaras del laboratorio; cumplen las metas numéricas de PC en esa configuración.
+Ver resultados y límites en el plan técnico: no acreditan la simulación de partida
+ni identifican el modelo de hardware.
+
+D-20 aprobada expresamente el 2026-11-26. El usuario acepta el cierre con
+la medición de lógica real en PC identificado pendiente. No se considera
+realizada ni aprobada esa comprobación; se conserva como pendiente técnico.
+Las pruebas móviles siguen diferidas por D-17.
 
 ## Propuestas, no compromisos
 
@@ -52,12 +74,12 @@ P-02, P-03, P-05 y P-07 fueron aprobadas y quedan representadas en D-08 a D-14.
 
 | ID | Pregunta | Resolver antes de |
 | --- | --- | --- |
-| A-05 | ¿Qué celulares, PC y navegadores serán referencia? | Medición de etapa 1 |
+| A-05 | ¿Qué PC y navegador serán referencia? Celulares diferidos por D-17 | Acreditar rendimiento de PC |
 | A-11 | ¿Qué perfil de red se usará para medir carga inicial? | Acreditar la meta de carga |
 
 A-01 a A-04, A-06 y A-08 a A-10 resueltas por D-08 a D-13.
-A-07 resuelta para el corte jugable por D-15. La comparación de rendimiento
-entre cámaras sigue pendiente en el laboratorio.
+A-07 resuelta para el corte jugable por D-15. Comparación del laboratorio
+aportada por el usuario el 2026-11-26; modelo de hardware todavía pendiente.
 
 ## Pendientes posteriores
 

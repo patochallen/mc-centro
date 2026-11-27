@@ -10,21 +10,27 @@ de las celebraciones y manifestaciones que rodean al local de McDonald's.
 
 Etapa 0 cerrada con dispositivos físicos de referencia todavía pendientes.
 Etapa 1 implementada, con pruebas en hardware de referencia pendientes.
-Etapa 2 implementada: primera partida de ataque contra defensa prefijada.
+Etapa 2 cerrada por aceptación del usuario: primera partida de ataque contra
+defensa prefijada, con medición de rendimiento de partida pendiente explícito.
 Type-check, build y 15 tests correctos. Flujos de partida y colocación verificados
-en navegador de escritorio. Quedan pendientes controles de cámara, pruebas
-táctiles, benchmark y hardware de referencia; ver el registro del plan técnico.
+en navegador de escritorio, incluidos controles de cámara en ambas proyecciones.
+El foco actual es navegador en PC; implementación y pruebas móviles diferidas.
+Jugabilidad y balance general aceptados por el usuario; benchmarks del laboratorio
+superan las metas numéricas de PC en ambas cámaras. Pendientes: identificar el
+equipo y verificar rendimiento de la partida con lógica real;
+ver el registro del plan técnico.
 
 Está confirmado:
 
-- Juego 3D para navegador en PC y celular desde el inicio.
+- Juego 3D para navegador en PC; celular en una fase posterior.
 - Ataque y defensa como bandos contemplados en el diseño.
 - Ataque primero contra defensa prefijada; luego defensa contra oleadas.
 - Dos modos contra IA; multijugador futuro fuera del MVP.
 - TypeScript + Vite + React + React Three Fiber para el prototipo.
 - Unidades automáticas, preparación por oleadas, pausa para observar y compras
   solo durante la preparación. Vallados que ralentizan sin cambiar rutas.
-- Celular horizontal, con aviso para girar en vertical.
+- Controles táctiles y aviso de orientación existentes conservados, sin ampliar
+  ni certificar soporte móvil durante las etapas actuales.
 - Cámara ortográfica con ángulo isométrico para el corte jugable.
   El laboratorio conserva ortográfica y perspectiva.
 - Sátira sin gore, con McDonald's y referencias reales.
@@ -44,9 +50,10 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Validar el corte de ataque en PC y celular, ajustar su balance y revisarlo con el
-usuario antes de comenzar defensa. Identificar hardware y perfil de red para
-acreditar rendimiento y carga. No comenzar ambos bandos en paralelo.
+Planificar etapa 3: modo defensa contra oleadas prefijadas. La comprobación de
+rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
+al cerrar etapa 2. Identificar hardware y perfil de red para acreditar rendimiento
+y carga. No comenzar ambos bandos en paralelo.
 
 ## Ejecutar
 

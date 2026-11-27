@@ -4,7 +4,7 @@ Stack autorizado e instalado para el prototipo el 2026-11-26.
 
 ## Stack del prototipo
 
-Para navegador en PC y celular: TypeScript + Vite, React para interfaz y
+Para navegador en PC, con celular diferido: TypeScript + Vite, React para interfaz y
 Three.js mediante React Three Fiber para la escena 3D.
 
 Motivos: integración web, HUD adaptable y posibilidad de compartir una
@@ -50,7 +50,11 @@ Usar igual geometría, unidades, interfaz y acciones. Evaluar reconocimiento
 de rutas, oclusión del local, selección y colocación, zoom, gestos y comodidad.
 La versión final puede limitar rotación aunque el experimento la permita.
 
-## PC y celular desde el inicio
+## Plataforma actual y soporte móvil diferido
+
+D-17 prioriza navegador en PC. Mantener lo ya implementado de responsive y
+touch, sin ampliar ni certificar móvil en las etapas actuales. Las metas y
+pruebas de celular descritas abajo se retomarán al habilitar esa fase.
 
 - Interfaz responsive y áreas táctiles propuestas de al menos 44 × 44 CSS px.
 - Orientación horizontal aprobada; verificar el aviso y suspensión al girar
@@ -79,6 +83,13 @@ de carga es una prueba técnica, no la cantidad definitiva de unidades del juego
 Si no se cumplen, reducir costo gráfico y repetir antes de añadir contenido.
 
 ## Validación
+
+Aplicar D-18 por bloques coherentes, no tras cada archivo: documentación sin
+ejecución; estilos con revisión visual puntual; reglas con tests afectados;
+tipos/imports con type-check cuando corresponda. Build y suite completa al cierre
+de etapa. Playwright solo para flujos afectados y benchmark únicamente ante
+cambios de coste gráfico o hitos de rendimiento.
+Las pruebas móviles quedan diferidas por D-17, sin considerarlas aprobadas.
 
 Cuando haya implementación:
 
@@ -191,3 +202,66 @@ No equivale a una medición de carga ni a acreditar las metas de FPS.
 
 Estas pruebas no aprueban la etapa completa: falta validación táctil, resolver
 la prueba de controles de cámara y medir en dispositivos identificados.
+
+### Nueva revisión de cámara — 2026-11-26
+
+Build de producción nuevamente correcto, sin cambios de reglas ni interfaz.
+Se utilizó un preview temporal en el puerto 5174 porque 5173 ya estaba ocupado;
+no se alteró el servidor existente.
+
+Playwright MCP verificó en escritorio de 1280 × 800:
+
+- Botones de acercar, alejar, girar en ambos sentidos y centrar accesibles,
+  sin `force` ni cambios de estilos de la página.
+- Capturas del canvas distintas después del zoom y del giro, con el movimiento
+  cosmético pausado: se comprobó el efecto visual, no solo el clic.
+- Cambio a perspectiva y uso de zoom/centrado en esa proyección.
+- Sin errores JavaScript registrados durante ese flujo.
+
+Esto resuelve la prueba de botones de cámara que falló en el navegador integrado
+anterior; no se encontró evidencia para justificar una corrección de la interfaz.
+
+La prueba táctil se intentó en un contexto Chromium de 844 × 390 con
+`isMobile` y `hasTouch`. El primer intento agotó el tiempo al tocar Ruta C.
+Una inspección separada confirmó carga de la interfaz, orientación horizontal
+y ausencia de errores JavaScript, pero no acredita interacción táctil.
+El siguiente intento terminó con el navegador/contexto cerrado; la reapertura
+no fue autorizada. No se afirma que el flujo móvil haya pasado.
+
+Benchmark de 65 segundos por cámara, gestos táctiles, dispositivos físicos
+y carga con perfil de red siguen pendientes. No se tomaron mediciones de FPS
+ni se registraron resultados de rendimiento en esta revisión.
+
+### Benchmarks aportados por el usuario — 2026-11-26
+
+Jugabilidad y balance general de ataque aceptados para este corte (D-19).
+Resultados del laboratorio, no de la partida con combate:
+
+| Cámara | Mediana FPS | Frame p95 (ms) | Frames | Segundos medidos |
+| --- | --- | --- | --- | --- |
+| Ortográfica | 120.48192494215621 | 9.300000190734863 | 7037 | 60.00770000028611 |
+| Perspectiva | 120.48192494215621 | 9.400000095367432 | 7050 | 60.00190000009536 |
+
+Configuración común: calidad `standard`, viewport 754 × 696, DPR 1.5.
+Navegador informado:
+`Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36`.
+No inferir el modelo del Mac ni la versión real de macOS a partir del user-agent.
+
+Ambas mediciones superan la meta de mediana de 60 FPS y cumplen p95 ≤25 ms
+de PC. La diferencia de p95 de aproximadamente 0.1 ms no justifica cambiar
+la cámara aprobada. Son mediciones aportadas por el usuario, no ejecutadas por
+el asistente.
+
+El laboratorio utiliza 80 unidades cosméticas y 12 vallados: estos resultados
+no certifican combate, IA o defensas activas ni la carga inicial.
+Para completar el cierre técnico de etapa 2 queda identificar el PC y comprobar
+una partida representativa con lógica real; no repetir los benchmarks de cámara
+por esta actualización documental. Perfil de red y prueba de carga pendientes.
+
+### Cierre de etapa 2 — 2026-11-26
+
+D-20: el usuario confirmó el cierre por aceptación del corte jugable con
+la medición de lógica real en PC identificado pendiente explícito.
+El cierre no certifica esa medición, soporte móvil ni carga inicial.
+No hubo cambios de código desde el último build/tests correctos; no se
+repitieron ejecuciones por el cierre documental, conforme a D-18.
