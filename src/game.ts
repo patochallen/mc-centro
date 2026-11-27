@@ -4,6 +4,8 @@ import type { Point } from './prototype';
 export type RouteId = 0 | 1 | 2;
 export type UnitKind = 'basic' | 'resistant';
 export type Phase = 'preparation' | 'running' | 'between-waves' | 'won' | 'lost';
+export type GameMode = 'attack' | 'defense';
+export type DefenseKind = 'guard' | 'barrier';
 
 export const routeOptions: readonly { id: RouteId; name: string; description: string }[] = [
   { id: 0, name: 'A', description: 'Corrientes oeste · recorrido largo' },
@@ -36,6 +38,45 @@ export const slowingBarriers: readonly { route: RouteId; position: Point }[] = [
   { route: 2, position: [4.8, -10] },
 ];
 
+export const defenseRules = { initialBudget: 90, reinforcements: [0, 30, 30] as const };
+export const defenseStats = {
+  guard: { name: 'Seguridad', cost: 30 },
+  barrier: { name: 'Vallado', cost: 10 },
+};
+export const defenseSlots: readonly { id: string; kind: DefenseKind; position: Point; route: RouteId | null }[] = [
+  ...guards.map((guard) => ({ id: guard.id, kind: 'guard' as const, position: guard.position, route: null })),
+  ...slowingBarriers.map((barrier, index) => ({
+    id: `V${index + 1}`, kind: 'barrier' as const, position: barrier.position, route: barrier.route,
+  })),
+];
+export const defenseWaves: readonly (readonly { kind: UnitKind; route: RouteId }[])[] = [
+  [
+    { kind: 'basic', route: 0 }, { kind: 'basic', route: 1 }, { kind: 'basic', route: 2 },
+    { kind: 'basic', route: 0 }, { kind: 'basic', route: 1 }, { kind: 'basic', route: 2 },
+  ],
+  [
+    { kind: 'resistant', route: 2 }, { kind: 'basic', route: 1 }, { kind: 'basic', route: 0 },
+    { kind: 'resistant', route: 1 }, { kind: 'basic', route: 2 }, { kind: 'basic', route: 0 },
+    { kind: 'basic', route: 1 }, { kind: 'basic', route: 2 },
+  ],
+  [
+    { kind: 'resistant', route: 0 }, { kind: 'resistant', route: 1 }, { kind: 'resistant', route: 2 },
+    { kind: 'basic', route: 0 }, { kind: 'basic', route: 1 }, { kind: 'basic', route: 2 },
+    { kind: 'resistant', route: 2 }, { kind: 'basic', route: 1 }, { kind: 'basic', route: 0 },
+    { kind: 'basic', route: 2 },
+  ],
+];
+
+export function getGuards(state: GameState) {
+  return state.mode === 'attack' ? guards : guards.filter((guard) => state.deployed.includes(guard.id));
+}
+
+export function getBarriers(state: GameState) {
+  return state.mode === 'attack' ? slowingBarriers : slowingBarriers.filter(
+    (_, index) => state.deployed.includes(`V${index + 1}`),
+  );
+}
+
 const routeLengths = routes.map((route) => route.slice(1).reduce((sum, point, index) => {
   const from = route[index]!;
   return sum + Math.hypot(point[0] - from[0], point[1] - from[1]);
@@ -45,6 +86,8 @@ export type PlannedUnit = { id: number; kind: UnitKind; route: RouteId };
 export type Unit = PlannedUnit & { progress: number; hp: number };
 export type PendingUnit = PlannedUnit & { spawnAt: number };
 export type GameState = {
+  mode: GameMode;
+  deployed: string[];
   phase: Phase;
   wave: number;
   budget: number;
@@ -62,34 +105,61 @@ export type GameState = {
 export type GameAction =
   | { type: 'add'; kind: UnitKind; route: RouteId }
   | { type: 'remove'; id: number }
+  | { type: 'deploy'; slotId: string }
+  | { type: 'withdraw'; slotId: string }
   | { type: 'launch' }
   | { type: 'next-wave' }
   | { type: 'restart' };
 export type ActionResult = { state: GameState; error?: string };
 
-export function createGame(): GameState {
+export function createGame(mode: GameMode = 'attack'): GameState {
   return {
-    phase: 'preparation', wave: 1, budget: gameRules.budgets[0],
+    mode, deployed: [], phase: 'preparation', wave: 1,
+    budget: mode === 'attack' ? gameRules.budgets[0] : defenseRules.initialBudget,
     integrity: gameRules.integrity, plan: [], pending: [], units: [],
-    nextId: 1, ticks: 0, guardCooldowns: guards.map(() => 0),
-    guardTargets: guards.map(() => null), arrived: 0, stopped: 0,
+    nextId: 1, ticks: 0, guardCooldowns: mode === 'attack' ? guards.map(() => 0) : [],
+    guardTargets: mode === 'attack' ? guards.map(() => null) : [], arrived: 0, stopped: 0,
   };
 }
 
 export function applyGameAction(state: GameState, action: GameAction): ActionResult {
-  if (action.type === 'restart') return { state: createGame() };
+  if (action.type === 'restart') return { state: createGame(state.mode) };
   if (action.type === 'next-wave') {
     if (state.phase !== 'between-waves') return { state, error: 'La oleada todavía no terminó.' };
     const budget = gameRules.budgets[state.wave];
     if (budget === undefined) return { state, error: 'No quedan oleadas disponibles.' };
+    const nextBudget = state.mode === 'attack' ? budget
+      : state.budget + defenseRules.reinforcements[state.wave]!;
     return {
-      state: { ...state, phase: 'preparation', wave: state.wave + 1, budget,
+      state: { ...state, phase: 'preparation', wave: state.wave + 1,
         plan: [], pending: [], units: [], ticks: 0,
-        guardCooldowns: guards.map(() => 0), guardTargets: guards.map(() => null) },
+        guardCooldowns: getGuards(state).map(() => 0), guardTargets: getGuards(state).map(() => null),
+        budget: nextBudget },
     };
   }
   if (state.phase !== 'preparation') {
     return { state, error: 'Solo podés preparar o editar unidades antes de iniciar la oleada.' };
+  }
+  if (action.type === 'deploy' || action.type === 'withdraw') {
+    if (state.mode !== 'defense') return { state, error: 'El despliegue pertenece al modo defensa.' };
+    const slot = defenseSlots.find((entry) => entry.id === action.slotId);
+    if (!slot) return { state, error: 'La zona de defensa no es válida.' };
+    const occupied = state.deployed.includes(slot.id);
+    if (action.type === 'deploy' && occupied) return { state, error: 'Esa zona ya está ocupada.' };
+    if (action.type === 'withdraw' && !occupied) return { state, error: 'No hay una defensa en esa zona.' };
+    const cost = defenseStats[slot.kind].cost;
+    if (action.type === 'deploy' && state.budget < cost) return { state, error: 'No alcanza el presupuesto para esa defensa.' };
+    const deployed = action.type === 'deploy' ? [...state.deployed, slot.id]
+      : state.deployed.filter((id) => id !== slot.id);
+    const next = { ...state, deployed, budget: state.budget + (action.type === 'deploy' ? -cost : cost) };
+    return { state: { ...next, guardCooldowns: getGuards(next).map(() => 0), guardTargets: getGuards(next).map(() => null) } };
+  }
+  if (state.mode === 'defense') {
+    if (action.type !== 'launch') return { state, error: 'La composición atacante es prefijada en defensa.' };
+    const wave = defenseWaves[state.wave - 1]!;
+    const plan = wave.map((unit, index) => ({ ...unit, id: state.nextId + index }));
+    return { state: { ...state, phase: 'running', ticks: 0, plan, nextId: state.nextId + plan.length,
+      pending: plan.map((unit, index) => ({ ...unit, spawnAt: index * gameRules.spawnInterval })) } };
   }
   if (action.type === 'add') {
     const stats = unitStats[action.kind];
@@ -114,6 +184,8 @@ function distance(a: Point, b: Point) {
 }
 
 function tickGame(state: GameState): GameState {
+  const activeGuards = getGuards(state);
+  const activeBarriers = getBarriers(state);
   const ticks = state.ticks + 1;
   const elapsed = ticks * FIXED_STEP;
   const spawning = state.pending.filter((unit) => unit.spawnAt <= elapsed + 1e-9);
@@ -127,7 +199,7 @@ function tickGame(state: GameState): GameState {
     const remaining = Math.max(0, cooldown - FIXED_STEP);
     if (remaining > 1e-9) return remaining;
     guardTargets[index] = null;
-    const guard = guards[index]!;
+    const guard = activeGuards[index]!;
     const target = units.filter((unit) => unit.hp > 0
       && distance(pointOnRoute(routes[unit.route]!, unit.progress), guard.position) <= guard.range)
       .sort((a, b) => b.progress - a.progress || a.id - b.id)[0];
@@ -142,7 +214,7 @@ function tickGame(state: GameState): GameState {
   let arrived = state.arrived;
   units = units.filter((unit) => {
     const position = pointOnRoute(routes[unit.route]!, unit.progress);
-    const slowed = slowingBarriers.some((barrier) => barrier.route === unit.route
+    const slowed = activeBarriers.some((barrier) => barrier.route === unit.route
       && distance(position, barrier.position) <= gameRules.slowRadius);
     unit.progress = Math.min(1, unit.progress
       + unitStats[unit.kind].speed * (slowed ? gameRules.slowFactor : 1) * FIXED_STEP / routeLengths[unit.route]!);
@@ -152,9 +224,11 @@ function tickGame(state: GameState): GameState {
     return false;
   });
   let phase: Phase = 'running';
-  if (integrity === 0) phase = 'won';
+  if (integrity === 0) phase = state.mode === 'attack' ? 'won' : 'lost';
   else if (pending.length === 0 && units.length === 0) {
-    phase = state.wave === gameRules.budgets.length ? 'lost' : 'between-waves';
+    phase = state.wave === gameRules.budgets.length
+      ? state.mode === 'attack' ? 'lost' : 'won'
+      : 'between-waves';
   }
   return { ...state, ticks, units, pending, guardCooldowns, guardTargets, stopped, arrived, integrity, phase };
 }

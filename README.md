@@ -20,6 +20,10 @@ superan las metas numéricas de PC en ambas cámaras. Pendientes: identificar el
 equipo y verificar rendimiento de la partida con lógica real;
 ver el registro del plan técnico.
 
+Etapa 3 implementada: defensa con zonas fijas, despliegue persistente y oleadas
+prefijadas. Build y 20 tests correctos; pendiente revisión jugable y validación
+interactiva completa del nuevo modo.
+
 Está confirmado:
 
 - Juego 3D para navegador en PC; celular en una fase posterior.
@@ -50,7 +54,7 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Planificar etapa 3: modo defensa contra oleadas prefijadas. La comprobación de
+Probar el modo defensa y revisar su balance antes de cerrar etapa 3. La comprobación de
 rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
 al cerrar etapa 2. Identificar hardware y perfil de red para acreditar rendimiento
 y carga. No comenzar ambos bandos en paralelo.
@@ -104,6 +108,21 @@ Las estadísticas y cantidades son parámetros provisionales de balance.
   con 80 unidades y 12 vallados base. Se limpian los vallados de prueba y se
   bloquean controles durante la medición. Descargar el resultado en JSON.
 - Cambiar tamaño, ocultar la pestaña o girar a vertical interrumpe la medición.
+
+### Partida de defensa
+
+- Elegir **Partida de defensa** en la navegación.
+- Seleccionar puesto S1–S4 (seguridad) o zona V1–V3 (vallado), por ID o en el mapa
+  con **Colocar**, y confirmar o cancelar.
+- Presupuesto inicial 90; seguridad cuesta 30 y vallado 10.
+- Retirar durante preparación devuelve el 100% del coste.
+- Revisar composición/rutas de la oleada e iniciarla.
+- Conservar defensas y créditos entre oleadas; recibir refuerzos de 30.
+- Sobrevivir tres oleadas con integridad positiva para ganar.
+- Probar pausa y reinicio; compras/retiros bloqueados durante la acción.
+
+Ataque y defensa tienen estados independientes y se suspenden al cambiar de modo.
+Parámetros de defensa provisionales, sujetos a revisión.
 
 El mapa es esquemático; la esquina exacta todavía debe validarse. Los vallados
 del laboratorio siguen siendo cosméticos; los de la partida sí ralentizan.

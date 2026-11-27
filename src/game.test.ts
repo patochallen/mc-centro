@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceGame, applyGameAction, createGame, FIXED_STEP, gameRules, guards, unitStats } from './game';
+import { advanceGame, applyGameAction, createGame, defenseWaves, FIXED_STEP, gameRules, guards, unitStats } from './game';
 import type { GameAction, GameState, RouteId, UnitKind } from './game';
 
 function act(state: GameState, action: GameAction) {
@@ -109,6 +109,86 @@ describe('partidas completas', () => {
       if (state.phase === 'between-waves') state = act(state, { type: 'next-wave' });
     }
     expect(state.phase).toBe('won');
+  });
+
+  describe('modo defensa', () => {
+    it('valida zonas, ocupación, presupuesto y devolución sin duplicación', () => {
+      let state = createGame('defense');
+      const empty = state;
+      expect(applyGameAction(state, { type: 'deploy', slotId: 'X' }).error).toBeTruthy();
+      for (const slotId of ['S1', 'S2', 'S3']) state = act(state, { type: 'deploy', slotId });
+      expect(state.budget).toBe(0);
+      for (const slotId of ['S1', 'S4']) {
+        const result = applyGameAction(state, { type: 'deploy', slotId });
+        expect(result.state).toBe(state);
+        expect(result.error).toBeTruthy();
+      }
+      state = act(state, { type: 'withdraw', slotId: 'S2' });
+      expect(state.budget).toBe(30);
+      expect(state.guardCooldowns).toHaveLength(2);
+      expect(applyGameAction(state, { type: 'withdraw', slotId: 'S2' }).error).toBeTruthy();
+      expect(act(state, { type: 'restart' })).toEqual(empty);
+      expect(applyGameAction(createGame(), { type: 'deploy', slotId: 'S1' }).error).toBeTruthy();
+    });
+
+    it('lanza la composición prevista y bloquea despliegue y retiro durante la acción', () => {
+      const prepared = act(createGame('defense'), { type: 'deploy', slotId: 'V1' });
+      const running = act(prepared, { type: 'launch' });
+      expect(running.plan.map(({ kind, route }) => ({ kind, route }))).toEqual(defenseWaves[0]);
+      for (const action of [
+        { type: 'deploy', slotId: 'S1' }, { type: 'withdraw', slotId: 'V1' },
+        { type: 'add', kind: 'basic', route: 0 },
+      ] satisfies GameAction[]) {
+        expect(applyGameAction(running, action)).toMatchObject({ state: running, error: expect.any(String) });
+      }
+    });
+
+    it('conserva defensas y créditos, suma el refuerzo una sola vez y no repara', () => {
+      let state = act(createGame('defense'), { type: 'deploy', slotId: 'S4' });
+      state = advanceGame(act(state, { type: 'launch' }), 60).state;
+      expect(state.phase).toBe('between-waves');
+      const integrity = state.integrity;
+      const next = act(state, { type: 'next-wave' });
+      expect(next.deployed).toEqual(['S4']);
+      expect(next.budget).toBe(90);
+      expect(next.integrity).toBe(integrity);
+      expect(next.guardCooldowns).toEqual([0]);
+      expect(applyGameAction(next, { type: 'next-wave' }).error).toBeTruthy();
+    });
+
+    it('permite ganar con un despliegue progresivo y perder sin defensas', () => {
+      let defended = createGame('defense');
+      for (const slotId of ['S4', 'S3', 'V3', 'V2']) defended = act(defended, { type: 'deploy', slotId });
+      for (let wave = 1; wave <= 3; wave++) {
+        defended = advanceGame(act(defended, { type: 'launch' }), 60).state;
+        expect(defended.phase).toBe(wave === 3 ? 'won' : 'between-waves');
+        if (wave < 3) {
+          defended = act(defended, { type: 'next-wave' });
+          defended = act(defended, { type: 'deploy', slotId: wave === 1 ? 'S2' : 'S1' });
+        }
+      }
+      expect(defended.integrity).toBeGreaterThan(0);
+      let empty = createGame('defense');
+      for (let wave = 1; wave <= 3; wave++) {
+        empty = advanceGame(act(empty, { type: 'launch' }), 60).state;
+        if (empty.phase === 'lost') break;
+        empty = act(empty, { type: 'next-wave' });
+      }
+      expect(empty.phase).toBe('lost');
+      expect(empty.integrity).toBe(0);
+      expect(act(defended, { type: 'restart' })).toEqual(createGame('defense'));
+    });
+
+    it('mantiene igualdad temporal en defensa con distintas frecuencias de renderizado', () => {
+      const run = (fps: number) => {
+        let state = act(createGame('defense'), { type: 'deploy', slotId: 'S4' });
+        state = act(state, { type: 'launch' });
+        let remainder = 0;
+        for (let index = 0; index < fps * 8; index++) ({ state, remainder } = advanceGame(state, 1 / fps, remainder));
+        return state;
+      };
+      expect(run(144)).toEqual(run(30));
+    });
   });
 
   it('permite perder, repone solo el presupuesto de cada fase y reinicia toda la partida', () => {

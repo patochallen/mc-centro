@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, Color, InstancedMesh, Object3D, Vector3 } from 'three';
 import { Barrier, Box, Cameras, City, Routes } from './Scene';
-import { guards, routeOptions, slowingBarriers, unitStats } from './game';
+import { defenseSlots, getBarriers, getGuards, guards, routeOptions, unitStats } from './game';
 import type { GameState, RouteId } from './game';
 import { pointOnRoute, routes } from './prototype';
 import type { CameraAction, Tool } from './prototype';
@@ -68,8 +68,10 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
       dummy.updateMatrix();
       health.current!.setMatrixAt(index, dummy.matrix);
     });
-    for (let index = 0; index < guards.length; index++) {
-      const guard = guards[index]!;
+    const activeGuards = getGuards(state);
+    beams.current.count = activeGuards.length;
+    for (let index = 0; index < activeGuards.length; index++) {
+      const guard = activeGuards[index]!;
       const target = state.units.find((unit) => unit.id === state.guardTargets[index]);
       dummy.quaternion.identity();
       dummy.scale.setScalar(0);
@@ -110,6 +112,7 @@ function Actors({ stateRef }: { stateRef: RefObject<GameState> }) {
 }
 
 type Props = {
+  snapshot: GameState;
   stateRef: RefObject<GameState>;
   command: { id: number; action: CameraAction };
   tool: Tool;
@@ -118,9 +121,11 @@ type Props = {
   quality: 'low' | 'standard';
   onRoute: (route: RouteId) => void;
   onReady: () => void;
+  selectedSlot: string | null;
+  onSlot: (id: string) => void;
 };
 
-export default function GameScene({ stateRef, command, tool, route, selectable, quality, onRoute, onReady }: Props) {
+export default function GameScene({ snapshot, stateRef, command, tool, route, selectable, quality, onRoute, onReady, selectedSlot, onSlot }: Props) {
   const ready = useRef(false);
   useFrame(() => {
     if (!ready.current) {
@@ -139,7 +144,25 @@ export default function GameScene({ stateRef, command, tool, route, selectable, 
       <City /><Routes />
       <Label text="McDonald's · objetivo" position={[11, 5, -8]} />
       <Actors stateRef={stateRef} />
-      {guards.map((guard) => (
+      {snapshot.mode === 'defense' && defenseSlots.map((slot) => (
+        <group key={slot.id} position={[slot.position[0], 0.1, slot.position[1]]}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} onClick={(event) => {
+            if (!selectable || tool !== 'place' || event.delta > 8) return;
+            event.stopPropagation();
+            onSlot(slot.id);
+          }}>
+            <circleGeometry args={[0.9, 24]} />
+            <meshBasicMaterial color={selectedSlot === slot.id ? '#ffe395' : '#479da6'} transparent opacity={0.75} />
+          </mesh>
+          {selectable && <Label text={`${slot.id} · ${slot.kind === 'guard' ? 'Seguridad' : 'Vallado'}`} position={[0, 2, 0]} />}
+          {selectedSlot === slot.id && slot.kind === 'guard' && !snapshot.deployed.includes(slot.id) && (
+            <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[2.96, 3, 40]} /><meshBasicMaterial color="#ffe395" />
+            </mesh>
+          )}
+        </group>
+      ))}
+      {getGuards(snapshot).map((guard) => (
         <group key={guard.id} position={[guard.position[0], 0, guard.position[1]]}>
           <mesh position={[0, 0.09, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[guard.range - 0.035, guard.range, 40]} />
@@ -150,7 +173,7 @@ export default function GameScene({ stateRef, command, tool, route, selectable, 
           <Box position={[0, 1.36, 0]} size={[0.45, 0.13, 0.45]} color="#243d56" />
         </group>
       ))}
-      {slowingBarriers.map((barrier) => (
+      {getBarriers(snapshot).map((barrier) => (
         <Barrier key={barrier.route} x={barrier.position[0]} z={barrier.position[1]} />
       ))}
       {routeOptions.map(({ id, name }) => {
@@ -158,12 +181,12 @@ export default function GameScene({ stateRef, command, tool, route, selectable, 
         return (
           <group key={id} position={[x, 0.15, z]}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} onClick={(event) => {
-              if (!selectable || tool !== 'place' || event.delta > 8) return;
+              if (snapshot.mode !== 'attack' || !selectable || tool !== 'place' || event.delta > 8) return;
               event.stopPropagation();
               onRoute(id);
             }}>
               <circleGeometry args={[1.4, 24]} />
-              <meshBasicMaterial color={route === id ? '#ffe395' : '#77c9cd'} />
+              <meshBasicMaterial color={snapshot.mode === 'attack' && route === id ? '#ffe395' : '#77c9cd'} />
             </mesh>
             <Label text={`ENTRADA ${name}`} position={[0, 1.8, 0]} />
           </group>

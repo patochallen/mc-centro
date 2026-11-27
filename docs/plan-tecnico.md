@@ -142,7 +142,9 @@ incumple por sí solo la meta de carga: falta medir con el perfil de red acordad
   publica el HUD hasta diez veces por segundo.
 - `GameScene.tsx`: consume el estado vivo para dibujar unidades instanciadas,
   barras de resistencia, seguridad, alcance y entradas.
-- `AttackGame.tsx`: preparación y seguimiento responsive, pausa, resultado y reinicio.
+- `PlayableGame.tsx`: preparación y seguimiento, pausa, resultado y reinicio.
+  Reemplaza a `AttackGame.tsx` al compartir la interfaz entre ataque y defensa
+  en etapa 3.
 - El laboratorio anterior se conserva en `Laboratory.tsx`. Abrirlo suspende
   la partida sin reiniciar el estado. El render de la partida inactiva se detiene.
 - La simulación también se suspende al ocultar la pestaña o girar a vertical.
@@ -265,3 +267,41 @@ la medición de lógica real en PC identificado pendiente explícito.
 El cierre no certifica esa medición, soporte móvil ni carga inicial.
 No hubo cambios de código desde el último build/tests correctos; no se
 repitieron ejecuciones por el cierre documental, conforme a D-18.
+
+## Implementación de etapa 3 — 2026-11-26
+
+`game.ts` amplía la simulación existente con modo, despliegue, defensas activas,
+acciones de compra/retiro y oleadas prefijadas. Ataque sigue usando sus defensas
+fijas, presupuesto por preparación y condiciones de victoria originales.
+Defensa tiene créditos/despliegue persistentes y victoria por supervivencia.
+
+`PlayableGame.tsx`, `useGame.ts` y `GameScene.tsx` se comparten entre modos.
+Cada partida conserva su estado al cambiar de pantalla y detiene reloj/render
+cuando está inactiva. Defensa se monta al abrirla por primera vez.
+La escena obtiene seguridad/vallados de la misma selección usada por la
+simulación, evitando defensas visuales sin efecto o efectos invisibles.
+No se instalaron dependencias ni se añadieron servicios.
+
+### Validación del bloque
+
+- Type-check/build correctos.
+- 20 tests correctos: los 15 existentes más cinco de defensa para zonas/costes,
+  devolución, bloqueo fuera de preparación, composición prefijada, refuerzos
+  únicos, persistencia, victoria/derrota, reinicio e igualdad temporal.
+- Partida ganadora comprobada en simulación con despliegue progresivo.
+  Partida sin defensas pierde; ninguna oleada de esos casos quedó en ejecución.
+- En navegador de escritorio se activó defensa, canceló selección, compró,
+  retiró y desplegó seguridad/vallados; la captura mostró el mapa, cobertura
+  y HUD con costes y próxima oleada.
+- La primera prueba detectó un delta negativo en el reloj: `requestAnimationFrame`
+  puede entregar una marca anterior al `performance.now()` tomado en el efecto.
+  Se corrigió inicializando el reloj con el primer callback; build/tests repetidos.
+- Los siguientes intentos de flujo interactivo encontraron demoras/timeouts
+  del navegador y la pausa automática por interrupción prolongada. El flujo
+  completo de defensa en navegador queda pendiente, sin más reintentos en este bloque.
+- No se midieron FPS ni se realizaron pruebas móviles en esta etapa.
+
+Continúa la advertencia de bundle mayor a 500 kB (aproximadamente 1.205 MB JS
+minificado / 328.2 kB gzip). No acredita ni invalida la meta de carga por sí sola.
+Pendientes: revisión del usuario, flujo de defensa completo en PC y rendimiento
+con lógica real en equipo identificado. No se considera cerrada etapa 3.

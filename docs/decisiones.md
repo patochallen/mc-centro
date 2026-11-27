@@ -30,6 +30,10 @@ Registro inicial: 2026-11-26.
 | D-18 | Validación proporcional por bloques, no por archivo o ajuste | Tests afectados; Playwright enfocado; build y suite completa al cerrar etapa |
 | D-19 | Jugabilidad y balance general de ataque aceptados para el corte de etapa 2 | No requiere ajustes inmediatos; no implica balance definitivo de campaña |
 | D-20 | Cerrar etapa 2 por aceptación del corte jugable, con rendimiento de partida pendiente explícito | Habilita planificación de etapa 3 sin certificar la medición pendiente |
+| D-21 | Defensa en zonas fijas para seguridad y vallados | Despliegue acotado; sin colocación libre ni redirección de rutas |
+| D-22 | Conservar defensas y créditos; refuerzo fijo antes de nuevas oleadas | Economía persistente en defensa, independiente del modo ataque |
+| D-23 | Retirar devuelve 100% durante preparación; mostrar composición y rutas de la próxima oleada | Permitir experimentar con información anticipada |
+| D-24 | Implementar corte de defensa con tres oleadas, un tipo de seguridad y vallados | Sin mejoras, reparación ni red; pausa solo para observar |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -57,6 +61,11 @@ la medición de lógica real en PC identificado pendiente. No se considera
 realizada ni aprobada esa comprobación; se conserva como pendiente técnico.
 Las pruebas móviles siguen diferidas por D-17.
 
+D-21 a D-24 aprobadas el 2026-11-26 antes de implementar etapa 3. Las defensas
+no se compran ni retiran durante oleadas. Ataque conserva sus reglas y balance.
+Los costes, refuerzos y composición concreta de oleadas son parámetros
+provisionales para revisión jugable, no balance definitivo.
+
 ## Propuestas, no compromisos
 
 | ID | Propuesta | Momento de validación |
@@ -67,6 +76,7 @@ Las pruebas móviles siguen diferidas por D-17.
 | P-08 | Tres oleadas, integridad 100, presupuestos 80/90/100; básicos y resistentes | Balance del corte de etapa 2 |
 | P-09 | Devolución completa al retirar durante preparación; sin arrastre de créditos ni reparación | Pruebas del primer bucle |
 | P-10 | Festejo futbolero genérico como único evento piloto | Primera revisión jugable |
+| P-11 | Defensa: presupuesto inicial 90, refuerzos 30/30, seguridad 30 y vallado 10 | Revisión del corte de etapa 3 |
 
 P-02, P-03, P-05 y P-07 fueron aprobadas y quedan representadas en D-08 a D-14.
 

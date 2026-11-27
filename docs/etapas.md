@@ -90,8 +90,12 @@ Verificar otra vez el rendimiento con lógica real, no solo entidades de prueba.
 
 ## Etapa 3 — Segundo bando y forma final de los modos
 
-**Estado:** habilitada para planificación; todavía no iniciada. Modalidad vigente:
-defensa contra oleadas prefijadas en navegador de PC, sin multijugador en el MVP.
+**Estado:** implementada para defensa contra oleadas prefijadas en PC, pendiente
+revisión jugable del usuario y flujo interactivo completo. D-21 a D-24 aprobadas.
+Type-check/build y 20 tests correctos, incluidas partidas ganadas/perdidas de
+defensa y regresión de ataque. Despliegue revisado visualmente en escritorio.
+La automatización del flujo completo se interrumpió por demoras del navegador
+y pausas automáticas; no se afirma completada.
 
 **Depende de:** etapa 2.
 

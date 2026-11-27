@@ -145,3 +145,35 @@ definitivas de campaña.
 La pausa manual y la suspensión por laboratorio, pestaña oculta o vertical
 no permiten editar una oleada en curso. Una interrupción visible de más de un
 segundo produce pausa automática explícita, evitando resolver combate de golpe.
+
+## Corte jugable de defensa — etapa 3
+
+Reglas aprobadas por D-21 a D-24. Implementado, pendiente revisión del usuario
+y validación interactiva completa en PC.
+
+- Mismo escenario, cámara ortográfica, rutas, unidades y reglas de interacción.
+- Puestos S1–S4 para seguridad; zonas V1–V3 para vallados sobre rutas A/B/C.
+- Selección por ID o clic en el mapa, vista previa y confirmación/cancelación.
+- Cada zona admite una defensa de su tipo, sin superposición ni colocación libre.
+- Defensas y créditos persistentes. Refuerzo fijo al abrir la siguiente preparación.
+- Retiro con devolución completa, solamente durante preparación.
+- Aviso de composición, rutas y orden de entrada de cada oleada.
+- Victoria al sobrevivir las tres oleadas con integridad positiva; derrota al
+  llegar a cero. Reinicio limpia despliegue, créditos, oleadas e integridad.
+- Sin mejoras ni reparación. La pausa no permite comprar ni retirar.
+- Cada modo conserva su propia partida al cambiar entre ataque, defensa y laboratorio.
+
+Balance provisional: integridad 100, presupuesto inicial 90, refuerzos 30/30,
+seguridad 30 y vallado 10. La seguridad conserva alcance 3, control 8 cada 0.8 s;
+vallados conservan radio 1.3 y velocidad al 45%. No se cambió el balance de ataque.
+
+| Oleada | Composición por ruta |
+| --- | --- |
+| 1 | A/B/C: dos básicos por ruta |
+| 2 | A: dos básicos; B/C: un resistente y dos básicos por ruta |
+| 3 | A: un resistente y dos básicos; B: un resistente y dos básicos; C: dos resistentes y dos básicos |
+
+Las unidades entran cada 0.6 s según el orden mostrado en el HUD.
+Los refuerzos se entregan una sola vez por transición; los retiros no crean
+créditos adicionales. La defensa inicial está vacía: iniciar sin despliegue
+es posible, pero deja el objetivo desprotegido.

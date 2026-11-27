@@ -4,12 +4,14 @@ import { PCFShadowMap } from 'three';
 import GameScene from './GameScene';
 import SceneBoundary from './SceneBoundary';
 import useGame from './useGame';
-import { gameRules, guards, routeOptions, unitKinds, unitStats } from './game';
-import type { GameAction, RouteId } from './game';
+import { defenseRules, defenseSlots, defenseStats, defenseWaves, gameRules, guards, routeOptions, unitKinds, unitStats } from './game';
+import type { GameAction, GameMode, RouteId } from './game';
 import type { CameraAction, Tool } from './prototype';
 
-export default function AttackGame({ active }: { active: boolean }) {
+export default function PlayableGame({ active, mode }: { active: boolean; mode: GameMode }) {
+  const defending = mode === 'defense';
   const [route, setRoute] = useState<RouteId>(0);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [tool, setTool] = useState<Tool>('navigate');
   const [command, setCommand] = useState({ id: 0, action: 'home' as CameraAction });
   const [quality, setQuality] = useState<'low' | 'standard'>('standard');
@@ -18,16 +20,21 @@ export default function AttackGame({ active }: { active: boolean }) {
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [portrait, setPortrait] = useState(matchMedia('(max-width: 900px) and (orientation: portrait)').matches);
-  const [message, setMessage] = useState('Elegí una entrada y agregá unidades. Cuando estés listo, iniciá la oleada.');
+  const [message, setMessage] = useState(defending
+    ? 'Elegí una zona y confirmá la defensa. Revisá la próxima oleada antes de iniciar.'
+    : 'Elegí una entrada y agregá unidades. Cuando estés listo, iniciá la oleada.');
   const onReady = useCallback(() => setReady(true), []);
   const onLag = useCallback(() => {
     setPaused(true);
     setMessage('Pausa automática por una interrupción prolongada. Reanudá cuando estés listo.');
   }, []);
   const enabled = active && !hidden && !portrait && !contextLost && ready;
-  const { snapshot: game, stateRef, dispatch } = useGame(enabled, paused, onLag);
+  const { snapshot: game, stateRef, dispatch } = useGame(enabled, paused, onLag, mode);
   const preparing = game.phase === 'preparation';
   const terminal = game.phase === 'won' || game.phase === 'lost';
+  const slot = defenseSlots.find((entry) => entry.id === selectedSlot);
+  const slotOccupied = !!slot && game.deployed.includes(slot.id);
+  const upcomingWave = defenseWaves[game.wave - 1]!;
 
   useEffect(() => {
     const query = matchMedia('(max-width: 900px) and (orientation: portrait)');
@@ -49,15 +56,27 @@ export default function AttackGame({ active }: { active: boolean }) {
     }
     if (action.type === 'add') setMessage(`${unitStats[action.kind].name} agregado a la ruta ${routeOptions[action.route]!.name}.`);
     if (action.type === 'remove') setMessage('Unidad retirada; créditos devueltos a esta preparación.');
+    if (action.type === 'deploy') {
+      setSelectedSlot(null);
+      setMessage('Defensa desplegada. Se conserva entre oleadas.');
+    }
+    if (action.type === 'withdraw') {
+      setSelectedSlot(null);
+      setMessage('Defensa retirada; coste completo devuelto.');
+    }
     if (action.type === 'launch') {
       setPaused(false);
       setTool('navigate');
+      setSelectedSlot(null);
       setMessage('Oleada en marcha. La preparación está bloqueada hasta que termine.');
     }
-    if (action.type === 'next-wave') setMessage('Nueva preparación. La integridad del local no se repara.');
+    if (action.type === 'next-wave') setMessage(defending
+      ? 'Refuerzos recibidos. Defensas y créditos conservados; el local no se repara.'
+      : 'Nueva preparación. La integridad del local no se repara.');
     if (action.type === 'restart') {
       setPaused(false); setRoute(0); setTool('navigate');
-      setMessage('Partida reiniciada. Armá una nueva composición.');
+      setSelectedSlot(null);
+      setMessage(defending ? 'Partida reiniciada. Prepará la defensa.' : 'Partida reiniciada. Armá una nueva composición.');
     }
   };
   const cameraAction = (action: CameraAction) => setCommand((value) => ({ id: value.id + 1, action }));
@@ -65,14 +84,14 @@ export default function AttackGame({ active }: { active: boolean }) {
     : game.phase === 'between-waves' ? 'FIN DE OLEADA' : paused || !enabled ? 'EN PAUSA' : 'OLEADA EN CURSO';
 
   return (
-    <main className="app game">
+    <main className={`app game ${mode}-game`}>
       <header className="topbar">
         <div className="brand"><span className="brand-mark" aria-hidden="true">▲</span><div><h1>OBELISCO</h1><p>9 DE JULIO × CORRIENTES</p></div></div>
-        <div className="stage-label"><span className="status-dot" /> ETAPA 02 <span className="stage-detail">/ ATAQUE CONTRA IA FIJA</span></div>
+        <div className="stage-label"><span className="status-dot" /> {defending ? 'ETAPA 03' : 'ETAPA 02'} <span className="stage-detail">{defending ? '/ DEFENSA CONTRA OLEADAS' : '/ ATAQUE CONTRA IA FIJA'}</span></div>
         <span className="prototype-badge">CORTE JUGABLE · BALANCE PROVISIONAL</span>
       </header>
       <div className="workspace">
-        <section className="viewport" aria-label="Partida 3D de ataque al local">
+        <section className="viewport" aria-label={defending ? 'Partida 3D de defensa del local' : 'Partida 3D de ataque al local'}>
           <SceneBoundary>
             <Canvas shadows={quality === 'standard' ? { type: PCFShadowMap } : false}
               dpr={quality === 'low' ? 1 : [1, 1.5]} frameloop={active && !hidden && !portrait && !contextLost ? 'always' : 'never'}
@@ -83,7 +102,8 @@ export default function AttackGame({ active }: { active: boolean }) {
                 setPaused(true);
                 setMessage('Se perdió el contexto gráfico. Volvé a cargar para continuar.');
               })}>
-              <GameScene stateRef={stateRef} command={command} tool={tool} route={route}
+              <GameScene snapshot={game} stateRef={stateRef} command={command} tool={tool} route={route}
+                selectedSlot={selectedSlot} onSlot={setSelectedSlot}
                 selectable={preparing} quality={quality} onRoute={setRoute} onReady={onReady} />
             </Canvas>
           </SceneBoundary>
@@ -103,19 +123,59 @@ export default function AttackGame({ active }: { active: boolean }) {
           </div>
           {paused && game.phase === 'running' && <div className="pause-label" role="status">PAUSA · sin compras ni cambios de composición</div>}
           {terminal && <div className="result-overlay"><section className="result-card" aria-label="Resultado de la partida">
-            <span className="eyebrow">RESULTADO / MODO ATAQUE</span>
-            <h2>{game.phase === 'won' ? 'Ganaste.' : 'La defensa resistió.'}</h2>
-            <p>{game.phase === 'won' ? 'La integridad llegó a cero. El caos fue puramente caricaturesco.' : `Terminaste las ${gameRules.budgets.length} oleadas sin agotar la integridad del local.`}</p>
+            <span className="eyebrow">RESULTADO / MODO {defending ? 'DEFENSA' : 'ATAQUE'}</span>
+            <h2>{defending ? game.phase === 'won' ? 'Local protegido.' : 'La defensa cedió.' : game.phase === 'won' ? 'Ganaste.' : 'La defensa resistió.'}</h2>
+            <p>{defending
+              ? game.phase === 'won' ? `Sobreviviste las ${defenseWaves.length} oleadas con ${game.integrity} de integridad.` : 'La integridad llegó a cero. Probá otra distribución de defensas.'
+              : game.phase === 'won' ? 'La integridad llegó a cero. El caos fue puramente caricaturesco.' : `Terminaste las ${gameRules.budgets.length} oleadas sin agotar la integridad del local.`}</p>
             <div className="result-stats"><span>{game.arrived} llegaron</span><span>{game.stopped} detenidos</span></div>
             <button className="primary" onClick={() => act({ type: 'restart' })}>Volver a jugar</button>
           </section></div>}
         </section>
         <aside className="panel" aria-label="Preparación y seguimiento de oleadas">
-          <div className="panel-heading"><span className="eyebrow">MODO ATAQUE / {phaseLabel}</span><h2>Armá el caos.<br />Elegí por dónde.</h2><p>Agotá la integridad del local en hasta {gameRules.budgets.length} oleadas. Seguridad y vallados ya están desplegados.</p></div>
+          <div className="panel-heading"><span className="eyebrow">MODO {defending ? 'DEFENSA' : 'ATAQUE'} / {phaseLabel}</span>
+            <h2>{defending ? <>Cuidá la esquina.<br />Armá la defensa.</> : <>Armá el caos.<br />Elegí por dónde.</>}</h2>
+            <p>{defending ? 'Protegé el local durante tres oleadas. Comprá seguridad y vallados antes de iniciar.' : `Agotá la integridad del local en hasta ${gameRules.budgets.length} oleadas. Seguridad y vallados ya están desplegados.`}</p>
+          </div>
           <div className="game-summary">
             <div><span>OLEADA</span><strong>{game.wave} / {gameRules.budgets.length}</strong></div>
             <div><span>PRESUPUESTO</span><strong>{game.budget}<small> créditos</small></strong></div>
           </div>
+          {defending ? <>
+            <fieldset disabled={!preparing || !ready || contextLost}>
+              <legend>01 / ZONAS DE DEFENSA</legend>
+              <div className="pad-list" aria-label="Zonas de defensa">
+                {defenseSlots.map((entry) => <button key={entry.id} aria-pressed={entry.id === selectedSlot}
+                  onClick={() => { setSelectedSlot(entry.id); setTool('place'); }}>
+                  {entry.id}{game.deployed.includes(entry.id) ? ' ✓' : ''}
+                </button>)}
+              </div>
+              <p className="hint">S: seguridad · V: vallado. Elegí por ID o desde el mapa con la herramienta Colocar.</p>
+              {slot && <div className="defense-preview" aria-label="Vista previa de defensa">
+                <strong>{slot.id} · {defenseStats[slot.kind].name}</strong>
+                <p className="hint">{slot.kind === 'guard'
+                  ? 'Alcance 3 · control 8 cada 0.8 s. El anillo muestra cobertura.'
+                  : `Ruta ${routeOptions[slot.route!]!.name} · velocidad al 45% en radio 1.3.`}</p>
+                <span>{slotOccupied ? 'Desplegado' : `Coste: ${defenseStats[slot.kind].cost} créditos`}</span>
+                <div className="placement-actions">
+                  {slotOccupied
+                    ? <button onClick={() => act({ type: 'withdraw', slotId: slot.id })}>Retirar defensa</button>
+                    : <button className="primary" disabled={game.budget < defenseStats[slot.kind].cost}
+                      onClick={() => act({ type: 'deploy', slotId: slot.id })}>Confirmar defensa</button>}
+                  <button onClick={() => { setSelectedSlot(null); setMessage('Vista previa cancelada.'); }}>Cancelar</button>
+                </div>
+              </div>}
+            </fieldset>
+            <section className="tactical-note" aria-label="Próxima oleada">
+              <strong>Oleada {game.wave} · {upcomingWave.length} atacantes</strong>
+              <ul className="wave-preview">
+                {routeOptions.map((option) => <li key={option.id}>Ruta {option.name}: {unitKinds.map((kind) =>
+                  `${upcomingWave.filter((unit) => unit.route === option.id && unit.kind === kind).length} ${unitStats[kind].name.toLowerCase()}`
+                ).join(' · ')}</li>)}
+              </ul>
+              <p>Entran en el orden prefijado: {upcomingWave.map((unit) => `${unitStats[unit.kind].name} ${routeOptions[unit.route]!.name}`).join(' → ')}.</p>
+            </section>
+          </> : <>
           <fieldset disabled={!preparing || !ready || contextLost}>
             <legend>01 / ENTRADA PARA LA PRÓXIMA UNIDAD</legend>
             <div className="route-select">
@@ -141,18 +201,23 @@ export default function AttackGame({ active }: { active: boolean }) {
             </ul>}
             <p className="hint">Durante preparación, retirar devuelve el coste completo. No se guardan créditos entre oleadas.</p>
           </section>
-          {preparing && <button className="primary launch-button" disabled={!ready || contextLost || game.plan.length === 0} onClick={() => act({ type: 'launch' })}>Iniciar oleada {game.wave}</button>}
+          </>}
+          {preparing && <button className="primary launch-button" disabled={!ready || contextLost || (!defending && game.plan.length === 0)} onClick={() => act({ type: 'launch' })}>Iniciar oleada {game.wave}</button>}
           {game.phase === 'running' && <>
             <div className="live-stats"><span>{game.units.length} en calle</span><span>{game.pending.length} por entrar</span></div>
             <button className="primary launch-button" onClick={() => { setPaused((value) => !value); setMessage(paused ? 'Oleada reanudada.' : 'Pausa para observar. La preparación sigue bloqueada.'); }}>{paused ? 'Reanudar oleada' : 'Pausar oleada'}</button>
           </>}
           {game.phase === 'between-waves' && <div className="wave-result" role="status"><strong>Oleada {game.wave} terminada.</strong><p>Integridad restante: {game.integrity}. Prepará otra composición.</p><button className="primary" onClick={() => act({ type: 'next-wave' })}>Preparar oleada {game.wave + 1}</button></div>}
           {terminal && <button className="primary launch-button" onClick={() => act({ type: 'restart' })}>Reiniciar partida</button>}
-          <div className="tactical-note"><strong>Defensa fija</strong><p>{guards.length} guardias, {gameRules.slowFactor * 100}% de velocidad al pasar un vallado. Los anillos muestran alcance; las barras verdes, resistencia.</p></div>
+          <div className="tactical-note"><strong>{defending ? `${game.deployed.length} defensas desplegadas` : 'Defensa fija'}</strong>
+            <p>{defending
+              ? `Las defensas y créditos se conservan. Refuerzo: ${defenseRules.reinforcements[1]} créditos por nueva oleada. Retirar devuelve el 100%; no hay reparación ni mejoras.`
+              : `${guards.length} guardias, ${gameRules.slowFactor * 100}% de velocidad al pasar un vallado. Los anillos muestran alcance; las barras verdes, resistencia.`}</p>
+          </div>
           <fieldset>
             <legend>03 / CÁMARA Y CALIDAD</legend>
-            <div className="segmented"><button aria-pressed={tool === 'navigate'} onClick={() => setTool('navigate')}>Explorar</button><button disabled={!preparing} aria-pressed={tool === 'place'} onClick={() => setTool('place')}>Elegir ruta</button></div>
-            <p className="hint">{tool === 'navigate' ? 'Arrastrá para desplazar; rueda o dos dedos para zoom. Los botones permiten girar.' : 'Tocá una entrada del mapa. Cámara fija para evitar gestos ambiguos.'}</p>
+            <div className="segmented"><button aria-pressed={tool === 'navigate'} onClick={() => { setTool('navigate'); setSelectedSlot(null); }}>Explorar</button><button disabled={!preparing} aria-pressed={tool === 'place'} onClick={() => setTool('place')}>{defending ? 'Colocar' : 'Elegir ruta'}</button></div>
+            <p className="hint">{tool === 'navigate' ? 'Arrastrá para desplazar; rueda o dos dedos para zoom. Los botones permiten girar.' : defending ? 'Elegí una zona marcada. Cámara fija; confirmá o cancelá la vista previa.' : 'Tocá una entrada del mapa. Cámara fija para evitar gestos ambiguos.'}</p>
             <label className="quality-label">Calidad <select value={quality} onChange={(event) => setQuality(event.target.value === 'low' ? 'low' : 'standard')}><option value="standard">Normal</option><option value="low">Baja</option></select></label>
           </fieldset>
           <p className="feedback" role="status">{message}</p>

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { advanceGame, applyGameAction, createGame } from './game';
-import type { GameAction } from './game';
+import type { GameAction, GameMode } from './game';
 
-export default function useGame(enabled: boolean, paused: boolean, onLag: () => void) {
-  const [snapshot, setSnapshot] = useState(createGame);
+export default function useGame(enabled: boolean, paused: boolean, onLag: () => void, mode: GameMode = 'attack') {
+  const [snapshot, setSnapshot] = useState(() => createGame(mode));
   const stateRef = useRef(snapshot);
 
   const dispatch = useCallback((action: GameAction) => {
@@ -16,11 +16,16 @@ export default function useGame(enabled: boolean, paused: boolean, onLag: () => 
 
   useEffect(() => {
     if (!enabled || paused || snapshot.phase !== 'running') return;
-    let previous = performance.now();
-    let published = previous;
+    let previous: number | null = null;
+    let published = 0;
     let remainder = 0;
     let frameId = 0;
     const frame = (now: number) => {
+      if (previous === null) {
+        previous = published = now;
+        frameId = requestAnimationFrame(frame);
+        return;
+      }
       const seconds = (now - previous) / 1000;
       previous = now;
       if (seconds > 1) {
