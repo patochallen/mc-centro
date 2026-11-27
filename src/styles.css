@@ -117,6 +117,15 @@ progress { width: 100%; height: 8px; accent-color: #edca7c; }
 .defense-preview { padding: 12px; border: 1px solid #a1c5be; border-radius: 7px; margin-top: 12px; }
 .defense-preview strong { font-size: 13px; }.defense-preview > span { display: block; margin-top: 10px; color: #edca7c; font-size: 12px; }
 .wave-preview { margin: 10px 0; padding-left: 16px; font-size: 11px; color: #b5c7c7; line-height: 1.8; }
+.event-selector { border-bottom: 1px solid #33434a; padding-bottom: 18px; margin-bottom: 20px; }
+.event-selector > label { display: block; font-size: 9px; letter-spacing: 1.3px; color: #a1c5be; margin-bottom: 9px; }
+.event-selector > select, .event-selector > button { width: 100%; }.event-selector > button { margin-top: 10px; font-size: 12px; }
+.event-rhythm { border-left: 2px solid #a1c5be; padding: 6px 10px; margin-bottom: 20px; color: #c8dacf; }
+.event-rhythm strong { font-size: 12px; }.event-rhythm p { font-size: 11px; line-height: 1.6; margin: 5px 0 0; }
+.new-game-confirm { border: 1px solid #edca7c; border-radius: 7px; padding: 12px; margin-top: 12px; }
+.new-game-confirm p { font-size: 12px; line-height: 1.6; }.new-game-confirm button { width: 100%; margin-top: 6px; font-size: 11px; }
+.storage-error { padding: 12px 20px; background: #492e32; color: #ffe2bc; font-size: 12px; }
+.storage-error button { margin-left: 12px; }
 .pause-label { position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%); padding: 12px; border-radius: 7px; background: #142128ed; color: #edca7c; font-size: 11px; text-align: center; pointer-events: none; }
 
 @media (max-width: 1100px) {

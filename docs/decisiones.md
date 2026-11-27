@@ -35,6 +35,9 @@ Registro inicial: 2026-11-26.
 | D-23 | Retirar devuelve 100% durante preparación; mostrar composición y rutas de la próxima oleada | Permitir experimentar con información anticipada |
 | D-24 | Implementar corte de defensa con tres oleadas, un tipo de seguridad y vallados | Sin mejoras, reparación ni red; pausa solo para observar |
 | D-25 | Aceptar el corte de defensa tras una partida completa del usuario y cerrar etapa 3 | Rendimiento en PC identificado permanece pendiente explícito |
+| D-26 | Etapa 4: fútbol, manifestación y recital con referencias genéricas para ambos modos | Ritmos diferentes; conservar el corte clásico como opción |
+| D-27 | Usar básicos y resistentes existentes en el primer bloque de variedad | Sin nuevas unidades ni defensas en este bloque |
+| D-28 | Todos los eventos disponibles y registro local de victorias | Sin desbloqueos, cuentas ni servicios; almacenamiento solo en este navegador |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -72,6 +75,11 @@ indicó que se ve bien y confirmó el cierre con rendimiento pendiente, como en
 etapa 2. Esta revisión manual acepta el corte jugable; no acredita por separado
 cada gesto, reinicio o caso de error de interfaz ni una medición de FPS.
 No se repiten Playwright, build ni tests por este cierre documental.
+
+D-26 a D-28 aprobadas el 2026-11-26. Cambiar evento requiere una partida nueva;
+no alterar silenciosamente una en curso. Los ritmos y composiciones concretos
+son balance provisional. La identidad deportiva, política o musical no se usa
+como estadística de agresividad de un colectivo real.
 
 ## Propuestas, no compromisos
 

@@ -1,5 +1,7 @@
 import { pointOnRoute, routes } from './prototype';
 import type { Point } from './prototype';
+import { eventSpawnTime, getGameEvent } from './events';
+import type { EventId } from './events';
 
 export type RouteId = 0 | 1 | 2;
 export type UnitKind = 'basic' | 'resistant';
@@ -86,6 +88,7 @@ export type PlannedUnit = { id: number; kind: UnitKind; route: RouteId };
 export type Unit = PlannedUnit & { progress: number; hp: number };
 export type PendingUnit = PlannedUnit & { spawnAt: number };
 export type GameState = {
+  eventId: EventId;
   mode: GameMode;
   deployed: string[];
   phase: Phase;
@@ -109,12 +112,13 @@ export type GameAction =
   | { type: 'withdraw'; slotId: string }
   | { type: 'launch' }
   | { type: 'next-wave' }
-  | { type: 'restart' };
+  | { type: 'restart'; eventId?: EventId };
 export type ActionResult = { state: GameState; error?: string };
 
-export function createGame(mode: GameMode = 'attack'): GameState {
+export function createGame(mode: GameMode = 'attack', eventId: EventId = 'classic'): GameState {
+  getGameEvent(eventId);
   return {
-    mode, deployed: [], phase: 'preparation', wave: 1,
+    mode, eventId, deployed: [], phase: 'preparation', wave: 1,
     budget: mode === 'attack' ? gameRules.budgets[0] : defenseRules.initialBudget,
     integrity: gameRules.integrity, plan: [], pending: [], units: [],
     nextId: 1, ticks: 0, guardCooldowns: mode === 'attack' ? guards.map(() => 0) : [],
@@ -123,7 +127,7 @@ export function createGame(mode: GameMode = 'attack'): GameState {
 }
 
 export function applyGameAction(state: GameState, action: GameAction): ActionResult {
-  if (action.type === 'restart') return { state: createGame(state.mode) };
+  if (action.type === 'restart') return { state: createGame(state.mode, action.eventId ?? state.eventId) };
   if (action.type === 'next-wave') {
     if (state.phase !== 'between-waves') return { state, error: 'La oleada todavía no terminó.' };
     const budget = gameRules.budgets[state.wave];
@@ -156,10 +160,10 @@ export function applyGameAction(state: GameState, action: GameAction): ActionRes
   }
   if (state.mode === 'defense') {
     if (action.type !== 'launch') return { state, error: 'La composición atacante es prefijada en defensa.' };
-    const wave = defenseWaves[state.wave - 1]!;
+    const wave = getDefenseWave(state);
     const plan = wave.map((unit, index) => ({ ...unit, id: state.nextId + index }));
     return { state: { ...state, phase: 'running', ticks: 0, plan, nextId: state.nextId + plan.length,
-      pending: plan.map((unit, index) => ({ ...unit, spawnAt: index * gameRules.spawnInterval })) } };
+      pending: plan.map((unit, index) => ({ ...unit, spawnAt: eventSpawnTime(state.eventId, index) })) } };
   }
   if (action.type === 'add') {
     const stats = unitStats[action.kind];
@@ -176,7 +180,14 @@ export function applyGameAction(state: GameState, action: GameAction): ActionRes
   }
   if (state.plan.length === 0) return { state, error: 'Agregá al menos una unidad antes de iniciar.' };
   return { state: { ...state, phase: 'running', ticks: 0,
-    pending: state.plan.map((unit, index) => ({ ...unit, spawnAt: index * gameRules.spawnInterval })) } };
+    pending: state.plan.map((unit, index) => ({ ...unit, spawnAt: eventSpawnTime(state.eventId, index) })) } };
+}
+
+export function getDefenseWave(state: Pick<GameState, 'eventId' | 'wave'>) {
+  const rotation = getGameEvent(state.eventId).routeRotation;
+  const wave = defenseWaves[state.wave - 1];
+  if (!wave) throw new Error('La oleada solicitada no existe.');
+  return wave.map((unit) => ({ ...unit, route: routeOptions[(unit.route + rotation) % routeOptions.length]!.id }));
 }
 
 function distance(a: Point, b: Point) {

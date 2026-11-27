@@ -116,8 +116,11 @@ No tratar el multijugador como un agregado menor dentro de esta etapa.
 
 ## Etapa 4 — Variedad, balance y progresión
 
-**Estado:** habilitada para planificación; todavía no iniciada. Eventos,
-referencias concretas, nuevas unidades y progresión requieren acordar su alcance.
+**Estado:** primer bloque implementado por D-26 a D-28: tres eventos genéricos
+para ambos modos, corte clásico preservado y victorias locales. Type-check/build
+y 28 tests correctos; selector y confirmación de partida nueva verificados
+en escritorio. Pendientes revisión jugable de variantes, balance comparativo
+y comprobación manual del contador tras ganar y recargar. No se considera cerrada.
 
 **Depende de:** etapa 3.
 
@@ -127,6 +130,10 @@ referencias concretas, nuevas unidades y progresión requieren acordar su alcanc
 - Unidades o dispositivos nuevos solo si aportan decisiones diferentes.
 - Ajustes de economía, dificultad y duración mediante partidas de prueba.
 - Progresión y persistencia únicamente si se aprobaron.
+
+Alcance aprobado del bloque: todos los eventos disponibles, sin desbloqueos ni
+nuevas unidades. Persistir solo contadores de victorias por evento/modo; no
+guardar partidas ni datos personales. Arte y audio final siguen en etapa 5.
 
 **Aceptación:** cada evento modifica al menos una decisión jugable, no solo
 colores; ninguna composición domina todas las pruebas representativas.

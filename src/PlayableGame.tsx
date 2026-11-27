@@ -1,14 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PCFShadowMap } from 'three';
 import GameScene from './GameScene';
 import SceneBoundary from './SceneBoundary';
 import useGame from './useGame';
-import { defenseRules, defenseSlots, defenseStats, defenseWaves, gameRules, guards, routeOptions, unitKinds, unitStats } from './game';
+import { defenseRules, defenseSlots, defenseStats, gameRules, getDefenseWave, guards, routeOptions, unitKinds, unitStats } from './game';
 import type { GameAction, GameMode, RouteId } from './game';
 import type { CameraAction, Tool } from './prototype';
+import { gameEvents, getGameEvent, isEventId } from './events';
+import type { EventId } from './events';
+import type { VictoryCounts } from './victories';
 
-export default function PlayableGame({ active, mode }: { active: boolean; mode: GameMode }) {
+export default function PlayableGame({ active, mode, counts, onVictory }: {
+  active: boolean;
+  mode: GameMode;
+  counts: VictoryCounts | null;
+  onVictory: (eventId: EventId, mode: GameMode) => void;
+}) {
   const defending = mode === 'defense';
   const [route, setRoute] = useState<RouteId>(0);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
@@ -18,6 +26,9 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
   const [ready, setReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [draftEvent, setDraftEvent] = useState<EventId>('classic');
+  const [confirmNewGame, setConfirmNewGame] = useState(false);
+  const victoryRecorded = useRef(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [portrait, setPortrait] = useState(matchMedia('(max-width: 900px) and (orientation: portrait)').matches);
   const [message, setMessage] = useState(defending
@@ -34,7 +45,17 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
   const terminal = game.phase === 'won' || game.phase === 'lost';
   const slot = defenseSlots.find((entry) => entry.id === selectedSlot);
   const slotOccupied = !!slot && game.deployed.includes(slot.id);
-  const upcomingWave = defenseWaves[game.wave - 1]!;
+  const upcomingWave = getDefenseWave(game);
+  const event = getGameEvent(game.eventId);
+
+  useEffect(() => {
+    if (game.phase !== 'won') {
+      victoryRecorded.current = false;
+    } else if (!victoryRecorded.current) {
+      victoryRecorded.current = true;
+      onVictory(game.eventId, mode);
+    }
+  }, [game.phase, game.eventId, mode, onVictory]);
 
   useEffect(() => {
     const query = matchMedia('(max-width: 900px) and (orientation: portrait)');
@@ -76,6 +97,7 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
     if (action.type === 'restart') {
       setPaused(false); setRoute(0); setTool('navigate');
       setSelectedSlot(null);
+      setConfirmNewGame(false);
       setMessage(defending ? 'Partida reiniciada. Prepará la defensa.' : 'Partida reiniciada. Armá una nueva composición.');
     }
   };
@@ -87,7 +109,7 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
     <main className={`app game ${mode}-game`}>
       <header className="topbar">
         <div className="brand"><span className="brand-mark" aria-hidden="true">▲</span><div><h1>OBELISCO</h1><p>9 DE JULIO × CORRIENTES</p></div></div>
-        <div className="stage-label"><span className="status-dot" /> {defending ? 'ETAPA 03' : 'ETAPA 02'} <span className="stage-detail">{defending ? '/ DEFENSA CONTRA OLEADAS' : '/ ATAQUE CONTRA IA FIJA'}</span></div>
+        <div className="stage-label"><span className="status-dot" /> ETAPA 04 <span className="stage-detail">/ {event.name.toUpperCase()} · {defending ? 'DEFENSA' : 'ATAQUE'}</span></div>
         <span className="prototype-badge">CORTE JUGABLE · BALANCE PROVISIONAL</span>
       </header>
       <div className="workspace">
@@ -108,7 +130,7 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
             </Canvas>
           </SceneBoundary>
           {contextLost && <div className="scene-error" role="alert"><h2>Se perdió el contexto gráfico</h2><button onClick={() => location.reload()}>Volver a cargar</button></div>}
-          <div className="map-caption"><span>FESTEJO FUTBOLERO / ESCENA FICTICIA</span><strong>Noche de campeonato.</strong><small>Mapa esquemático · cámara ortográfica</small></div>
+          <div className="map-caption"><span>{event.label}</span><strong>{event.heading}</strong><small>Mapa esquemático · cámara ortográfica</small></div>
           <div className="integrity-card">
             <span>INTEGRIDAD DEL LOCAL</span><strong>{game.integrity}<small> / {gameRules.integrity}</small></strong>
             <progress aria-label="Integridad del local" max={gameRules.integrity} value={game.integrity} />
@@ -126,17 +148,50 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
             <span className="eyebrow">RESULTADO / MODO {defending ? 'DEFENSA' : 'ATAQUE'}</span>
             <h2>{defending ? game.phase === 'won' ? 'Local protegido.' : 'La defensa cedió.' : game.phase === 'won' ? 'Ganaste.' : 'La defensa resistió.'}</h2>
             <p>{defending
-              ? game.phase === 'won' ? `Sobreviviste las ${defenseWaves.length} oleadas con ${game.integrity} de integridad.` : 'La integridad llegó a cero. Probá otra distribución de defensas.'
+              ? game.phase === 'won' ? `Sobreviviste las ${gameRules.budgets.length} oleadas con ${game.integrity} de integridad.` : 'La integridad llegó a cero. Probá otra distribución de defensas.'
               : game.phase === 'won' ? 'La integridad llegó a cero. El caos fue puramente caricaturesco.' : `Terminaste las ${gameRules.budgets.length} oleadas sin agotar la integridad del local.`}</p>
             <div className="result-stats"><span>{game.arrived} llegaron</span><span>{game.stopped} detenidos</span></div>
+            <p>{event.name} · {counts ? `${counts[game.eventId][mode]} victorias locales en este modo.` : 'Registro local no disponible.'}</p>
             <button className="primary" onClick={() => act({ type: 'restart' })}>Volver a jugar</button>
           </section></div>}
         </section>
         <aside className="panel" aria-label="Preparación y seguimiento de oleadas">
+          <section className="event-selector" aria-label="Selección de evento">
+            <label htmlFor={`${mode}-event`}>EVENTO PARA PARTIDA NUEVA</label>
+            <select id={`${mode}-event`} value={draftEvent} onChange={(change) => {
+              const value = change.target.value;
+              if (!isEventId(value)) {
+                setMessage('El evento seleccionado no es válido.');
+                return;
+              }
+              setDraftEvent(value);
+              setConfirmNewGame(false);
+            }}>
+              {gameEvents.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
+            </select>
+            <p className="hint">{getGameEvent(draftEvent).description}</p>
+            <p className="hint">{counts ? `${counts[draftEvent][mode]} victorias locales · ${defending ? 'defensa' : 'ataque'}` : 'Registro local no disponible.'} Todos los eventos están habilitados.</p>
+            <button onClick={() => {
+              const hasProgress = game.phase !== 'preparation' || game.wave !== 1
+                || game.plan.length > 0 || game.deployed.length > 0;
+              if (hasProgress && !terminal) {
+                setConfirmNewGame(true);
+                setPaused(true);
+              } else {
+                act({ type: 'restart', eventId: draftEvent });
+              }
+            }}>Nueva partida</button>
+            {confirmNewGame && <div className="new-game-confirm" role="group" aria-label="Confirmar nueva partida">
+              <p>Se perderá el progreso de esta partida, no las victorias guardadas.</p>
+              <button className="primary" onClick={() => act({ type: 'restart', eventId: draftEvent })}>Confirmar nueva partida</button>
+              <button onClick={() => { setConfirmNewGame(false); setMessage('Cambio cancelado. Si la oleada estaba activa, reanudala cuando quieras.'); }}>Conservar partida</button>
+            </div>}
+          </section>
           <div className="panel-heading"><span className="eyebrow">MODO {defending ? 'DEFENSA' : 'ATAQUE'} / {phaseLabel}</span>
             <h2>{defending ? <>Cuidá la esquina.<br />Armá la defensa.</> : <>Armá el caos.<br />Elegí por dónde.</>}</h2>
             <p>{defending ? 'Protegé el local durante tres oleadas. Comprá seguridad y vallados antes de iniciar.' : `Agotá la integridad del local en hasta ${gameRules.budgets.length} oleadas. Seguridad y vallados ya están desplegados.`}</p>
           </div>
+          <div className="event-rhythm"><strong>{event.name}</strong><p>{event.rhythm}</p></div>
           <div className="game-summary">
             <div><span>OLEADA</span><strong>{game.wave} / {gameRules.budgets.length}</strong></div>
             <div><span>PRESUPUESTO</span><strong>{game.budget}<small> créditos</small></strong></div>
@@ -173,7 +228,7 @@ export default function PlayableGame({ active, mode }: { active: boolean; mode: 
                   `${upcomingWave.filter((unit) => unit.route === option.id && unit.kind === kind).length} ${unitStats[kind].name.toLowerCase()}`
                 ).join(' · ')}</li>)}
               </ul>
-              <p>Entran en el orden prefijado: {upcomingWave.map((unit) => `${unitStats[unit.kind].name} ${routeOptions[unit.route]!.name}`).join(' → ')}.</p>
+              <p>{event.rhythm}. Orden: {upcomingWave.map((unit) => `${unitStats[unit.kind].name} ${routeOptions[unit.route]!.name}`).join(' → ')}.</p>
             </section>
           </> : <>
           <fieldset disabled={!preparing || !ready || contextLost}>

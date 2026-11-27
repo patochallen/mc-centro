@@ -24,6 +24,10 @@ Etapa 3 cerrada tras aceptación del usuario de una partida completa de defensa:
 zonas fijas, despliegue persistente y oleadas prefijadas. Build y 20 tests correctos.
 Rendimiento en PC identificado continúa como pendiente técnico explícito.
 
+Etapa 4, primer bloque implementado: eventos Clásico, Fútbol, Manifestación
+y Recital para ambos modos, con ritmos distintos y victorias locales.
+Build y 28 tests correctos. Pendiente revisión de variantes y balance comparativo.
+
 Está confirmado:
 
 - Juego 3D para navegador en PC; celular en una fase posterior.
@@ -54,8 +58,8 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Planificar etapa 4: variedad de eventos, balance y progresión, sin asumir
-contenido ni referencias todavía no aprobados. La comprobación de
+Probar los eventos de etapa 4 en ataque y defensa, revisar su balance y comprobar
+el contador local después de ganar y recargar. La comprobación de
 rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
 al cerrar etapas 2 y 3. Identificar hardware y perfil de red para acreditar rendimiento
 y carga. No comenzar ambos bandos en paralelo.
@@ -92,6 +96,23 @@ No hay backend, cuentas ni telemetría.
 - Preparar la siguiente oleada con nuevo presupuesto, sin reparar el local.
 - Ganar al agotar la integridad o perder al completar tres oleadas.
 - Reiniciar desde el resultado sin recargar la página.
+
+### Eventos y victorias locales
+
+- Seleccionar un evento en **Evento para partida nueva** y pulsar **Nueva partida**.
+- Si hay progreso, confirmar descartarlo o conservar la partida actual.
+  Elegir una opción del selector por sí sola no cambia la partida.
+- **Clásico:** mantiene el corte aceptado; una entrada cada 0.6 s.
+- **Fútbol:** grupos de tres cada 2 s, separados 0.12 s dentro del grupo.
+- **Manifestación:** una entrada por segundo; foco de rutas de defensa rotado.
+- **Recital:** pulsos de dos cada 3.2 s, separados 0.12 s; otro foco de rutas.
+- Todos disponibles, sin desbloqueos. No se usan clubes, partidos o artistas concretos.
+- Las victorias se cuentan por evento y modo en este navegador. Reiniciar
+  una partida no borra victorias; recargar sí descarta la partida no terminada.
+- El registro usa `localStorage`, sin backend ni telemetría. Cambiar origen/puerto,
+  usar otro perfil o borrar datos del navegador produce un registro independiente.
+- Si el almacenamiento está bloqueado o contiene datos incompatibles, se muestra
+  un error y no se reemplaza silenciosamente. Se puede seguir jugando sin guardado.
 
 Abrir el laboratorio suspende la partida y conserva su progreso. Ocultar la
 pestaña o girar el celular a vertical también suspende la simulación.

@@ -93,8 +93,10 @@ objetos visuales; en la partida implementada sí ralentizan.
 | Evento musical | Iluminación y música propia o licenciada | Pulsos de aparición |
 
 Las mecánicas no deben quedar ligadas obligatoriamente a un colectivo real.
-Propuesta: desbloquear variantes, no aumentos permanentes necesarios para ganar.
-Campaña, selección libre de niveles y progreso guardado quedan pendientes.
+D-26 a D-28 aprueban el primer bloque: tres eventos genéricos más el corte clásico,
+todos seleccionables para ambos modos, sin desbloqueos ni nuevas unidades.
+Registro local de victorias por evento/modo; campaña y guardado de partidas
+siguen pendientes. No hay aumentos permanentes de estadísticas.
 
 ## Controles y legibilidad
 
@@ -177,3 +179,38 @@ Las unidades entran cada 0.6 s según el orden mostrado en el HUD.
 Los refuerzos se entregan una sola vez por transición; los retiros no crean
 créditos adicionales. La defensa inicial está vacía: iniciar sin despliegue
 es posible, pero deja el objetivo desprotegido.
+
+## Variedad de eventos — primer bloque de etapa 4
+
+Los temas son escenas ficticias sin colectivo concreto ni asociación entre
+afiliación y agresividad. Se reutilizan mapa, estadísticas, costes y presupuestos.
+La diferencia principal es el ritmo de entrada, no una ventaja de estadísticas.
+Cambian título, fondo y banderines geométricos propios; sin recursos externos.
+
+| Evento | Ritmo de entrada | Rutas de defensa |
+| --- | --- | --- |
+| Clásico | Una unidad cada 0.6 s | Composición original |
+| Fútbol | Grupos de tres cada 2 s; 0.12 s entre integrantes | Composición original |
+| Manifestación | Una unidad cada 1 s | A → B, B → C, C → A |
+| Recital | Pulsos de dos cada 3.2 s; 0.12 s entre integrantes | A → C, B → A, C → B |
+
+En ataque, el ritmo se aplica al orden de preparación del jugador.
+En defensa, se aplica a las oleadas prefijadas, conservando cantidad y tipos;
+la rotación cambia dónde se concentra la presión y se anuncia en el HUD.
+Los grupos alteran la saturación de cobertura; las pausas cambian las ventanas
+de control. Estos parámetros deben revisarse mediante partidas comparativas.
+
+El evento se elige para una partida nueva. La selección provisional no modifica
+la actual; si tiene progreso, se pide confirmación y se pausa la acción mientras
+se decide. Cancelar conserva progreso; la oleada puede reanudarse manualmente.
+Reiniciar desde el resultado conserva el evento elegido.
+
+Una victoria incrementa un contador local del evento y modo una sola vez por
+partida. No se guardan derrotas, partidas en curso ni datos personales; no se
+transmite el registro. No cambia estadísticas ni habilita contenido.
+Almacenamiento incompatible o bloqueado se informa explícitamente.
+
+La revisión de balance sigue abierta. Las pruebas muestran una composición
+resistente por C capaz de ganar en todos los eventos; no demuestran que ninguna
+composición domine todas las variantes. Este criterio de cierre requiere
+comparar alternativas y ajustar si corresponde, sin alterar el clásico aceptado.

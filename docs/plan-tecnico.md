@@ -318,3 +318,44 @@ probado individualmente todos los casos de interfaz.
 No hubo cambios de código ni nuevas ejecuciones por este cierre documental.
 Se mantienen el último build y los 20 tests correctos. Rendimiento, perfil de
 red/carga inicial y soporte móvil no se consideran certificados.
+
+## Etapa 4 — eventos y victorias locales
+
+Primer bloque aprobado por D-26 a D-28, implementado el 2026-11-26:
+
+- `events.ts`: catálogo tipado, presentación, ritmos y rotación de rutas.
+- `game.ts`: conserva evento en el estado; reinicio puede elegir otro.
+  El plan de ambos modos obtiene tiempos de aparición del mismo helper;
+  las oleadas de defensa rotan rutas sin duplicar su contenido.
+- `GameScene.tsx`: fondos y banderines propios; no cambia geometría de rutas.
+- `PlayableGame.tsx`: selector provisional, nueva partida confirmada, aviso
+  de ritmo y contador; registra victoria una sola vez por final de partida.
+- `victories.ts`: formato versionado bajo `obelisco.victories.v1`, con validación
+  de datos leídos y errores propagados. `App.tsx` los notifica y registra;
+  no reinicia ni sobrescribe un registro corrupto como fallback.
+- Solo contadores por evento/modo en `localStorage`; sin backend, cuentas,
+  telemetría ni dependencias nuevas. No hay guardado de partidas.
+
+### Validación del bloque
+
+- Type-check/build y 28 tests correctos, ejecutados una vez para el bloque.
+- Se mantienen los 20 tests previos de ataque, defensa y laboratorio.
+- Cinco pruebas nuevas de eventos cubren tiempos anunciados, aplicación del mismo
+  ritmo a ambos modos, concentración de entradas, rotación de rutas, reinicio
+  y terminación de partidas con ataque ganador/defensa sin despliegue perdedora.
+- Tres pruebas de registro local cubren contadores por evento/modo y lectura
+  posterior, datos corruptos/incompatibles sin reemplazo y errores de acceso/escritura.
+- En escritorio de 1280 × 900: selección Fútbol/Recital en ataque y Manifestación
+  en defensa, aviso de ritmo, confirmación de partida nueva, cancelación sin
+  perder composición ni evento y conservación del evento al cambiar de modo.
+  Sin errores JavaScript registrados en ese flujo.
+- Captura revisada del evento Recital; no se repitieron cámaras ni benchmarks.
+
+Pendientes: revisión jugable comparativa de los eventos en ambos modos,
+verificar contador tras una victoria y recarga en navegador, y balance para
+evitar una composición dominante. No se considera cerrada etapa 4.
+La composición resistente por C gana en todos los eventos de las pruebas;
+eso acredita una ruta ganadora, no el equilibrio entre alternativas.
+
+Continúa la advertencia de bundle >500 kB (aproximadamente 1.211 MB minificado /
+330.1 kB gzip). Rendimiento en hardware y carga inicial siguen pendientes explícitos.

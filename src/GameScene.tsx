@@ -7,6 +7,7 @@ import { defenseSlots, getBarriers, getGuards, guards, routeOptions, unitStats }
 import type { GameState, RouteId } from './game';
 import { pointOnRoute, routes } from './prototype';
 import type { CameraAction, Tool } from './prototype';
+import { getGameEvent } from './events';
 
 const CAPACITY = 10;
 
@@ -126,6 +127,7 @@ type Props = {
 };
 
 export default function GameScene({ snapshot, stateRef, command, tool, route, selectable, quality, onRoute, onReady, selectedSlot, onSlot }: Props) {
+  const event = getGameEvent(snapshot.eventId);
   const ready = useRef(false);
   useFrame(() => {
     if (!ready.current) {
@@ -135,13 +137,19 @@ export default function GameScene({ snapshot, stateRef, command, tool, route, se
   });
   return (
     <>
-      <color attach="background" args={['#a9c5c5']} />
+      <color attach="background" args={[event.background]} />
       <ambientLight intensity={1.6} />
       <directionalLight position={[15, 28, 10]} intensity={2.3} castShadow={quality === 'standard'}
         shadow-mapSize={[1024, 1024]} shadow-camera-left={-25} shadow-camera-right={25}
         shadow-camera-top={25} shadow-camera-bottom={-25} shadow-camera-far={80} shadow-bias={-0.001} />
       <Cameras mode="orthographic" tool={tool} command={command} />
       <City /><Routes />
+      {snapshot.eventId !== 'classic' && [-15, 15].map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          <Box position={[0, 1.7, 0]} size={[0.12, 3.4, 0.12]} color="#52636a" />
+          <Box position={[0.75, 2.75, 0]} size={[1.5, 0.9, 0.12]} color={event.accent} />
+        </group>
+      ))}
       <Label text="McDonald's · objetivo" position={[11, 5, -8]} />
       <Actors stateRef={stateRef} />
       {snapshot.mode === 'defense' && defenseSlots.map((slot) => (
