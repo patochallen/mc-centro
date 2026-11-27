@@ -359,3 +359,24 @@ eso acredita una ruta ganadora, no el equilibrio entre alternativas.
 
 Continúa la advertencia de bundle >500 kB (aproximadamente 1.211 MB minificado /
 330.1 kB gzip). Rendimiento en hardware y carga inicial siguen pendientes explícitos.
+
+### Revisión manual de etapa 4 — 2026-11-26
+
+El usuario informó una partida completa que se ve y guarda bien (D-29).
+Se registra como aceptación manual del caso jugado y del guardado observado,
+sin inferir evento/modo, recarga ni comparación de todas las variantes.
+No hubo cambios de código ni nuevas pruebas por este registro.
+El balance comparativo sigue abierto, especialmente la posibilidad de una
+composición dominante. No se considera cerrada etapa 4.
+
+### Cierre de etapa 4 — 2026-11-27
+
+D-30: el usuario aceptó el balance entre eventos, confirmó que las victorias
+se conservan después de recargar y autorizó el cierre de etapa 4 con rendimiento
+en PC identificado pendiente explícito. Esta revisión manual completa la
+aceptación del corte; no acredita equilibrio exhaustivo ni mediciones de FPS.
+El criterio de balance se acepta por revisión del usuario, no como resultado
+de una búsqueda automatizada de todas las composiciones.
+
+No hubo cambios de código ni nuevas ejecuciones por el cierre documental.
+Se mantienen el último build y los 28 tests correctos.

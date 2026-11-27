@@ -116,11 +116,14 @@ No tratar el multijugador como un agregado menor dentro de esta etapa.
 
 ## Etapa 4 — Variedad, balance y progresión
 
-**Estado:** primer bloque implementado por D-26 a D-28: tres eventos genéricos
+**Estado:** cerrada por aceptación del usuario el 2026-11-27 (D-30):
+tres eventos genéricos
 para ambos modos, corte clásico preservado y victorias locales. Type-check/build
 y 28 tests correctos; selector y confirmación de partida nueva verificados
-en escritorio. Pendientes revisión jugable de variantes, balance comparativo
-y comprobación manual del contador tras ganar y recargar. No se considera cerrada.
+en escritorio. El usuario informó una partida completa que se ve y guarda bien
+(D-29). Después aceptó el balance entre eventos y confirmó que las victorias
+se conservan tras recargar. Rendimiento en PC identificado sigue como pendiente
+técnico explícito aceptado; móvil diferido. No se afirma balance definitivo.
 
 **Depende de:** etapa 3.
 
@@ -140,6 +143,9 @@ colores; ninguna composición domina todas las pruebas representativas.
 Registrar resultados y ajustes, sin afirmar balance definitivo.
 
 ## Etapa 5 — Arte, audio y preparación de publicación
+
+**Estado:** habilitada para planificación; todavía no iniciada. Dirección de arte,
+recursos autorizados, audio y alcance de publicación requieren aprobación.
 
 **Depende de:** etapa 4; revisión de derechos antes de integrar recursos finales.
 

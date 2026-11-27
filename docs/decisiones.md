@@ -38,6 +38,8 @@ Registro inicial: 2026-11-26.
 | D-26 | Etapa 4: fútbol, manifestación y recital con referencias genéricas para ambos modos | Ritmos diferentes; conservar el corte clásico como opción |
 | D-27 | Usar básicos y resistentes existentes en el primer bloque de variedad | Sin nuevas unidades ni defensas en este bloque |
 | D-28 | Todos los eventos disponibles y registro local de victorias | Sin desbloqueos, cuentas ni servicios; almacenamiento solo en este navegador |
+| D-29 | Revisión manual de una partida completa de etapa 4: se ve y guarda correctamente | Partida y guardado aceptados en el caso probado; balance comparativo sigue pendiente |
+| D-30 | Balance entre eventos aceptado, victorias conservadas tras recarga y cierre de etapa 4 | Rendimiento en PC identificado permanece pendiente explícito |
 
 D-08 a D-14 aprobadas el 2026-11-26 durante el cierre de etapa 0.
 El usuario dejó pendientes los dispositivos físicos; los navegadores objetivo
@@ -80,6 +82,17 @@ D-26 a D-28 aprobadas el 2026-11-26. Cambiar evento requiere una partida nueva;
 no alterar silenciosamente una en curso. Los ritmos y composiciones concretos
 son balance provisional. La identidad deportiva, política o musical no se usa
 como estadística de agresividad de un colectivo real.
+
+D-29 registrada el 2026-11-26: el usuario jugó una partida completa e informó
+que se ve y guarda bien. No especificó evento/modo ni indicó haber comparado
+todas las variantes. No se infiere una prueba de recarga, ausencia de composición
+dominante o cierre de etapa. No se requieren nuevas ejecuciones por este registro.
+
+D-30 aprobada el 2026-11-27: el usuario aceptó el balance entre eventos,
+confirmó persistencia de victorias al recargar y autorizó cerrar etapa 4 con
+rendimiento en PC pendiente. La aceptación corresponde al corte actual; no
+afirma un balance definitivo ni una demostración exhaustiva de estrategias.
+Móvil continúa diferido. No se repiten ejecuciones por el cierre documental.
 
 ## Propuestas, no compromisos
 

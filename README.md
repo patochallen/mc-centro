@@ -24,9 +24,11 @@ Etapa 3 cerrada tras aceptación del usuario de una partida completa de defensa:
 zonas fijas, despliegue persistente y oleadas prefijadas. Build y 20 tests correctos.
 Rendimiento en PC identificado continúa como pendiente técnico explícito.
 
-Etapa 4, primer bloque implementado: eventos Clásico, Fútbol, Manifestación
+Etapa 4 cerrada por aceptación del usuario: eventos Clásico, Fútbol, Manifestación
 y Recital para ambos modos, con ritmos distintos y victorias locales.
-Build y 28 tests correctos. Pendiente revisión de variantes y balance comparativo.
+Build y 28 tests correctos. El usuario confirmó una partida completa y guardado
+correctos; balance entre eventos aceptado y victorias conservadas tras recarga.
+Rendimiento en PC identificado permanece como pendiente técnico explícito.
 
 Está confirmado:
 
@@ -58,10 +60,10 @@ consultar el registro de decisiones y confirmar con el usuario.
 
 ## Próximo paso
 
-Probar los eventos de etapa 4 en ataque y defensa, revisar su balance y comprobar
-el contador local después de ganar y recargar. La comprobación de
+Planificar etapa 5: dirección de arte, audio autorizado y preparación de publicación,
+sin asumir recursos, servicios ni costos todavía no aprobados. La comprobación de
 rendimiento de ataque en PC identificado queda como pendiente técnico aceptado
-al cerrar etapas 2 y 3. Identificar hardware y perfil de red para acreditar rendimiento
+al cerrar etapas 2, 3 y 4. Identificar hardware y perfil de red para acreditar rendimiento
 y carga. No comenzar ambos bandos en paralelo.
 
 ## Ejecutar
